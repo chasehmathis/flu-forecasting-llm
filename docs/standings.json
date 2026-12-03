@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T00:17:19+00:00",
+  "generated_at": "2026-12-03T01:26:56+00:00",
   "summary": {
-    "n_forecasts": 10,
+    "n_forecasts": 11,
     "n_scored": 4,
-    "n_pending": 6,
+    "n_pending": 7,
     "mean_rel_wis": 0.347,
     "beat_baseline": 4,
     "mean_rank": 26.8,
@@ -13,10 +13,10 @@
     "n_vs_ensemble": 4
   },
   "nhsn_preliminary_summary": {
-    "n_forecasts": 10,
+    "n_forecasts": 11,
     "n_with_data": 10,
     "n_scored": 35,
-    "n_total": 40,
+    "n_total": 44,
     "mean_wis": 450.648,
     "mean_abs_error": 575.457,
     "coverage_50": 0.571,
@@ -26,6 +26,45 @@
     "n_rel": 10
   },
   "forecasts": [
+    {
+      "reference_date": "2026-12-05",
+      "location": "US",
+      "location_name": "US",
+      "model_id": "qwen-agent/qwen3.8-27b",
+      "created_at": "2026-12-02T16:22:28",
+      "medians": {
+        "0": 24000.0,
+        "1": 30000.0,
+        "2": 38000.0,
+        "3": 48000.0
+      },
+      "target_end_dates": {
+        "0": "2026-12-05",
+        "1": "2026-12-12",
+        "2": "2026-12-19",
+        "3": "2026-12-26"
+      },
+      "score": {
+        "scored_horizons": [],
+        "unscored_horizons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "truth_last_date": "2026-11-28",
+        "observed": {
+          "0": null,
+          "1": null,
+          "2": null,
+          "3": null
+        }
+      },
+      "nhsn_preliminary": {
+        "truth_last_date": "2026-11-28",
+        "n_scored": 0
+      }
+    },
     {
       "reference_date": "2026-11-28",
       "location": "US",
@@ -358,7 +397,7 @@
       "nhsn_preliminary": {
         "truth_last_date": "2026-11-28",
         "n_scored": 4,
-        "mean_wis": 240.362,
+        "mean_wis": 240.363,
         "rel_wis": 0.286,
         "baseline_wis": 841.049,
         "mean_abs_error": 283.5,
