@@ -80,13 +80,20 @@ class Agent:
                                  for n in self.tool_names
                                  if n in tools.REGISTRY)
 
+        # Set after the first reply cut off by max_tokens. The 2026-12-02 run
+        # lost its forecast this way: 19 replies in a row thought past the
+        # limit, each restarting the same analysis, and none made a call. A
+        # nudge alone does not stop that; switching thinking off does.
+        thinking = True
+
         for index in range(self.settings.max_steps):
             step = Step(index=index)
             self.on_event("step", step=step)
 
             reply = self.client.chat(
                 messages,
-                tools=self.specs if self.mode == "native" else None)
+                tools=self.specs if self.mode == "native" else None,
+                thinking=thinking)
             step.seconds = reply.seconds
             step.reasoning = reply.reasoning
             step.prompt_tokens = reply.usage.get("prompt_tokens", 0)
@@ -103,6 +110,7 @@ class Agent:
             # alone, a model that thinks past the token limit looks like a model
             # that chose to stop, and the run ends with nothing to show for it.
             if not calls and reply.finish_reason == "length":
+                thinking = False
                 messages.append({"role": "user", "content": (
                     "Your reply hit the token limit before you called a tool. "
                     "Stop analysing and act: make the call now, with no "

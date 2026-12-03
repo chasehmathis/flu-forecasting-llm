@@ -143,6 +143,32 @@ def test_reply_cut_off_by_the_token_limit_is_not_mistaken_for_an_answer():
     assert "token limit" in client.seen[1][-1]["content"]
 
 
+def test_thinking_is_switched_off_after_a_reply_hits_the_token_limit():
+    """2026-12-02: every retry thought past max_tokens again; no forecast."""
+
+    class CutOffClient(ScriptedClient):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            self.thinking = []
+
+        def chat(self, messages, **kwargs):
+            self.seen.append([dict(m) for m in messages])
+            self.thinking.append(kwargs.get("thinking", True))
+            content = self.replies.pop(0) if self.replies else "done"
+            reason = "length" if len(self.seen) == 1 else "stop"
+            return Reply(content=content, finish_reason=reason,
+                         usage={"prompt_tokens": 10, "completion_tokens": 5})
+
+    client = CutOffClient([
+        "Let me organize the situation: the series is rising and",
+        render_tool_call("calculate", {"expression": "1+1"}),
+        "two",
+    ], settings())
+    result = Agent(client, "sys", ["calculate"], client.settings).run("go")
+    assert result.answer == "two"
+    assert client.thinking == [True, False, False]
+
+
 def test_an_unknown_toolset_name_fails_loudly():
     client = ScriptedClient(["done"], settings())
     with pytest.raises(ValueError, match="unknown toolset"):

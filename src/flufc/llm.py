@@ -79,8 +79,12 @@ class QwenClient:
     # -- generation -----------------------------------------------------------
 
     def chat(self, messages, *, tools=None, temperature=None, max_tokens=None,
-             stop=None):
-        """One completion. `tools` is only sent when the server supports it."""
+             stop=None, thinking=True):
+        """One completion. `tools` is only sent when the server supports it.
+
+        thinking=False asks the chat template to skip the <think> block, so a
+        model that keeps reasoning past max_tokens can still get a call out.
+        """
         body = {
             "model": self.model,
             "messages": messages,
@@ -88,6 +92,8 @@ class QwenClient:
                             else temperature),
             "max_tokens": max_tokens or self.settings.max_tokens,
         }
+        if not thinking:
+            body["chat_template_kwargs"] = {"enable_thinking": False}
         if stop:
             body["stop"] = stop
         if tools:
