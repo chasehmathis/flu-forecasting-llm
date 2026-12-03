@@ -774,7 +774,9 @@ def _page(title, subtitle, body, depth=0):
 <header class="top">
   <div class="wrap">
     <p class="crumb"><a href="{up}index.html">flu-forecasting-llm</a>
-       &middot; <a href="{REPO_URL}">source</a></p>
+       &middot; <a href="{REPO_URL}">source</a>
+       &middot; <a href="{up}slides/forecasting-wtf-final-presentation.pdf">slides</a>
+       (<a href="{up}slides/forecasting-wtf-final-presentation.pptx">pptx</a>)</p>
     <h1>{title}</h1>
     <p class="lede">{subtitle}</p>
   </div>
