@@ -16,7 +16,9 @@
 #
 #   ./scripts/weekly.sh                 forecast, rebuild, commit, push
 #   FLUFC_LOCATIONS="US CA NY" ./scripts/weekly.sh
-#   FLUFC_PUSH=0 ./scripts/weekly.sh    do everything but publish
+#   FLUFC_PUSH=0 ./scripts/weekly.sh    do everything but publish to this repo
+#   FLUFC_SUBMIT=0 ./scripts/weekly.sh  no PR to the CDC FluSight hub
+#                                       (scripts/submit_flusight.sh)
 #   FLUFC_EMAIL=you@example.com ./scripts/weekly.sh   mail the summary
 #
 # The mail only goes out for a week that forecast something or tried and
@@ -46,6 +48,8 @@ set -uo pipefail
 REPO=${FLUFC_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 LOCATIONS=${FLUFC_LOCATIONS:-US}
 PUSH=${FLUFC_PUSH:-1}
+SUBMIT=${FLUFC_SUBMIT:-1}       # 0: do not send a PR to the FluSight hub
+HUB_NEWS=0
 STOP_MODEL=${FLUFC_STOP_MODEL:-1}
 QWEN=${QWEN_BIN:-$HOME/.local/bin/qwen}
 QWEN_SBATCH=${QWEN_SBATCH:-$HOME/LLM-qwen/serve_qwen.sbatch}
@@ -210,12 +214,27 @@ say "flufc weekly exited $STATUS"
 SUMMARY=$(grep -E "^made [0-9]" "$LOG" | tail -1)
 OUTCOME="${SUMMARY:-no summary} (exit $STATUS)"
 
+# Submit to the CDC FluSight hub as a pull request, before the publishing
+# steps below, any of which can end the run. Re-running is harmless: an open
+# PR is updated and a week the hub already has is skipped.
+if [ "$SUBMIT" = "1" ]; then
+    say "submitting $REFERENCE_DATE to the FluSight hub"
+    HUB_RESULT=$("$REPO/scripts/submit_flusight.sh" "$REFERENCE_DATE" 2>&1 | tail -1)
+    say "$HUB_RESULT"
+    OUTCOME="$OUTCOME; $HUB_RESULT"
+    # Anything but "already in the hub" is worth a mail: a new PR, or a failure.
+    case "$HUB_RESULT" in
+        *"already in the hub"*) ;;
+        *) HUB_NEWS=1 ;;
+    esac
+fi
+
 # A re-run in a week whose locations are already in the archive forecasts
 # nothing and has nothing to say, so it says nothing: mail is for a week that
 # produced a forecast, or tried to and failed. An unreadable summary counts as
 # a failure and is mailed, on the theory that a run which cannot report what it
 # did is itself the news.
-if [ "$STATUS" = 0 ] \
+if [ "$STATUS" = 0 ] && [ "$HUB_NEWS" = 0 ] \
    && [ "$(awk '{print $2}' <<<"$SUMMARY")" = "0" ] \
    && [ "$(awk '{print $6}' <<<"$SUMMARY")" = "0" ]; then
     QUIET=1
