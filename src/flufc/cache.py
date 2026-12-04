@@ -8,6 +8,8 @@ fact and want to know what was knowable at the time.
 
 import hashlib
 import json
+import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -67,8 +69,13 @@ def fetch(url, *, data=None, headers=None, timeout=30, ttl=0, cache_dir=None,
     if path is not None:
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(
+            # Written aside and renamed, so a parallel run never reads half
+            # an entry and two writers never interleave.
+            tmp = path.with_name(f"{path.name}.{os.getpid()}."
+                                 f"{threading.get_ident()}.tmp")
+            tmp.write_text(json.dumps(
                 {"url": url, "fetched_at": time.time(), "body": body}))
+            os.replace(tmp, path)
         except OSError:
             pass  # a cache we cannot write to is not a reason to fail the call
 

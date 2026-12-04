@@ -15,7 +15,8 @@
 # before the week happened.
 #
 #   ./scripts/weekly.sh                 forecast, rebuild, commit, push
-#   FLUFC_LOCATIONS="US CA NY" ./scripts/weekly.sh
+#   FLUFC_LOCATIONS="US CA NY" ./scripts/weekly.sh   (default: all 53)
+#   FLUFC_WORKERS=4 ./scripts/weekly.sh   locations forecast at once (6)
 #   FLUFC_PUSH=0 ./scripts/weekly.sh    do everything but publish to this repo
 #   FLUFC_SUBMIT=0 ./scripts/weekly.sh  no PR to the CDC FluSight hub
 #                                       (scripts/submit_flusight.sh)
@@ -46,7 +47,8 @@
 set -uo pipefail
 
 REPO=${FLUFC_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
-LOCATIONS=${FLUFC_LOCATIONS:-US}
+LOCATIONS=${FLUFC_LOCATIONS:-all}   # "all": every FluSight location, US first
+WORKERS=${FLUFC_WORKERS:-6}
 PUSH=${FLUFC_PUSH:-1}
 SUBMIT=${FLUFC_SUBMIT:-1}       # 0: do not send a PR to the FluSight hub
 HUB_NEWS=0
@@ -54,9 +56,11 @@ STOP_MODEL=${FLUFC_STOP_MODEL:-1}
 QWEN=${QWEN_BIN:-$HOME/.local/bin/qwen}
 QWEN_SBATCH=${QWEN_SBATCH:-$HOME/LLM-qwen/serve_qwen.sbatch}
 EMAIL=${FLUFC_EMAIL:-}
-# Minutes before the deadline at which the run stops waiting for a GPU. A
-# forecast takes about ten minutes once the model answers.
-MARGIN=${FLUFC_MARGIN_MIN:-30}
+# Minutes before the deadline at which the run stops waiting for a GPU. One
+# location takes 3-16 minutes once the model answers. No new location starts
+# in the last 30 minutes, and the run is killed 10 minutes before the
+# deadline, so the PR to the hub always goes out with what is finished.
+MARGIN=${FLUFC_MARGIN_MIN:-40}
 
 # cron hands us a nearly empty environment, and USER is not in it. The qwen
 # helper indexes its Slurm job and its scratch log dir off USER under `set -u`,
@@ -71,7 +75,7 @@ export PYTHONPATH="$REPO/src${PYTHONPATH:+:$PYTHONPATH}"
 # The coming Saturday (today, on a Saturday), whether its deadline has passed
 # (1 if the run is still in time, 0 if not), and the epoch second at which to
 # stop waiting for a GPU.
-read -r REFERENCE_DATE IN_TIME CUTOFF < <(MARGIN="$MARGIN" python3 - <<'EOF'
+read -r REFERENCE_DATE IN_TIME CUTOFF STOP_AT HARD_STOP < <(MARGIN="$MARGIN" python3 - <<'EOF'
 import datetime as dt, os
 from zoneinfo import ZoneInfo
 et = ZoneInfo("America/New_York")
@@ -80,7 +84,10 @@ saturday = now.date() + dt.timedelta(days=(5 - now.weekday()) % 7)
 deadline = dt.datetime.combine(saturday - dt.timedelta(days=3),
                                dt.time(23, 0), et)
 cutoff = deadline - dt.timedelta(minutes=int(os.environ["MARGIN"]))
-print(saturday.isoformat(), int(now < deadline), int(cutoff.timestamp()))
+stop_at = deadline - dt.timedelta(minutes=30)
+hard_stop = deadline - dt.timedelta(minutes=10)
+print(saturday.isoformat(), int(now < deadline), int(cutoff.timestamp()),
+      int(stop_at.timestamp()), int(hard_stop.timestamp()))
 EOF
 )
 
@@ -90,9 +97,15 @@ EOF
 if [ "${1:-}" = queue ]; then
     [ "$IN_TIME" = 1 ] || exit 0
     todo=0
-    for loc in $LOCATIONS; do
-        [ -f "forecasts/$REFERENCE_DATE/$loc.json" ] || todo=1
-    done
+    if [ "$LOCATIONS" = all ]; then
+        done_n=$(ls "forecasts/$REFERENCE_DATE" 2>/dev/null \
+                 | grep -E '^[A-Z0-9]+\.json$' | wc -l)
+        [ "$done_n" -ge 53 ] || todo=1
+    else
+        for loc in $LOCATIONS; do
+            [ -f "forecasts/$REFERENCE_DATE/$loc.json" ] || todo=1
+        done
+    fi
     [ "$todo" = 1 ] || exit 0
     if [ -z "$(squeue -u "$USER" -h -n qwen-vllm 2>/dev/null)" ]; then
         sbatch "$QWEN_SBATCH"
@@ -188,31 +201,61 @@ fi
 # the API answers, which takes about four minutes from cold -- but it gives up
 # after 20 minutes in the queue. A pending job stays queued when it does, so
 # calling it again keeps the job's place; this does that until the cutoff.
-if [ -x "$QWEN" ]; then
+# Returns 1 if the model is still not up at the cutoff.
+model_up() {
+    [ -x "$QWEN" ] || { say "no qwen helper at $QWEN; assuming a server is already reachable"; return 0; }
     say "bringing the model up (waiting until $(date -d "@$CUTOFF" +%H:%M) at most)"
     while :; do
         # Checked before each try: `timeout 0` would mean no limit at all.
         LEFT=$(( CUTOFF - $(date +%s) ))
-        if [ "$LEFT" -le 0 ]; then
-            say "no GPU before the cutoff; skipping $REFERENCE_DATE"
-            OUTCOME="no GPU before the deadline for $REFERENCE_DATE"
-            exit 3
-        fi
-        timeout "$LEFT" "$QWEN" up && break
+        [ "$LEFT" -gt 0 ] || return 1
+        timeout "$LEFT" "$QWEN" up && return 0
         say "model not up yet; still waiting"
         sleep 60
     done
-else
-    say "no qwen helper at $QWEN; assuming a server is already reachable"
-fi
+}
 
-say "forecasting"
-python3 -m flufc.cli weekly --locations $LOCATIONS \
-    --reference-date "$REFERENCE_DATE"
-STATUS=$?
+# The group partitions preempt: the owners took the GPU back 6 minutes into a
+# test run (2026-12-03), and every location still to go failed. So a run with
+# failures brings the model up again and goes on with the locations not yet in
+# the archive, up to three tries, while new locations may still start. If the
+# GPU never comes, the hub step below still sends whatever is finished.
+STATUS=3
+for attempt in 1 2 3; do
+    if ! model_up; then
+        say "no GPU before the cutoff for $REFERENCE_DATE"
+        [ "$attempt" = 1 ] && OUTCOME="no GPU before the deadline for $REFERENCE_DATE"
+        break
+    fi
+    say "forecasting, try $attempt ($WORKERS at a time; no new location after" \
+        "$(date -d "@$STOP_AT" +%H:%M), killed at $(date -d "@$HARD_STOP" +%H:%M))"
+    # Each finished location is archived as it lands, so a run that is killed
+    # still leaves everything it finished for the hub step below.
+    LEFT=$(( HARD_STOP - $(date +%s) ))
+    if [ "$LEFT" -le 0 ]; then
+        say "too close to the deadline to forecast"
+        STATUS=7
+        break
+    fi
+    timeout -k 30 "$LEFT" python3 -m flufc.cli weekly --locations $LOCATIONS \
+        --reference-date "$REFERENCE_DATE" --workers "$WORKERS" \
+        --stop-at "$STOP_AT"
+    STATUS=$?
+    if [ "$STATUS" = 124 ] || [ "$STATUS" = 137 ]; then
+        say "forecasting cut off at $(date +%H:%M) to leave time for the hub"
+        break
+    fi
+    [ "$STATUS" = 0 ] && break
+    [ "$(date +%s)" -lt "$STOP_AT" ] || break
+    say "some locations failed (exit $STATUS); trying them again"
+done
 say "flufc weekly exited $STATUS"
 SUMMARY=$(grep -E "^made [0-9]" "$LOG" | tail -1)
-OUTCOME="${SUMMARY:-no summary} (exit $STATUS)"
+if [ -n "$SUMMARY" ]; then
+    OUTCOME="$SUMMARY (exit $STATUS)"
+elif [ "$OUTCOME" = "did not finish" ]; then
+    OUTCOME="no summary (exit $STATUS)"
+fi
 
 # Submit to the CDC FluSight hub as a pull request, before the publishing
 # steps below, any of which can end the run. Re-running is harmless: an open
@@ -259,6 +302,8 @@ NEW=$(git diff --cached --name-only -- forecasts \
       | grep -E 'forecasts/[0-9-]+/[A-Z0-9]+\.json$' \
       | sed -E 's|forecasts/([0-9-]+)/([A-Z0-9]+)\.json|\1 \2|' | tr '\n' ',' \
       | sed 's/,$//')
+N_NEW=$(tr ',' '\n' <<<"$NEW" | grep -c .)
+[ "$N_NEW" -gt 4 ] && NEW="${REFERENCE_DATE} ($N_NEW locations)"
 git commit -q -m "forecasts: ${NEW:-site rebuild}" \
            -m "Made by scripts/weekly.sh on $(hostname -s) at $STAMP." \
     || { say "commit failed"; exit 4; }

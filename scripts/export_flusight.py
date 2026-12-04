@@ -205,20 +205,38 @@ def main(argv=None):
             raise ExportError(f"{tasks_path} not found; is --hub a clone of "
                               f"FluSight-forecast-hub?")
         week = REPO / "forecasts" / ref.isoformat()
+        # The archive writes a location's .json after its .csv, so a .csv
+        # without one is a run that was cut off and is left out.
         paths = ([week / f"{loc}.csv" for loc in args.locations]
-                 if args.locations else sorted(week.glob("*.csv")))
+                 if args.locations else
+                 sorted(c for c in week.glob("*.csv")
+                        if c.with_suffix(".json").is_file()))
         missing = [str(x) for x in paths if not x.is_file()]
         if missing or not paths:
             raise ExportError(f"no forecast for {ref}: "
                               f"{', '.join(missing) or week}")
 
-        rows = read_rows(paths, ref.isoformat())
-        groups = check(rows, load_round(tasks_path, ref.isoformat()),
-                       ref.isoformat())
+        # The hub rejects a file in which any location is wrong, so a
+        # location that fails the checks is dropped, and the rest still go.
+        tasks = load_round(tasks_path, ref.isoformat())
+        rows, dropped = [], []
+        for path in paths:
+            try:
+                part = read_rows([path], ref.isoformat())
+                check(part, tasks, ref.isoformat())
+                rows.extend(part)
+            except ExportError as e:
+                dropped.append(path.stem)
+                print(f"warning: leaving out {path.stem}: {e}",
+                      file=sys.stderr)
+        if not rows:
+            raise ExportError(f"no location for {ref} passes the hub checks")
+        groups = check(rows, tasks, ref.isoformat())
         locations = sorted({r["location"] for r in rows},
                            key=lambda c: (c != "US", c))
         print(f"{ref}: {len(rows)} rows, {len(groups)} quantile tasks, "
-              f"locations {' '.join(locations)} -- passes the hub checks")
+              f"{len(locations)} locations -- passes the hub checks"
+              + (f"; left out {' '.join(dropped)}" if dropped else ""))
 
         out = (args.hub / "model-output" / args.model_id
                / f"{ref}-{args.model_id}.csv")

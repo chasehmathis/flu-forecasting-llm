@@ -15,6 +15,9 @@ import argparse
 import datetime as dt
 import json
 import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from . import archive, config, site, standings, tools
@@ -25,7 +28,7 @@ from .evaluate import score_submission
 from .forecast import HORIZONS, most_recent_saturday
 from .llm import LLMError, QwenClient
 from .prompts import FORECAST_SYSTEM, RESEARCH_SYSTEM, forecast_task
-from .tools.surveillance import resolve_location
+from .tools.surveillance import locations as all_locations, resolve_location
 
 DIM, BOLD, CYAN, YELLOW, RESET = (
     ("\033[2m", "\033[1m", "\033[36m", "\033[33m", "\033[0m")
@@ -138,7 +141,7 @@ def _forecast_once(client, settings, args, location, reference_date, horizons,
     if forecast is None:
         print(f"\n{YELLOW}No forecast submitted (stopped: {result.stopped}). "
               f"Try --max-steps higher, or raise max_tokens.{RESET}")
-        _finish(result, settings, args, kind="forecast")
+        _finish(result, settings, args, kind=f"forecast-{location['location']}")
         return None, result
 
     forecast.model_id = f"qwen-agent/{settings.model}"
@@ -151,7 +154,8 @@ def _forecast_once(client, settings, args, location, reference_date, horizons,
     forecast.write_csv(out)
     print(f"\nwrote {out}")
 
-    transcript = _finish(result, settings, args, kind="forecast",
+    transcript = _finish(result, settings, args,
+                         kind=f"forecast-{location['location']}",
                          extra={"forecast": forecast.to_dict()})
     if archive_it:
         record = archive.save(settings.archive_dir, forecast,
@@ -185,7 +189,13 @@ def cmd_weekly(args):
         settings.archive_dir = Path(args.archive)
     reference_date = args.reference_date or most_recent_saturday()
     horizons = args.horizons or [0, 1, 2, 3]
-    locations = [resolve_location(name) for name in args.locations]
+    if [name.lower() for name in args.locations] == ["all"]:
+        # The US first and then by population, so a run cut short by the
+        # deadline has the locations that matter most.
+        locations = sorted(all_locations(), key=lambda r: (
+            r["location"] != "US", -r["population"]))
+    else:
+        locations = [resolve_location(name) for name in args.locations]
 
     print(f"{BOLD}weekly run{RESET}  reference_date {reference_date}  "
           f"{len(locations)} location(s)\n")
@@ -203,28 +213,94 @@ def cmd_weekly(args):
     # everything has landed should refresh the site, not demand a GPU.
     client = _client(args)[0] if todo else None
 
-    made, failed = [], []
-    for location in todo:
-        code = location["location"]
+    made, failed, late = [], [], []
+
+    def one(location):
+        """'made', 'failed' or 'late' for one location; never raises."""
+        if args.stop_at and time.time() >= args.stop_at:
+            return "late"
         try:
             forecast, _ = _forecast_once(client, settings, args, location,
                                          reference_date, horizons)
-        except (LLMError, tools.ToolError) as e:
-            print(f"{YELLOW}{location['location_name']}: {e}{RESET}")
-            failed.append(code)
-            continue
-        (made if forecast is not None else failed).append(code)
+        except Exception as e:      # one bad location must not end the batch
+            print(f"{YELLOW}{location['location_name']}: "
+                  f"{type(e).__name__}: {e}{RESET}")
+            return "failed"
         print()
+        return "made" if forecast is not None else "failed"
+
+    outcome = {"made": made, "failed": failed, "late": late}
+    workers = max(1, args.workers or 1)
+    if workers == 1:
+        for location in todo:
+            outcome[one(location)].append(location["location"])
+    else:
+        started = time.time()
+        out = _GroupedStdout(sys.stdout)
+        sys.stdout = out
+        try:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                jobs = {pool.submit(out.capture, one, loc): loc for loc in todo}
+                for done, job in enumerate(as_completed(jobs), start=1):
+                    loc, status = jobs[job], job.result()
+                    outcome[status].append(loc["location"])
+                    print(f"{BOLD}[{done}/{len(todo)}]{RESET} "
+                          f"{loc['location_name']}: {status}  "
+                          f"({(time.time() - started) / 60:.1f} min elapsed)",
+                          flush=True)
+        finally:
+            sys.stdout = out.real
 
     print(f"{BOLD}made{RESET} {len(made)}   skipped {len(skipped)}   "
-          f"failed {len(failed)}")
+          f"failed {len(failed)}" + (f"   late {len(late)}" if late else ""))
     if failed:
         print(f"{YELLOW}failed: {', '.join(failed)}{RESET}")
+    if late:
+        print(f"{YELLOW}not started, past --stop-at: {', '.join(late)}{RESET}")
 
     if not args.no_site and (made or skipped):
         print()
         _build_site(settings, args, out=args.site_out)
-    return 1 if failed else 0
+    return 1 if failed or late else 0
+
+
+class _GroupedStdout:
+    """sys.stdout for parallel forecasts: each worker's output in one piece.
+
+    Run side by side, the agents' step-by-step logs would interleave line by
+    line. A worker's writes are held until its location finishes and then
+    written whole; the main thread writes straight through.
+    """
+
+    def __init__(self, real):
+        self.real = real
+        self.local = threading.local()
+        self.lock = threading.Lock()
+
+    def write(self, text):
+        buf = getattr(self.local, "buf", None)
+        if buf is None:
+            with self.lock:
+                return self.real.write(text)
+        buf.append(text)
+        return len(text)
+
+    def flush(self):
+        if getattr(self.local, "buf", None) is None:
+            self.real.flush()
+
+    def capture(self, fn, *args):
+        self.local.buf = []
+        try:
+            return fn(*args)
+        finally:
+            text, self.local.buf = "".join(self.local.buf), None
+            with self.lock:
+                self.real.write(text)
+                self.real.flush()
+
+    def __getattr__(self, name):        # isatty, encoding, fileno, ...
+        return getattr(self.real, name)
 
 
 
@@ -494,7 +570,13 @@ def build_parser():
     weekly = sub.add_parser(
         "weekly", help="forecast every location for this week, then rebuild")
     weekly.add_argument("--locations", nargs="+", default=["US"],
-                        help="locations to forecast (default: US)")
+                        help="locations to forecast, or 'all' for every "
+                             "FluSight location (default: US)")
+    weekly.add_argument("--workers", type=int, default=1,
+                        help="locations to forecast at once (default: 1)")
+    weekly.add_argument("--stop-at", type=float, default=0,
+                        help="epoch seconds after which no new location "
+                             "starts (runs already going finish)")
     weekly.add_argument("--reference-date", help="Saturday, YYYY-MM-DD")
     weekly.add_argument("--horizons", type=int, nargs="+", choices=HORIZONS)
     weekly.add_argument("--toolset", default="forecast",
