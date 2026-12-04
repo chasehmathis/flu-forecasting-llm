@@ -181,6 +181,8 @@ def main(argv=None):
                    help="allow a week whose deadline has passed (testing only)")
     p.add_argument("--dry-run", action="store_true",
                    help="run the checks, write nothing")
+    p.add_argument("--no-hints", action="store_true",
+                   help="do not print the git/gh steps (submit_flusight.sh does them)")
     args = p.parse_args(argv)
 
     try:
@@ -252,6 +254,8 @@ def main(argv=None):
         print(f"error: {e}", file=sys.stderr)
         return 1
 
+    if args.no_hints:
+        return 0
     branch = f"{args.model_id}-{ref}"
     print(f"""
 next, in {args.hub} (upstream = cdcepi/FluSight-forecast-hub, origin = your fork):

@@ -46,7 +46,7 @@ git checkout -q -f -B "$BRANCH" origin/main || fail "could not branch off main"
 # rejects late forecasts, so never set it for a real submission.
 python3 "$REPO/scripts/export_flusight.py" --hub "$HUB" \
     --reference-date "$REF" --model-id "$MODEL_ID" \
-    ${FLUFC_EXPORT_LATE:+--late} \
+    --no-hints ${FLUFC_EXPORT_LATE:+--late} \
     || fail "export failed for $REF, nothing submitted"
 
 git add "model-output/$MODEL_ID" "model-metadata/$MODEL_ID.yml"
