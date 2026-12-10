@@ -1,0 +1,47 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "09",
+  "location_name": "Connecticut",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:38:57",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of 273/322/450/638 for h0-h3, with loglinear (MAE 28.4) and seasonal (MAE 23.8) the best backtested. The last hub ensemble (ref 2026-12-05) had medians 224/266/309/338 \u2014 below the statistical consensus \u2014 but it was made before the 173\u2192217 (+25%) jump and before ILI accelerated to 3.51% (CT) / 4.77% (US), both still rising ~20%/wk. The season is clearly still climbing and not yet at peak: last year's CT peak was 778 in week of 2026-01-03 (week 1 of 2026), and we are at 217 in the equivalent week of this season, so there is substantial room to grow. I set medians slightly below the statistical consensus (240/300/380/470) because the ensemble's lower trajectory and the decelerating week-over-week growth (+57%\u2192+25%) suggest the rise is moderating, but I kept them above the ensemble because ILI is still accelerating and the 217 is provisional (likely to revise up). Intervals are wide and right-skewed (lognormal, sigma 0.42\u21920.55) to cover: (a) the 2x spread between statistical methods, (b) the ensemble-vs-model disagreement, (c) the possibility of a sharp turn either way near peak, and (d) late-reporting revision of recent weeks.",
+  "medians": {
+    "0": 240.0,
+    "1": 300.0,
+    "2": 380.0,
+    "3": 470.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "09.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 15,
+    "seconds": 503.5,
+    "prompt_tokens": 14493,
+    "completion_tokens": 11613,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "get_flu_hospitalizations",
+      "list_hub_models",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-09-20261209-153857/transcript.json"
+  }
+}

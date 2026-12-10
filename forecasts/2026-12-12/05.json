@@ -1,0 +1,48 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "05",
+  "location_name": "Arkansas",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:45:14",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of 255/378/471/592 for h0-h3, with loglinear (best backtest MAE 14.3 at h3) and gbt (16.1) as the strongest individual methods. I moved the medians modestly above the consensus (280/430/560/720) because: (1) the last observed week (211) is provisional and revises upward as late reports arrive, so it is a floor; (2) the US national series is still accelerating (+13% wk/wk at 21,665) and the US hub ensemble (made a week ago) projects continued growth to ~30k by h3, implying Arkansas should keep climbing rather than plateau; (3) Arkansas ILI dipped -19% last week (4.49\u21923.62), which tempers the growth rate but not the direction. The hub ensemble for Arkansas (made 2026-12-05, before the latest 211) had medians 199/235/265/284 \u2014 clearly stale given the +29% jump since, so I do not anchor on it. Intervals are widened well beyond the backtest 95% bounds (e.g. h3 backtest 307-1076 vs my 141-3678) because the season is near a possible peak/inflection, the methods disagree by 1.5-1.7x at h2-h3, and the recent upward revision risk is asymmetric. Right-skewed lognormal shape throughout.",
+  "medians": {
+    "0": 280.0,
+    "1": 430.0,
+    "2": 560.0,
+    "3": 720.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "05.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 16,
+    "seconds": 498.7,
+    "prompt_tokens": 12049,
+    "completion_tokens": 13107,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "get_flu_hospitalizations",
+      "get_hub_forecasts",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-05-20261209-154513/transcript.json"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "56",
+  "location_name": "Wyoming",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T16:02:29",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) at h0=47, h1=59, h2=66, h3=101, with seasonal and gbt having the lowest backtest MAE (~4.6). I moved off it modestly upward: the last observed week (2026-12-05 = 38) is provisional and revises upward as late reports arrive, and the recent trajectory is strongly rising (13\u219225\u219224\u219238, +58% last week) while the national series is still climbing (+13% last week, 21,665 admissions). The prior-week hub ensemble (ref 2026-12-05) had medians 32/38/45/50, which were clearly below the realized 38 for h0 and below the current model consensus; I trust the models more than that stale ensemble. ILI in Wyoming is also rising (4.37% last week, +41%). Medians set at 50/60/75/95, roughly at or slightly above the model consensus, reflecting continued growth toward the seasonal peak. Intervals are wide and right-skewed (lognormal shape, sigma 0.55-0.70) because: (a) the methods disagree by ~1.4x at each horizon, (b) we are near a possible inflection as the season accelerates, (c) small-count Poisson noise, and (d) the backtest intervals assume the near future resembles the recent past, which is too narrow given the accelerating trend. Horizon 3 is visibly wider than horizon 0.",
+  "medians": {
+    "0": 50.0,
+    "1": 60.0,
+    "2": 75.0,
+    "3": 95.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "56.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 11,
+    "seconds": 192.0,
+    "prompt_tokens": 9691,
+    "completion_tokens": 6565,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-56-20261209-160229/transcript.json"
+  }
+}

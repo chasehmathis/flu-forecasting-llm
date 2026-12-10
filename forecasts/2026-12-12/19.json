@@ -1,0 +1,47 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "19",
+  "location_name": "Iowa",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:40:57",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) at h0=113, h1=181, h2=168, h3=166, with the linear model (best backtest MAE at h1-h3) and gbt as the two most informative. The hub ensemble's last submission (ref 2026-12-05) had medians 78/98/129/158 for h0-h3, but that was made before the 107-admission week of 2026-12-05 landed, so it is stale. The recent trajectory is strongly upward: 26\u219255\u219259\u2192107 over the last four weeks, and the national series is still climbing (+13% last week, 21,665 admissions) with no sign of a peak. ILI in Iowa is also rising (0.71\u21920.73\u21920.89). I moved the median above the consensus and the stale ensemble: h0\u2248140 (the 107 last week is a floor, not a centre, and growth is still positive), h1\u2248200, h2\u2248240, h3\u2248280, reflecting continued growth that decelerates toward the seasonal peak. Intervals are wide and right-skewed (lognormal, sigma 0.55-0.70) because the methods disagree by up to 3.5x at h1, the season is near an inflection, and late reporting will push recent weeks upward.",
+  "medians": {
+    "0": 140.0,
+    "1": 200.0,
+    "2": 240.0,
+    "3": 280.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "19.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 15,
+    "seconds": 292.1,
+    "prompt_tokens": 11543,
+    "completion_tokens": 7710,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "search_web",
+      "get_flu_hospitalizations",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-19-20261209-154057/transcript.json"
+  }
+}

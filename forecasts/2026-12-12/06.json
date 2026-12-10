@@ -1,0 +1,43 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "06",
+  "location_name": "California",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:05:22",
+  "rationale": "Anchor: the bias-corrected statistical consensus (median across persistence/linear/loglinear/seasonal/gbt) and the prior-week FluSight ensemble. California is in a second wave: a first wave peaked Feb 2026 (~2151), troughed to ~79 in early Aug, and is now climbing to 2000 (week ending 12-05, provisional) with decelerating growth (+1%, +7% over the last two weeks). The ensemble's h1 (2145) and h2 (2223) for the 12-05 reference are the closest external read on my h0/h1, and the statistical methods cluster at 2280-2675 for h0. I set medians at 2400 (h0), 2550 (h1), 2700 (h2), 2850 (h3) \u2014 modestly above the ensemble's flat ~2150-2220 because the last two weeks still show positive momentum and the 12-05 point is a floor that will revise upward, but well below the linear/persistence extrapolations (2937-4551) because growth is clearly decelerating and the seasonal analogue (4313 at h1) is an outlier from a different wave shape. ILI in CA (5.94%, +19% last week) and nationally (4.77%, +13%) confirm the season is still rising, supporting a gentle upward drift rather than a plateau. Intervals are right-skewed (lognormal, sigma 0.18-0.24) and widen with horizon to cover the method disagreement (h3 spans 1009-4673 across methods) and the inflection risk near the seasonal peak.",
+  "medians": {
+    "0": 2147.0,
+    "1": 2253.0,
+    "2": 2356.0,
+    "3": 2456.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "06.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 11,
+    "seconds": 315.2,
+    "prompt_tokens": 10237,
+    "completion_tokens": 8256,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-06-20261209-150522/transcript.json"
+  }
+}

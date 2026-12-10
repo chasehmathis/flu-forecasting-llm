@@ -1,0 +1,50 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "51",
+  "location_name": "Virginia",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:20:07",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) was 729/912/1326/1732 for h0-h3, but methods disagree by 2-2.3x at h1-h3. The best backtest performer (gbt, MAE 34.6) sits at the low end (729/625/790/1106) while loglinear (MAE 109) sits at the high end. The hub ensemble's last submission (ref 2026-12-05) had medians 589/703/805/846, made before the latest two weeks of acceleration. The recent trajectory is the key signal: Virginia admissions went 149\u2192174\u2192277\u2192482\u2192497 over the last five weeks, with the last two weeks essentially flat (+3%) after a +74% jump. ILI is still climbing sharply (3.95\u21925.11, +29% last week) and nationally the season is still accelerating (US +13% last week after +27% the week before). The flatness of the last week suggests we may be near a peak or plateau, but ILI momentum argues the peak is not yet in. I anchor near the gbt/seasonal middle (~500-700 for h0) and let growth continue at a decelerating rate: h0 ~497 (last week, likely to revise up), h1 ~650 (modest growth as ILI still rising), h2 ~820, h3 ~1000 (approaching peak). I am below the loglinear/linear high end because the last week's flatness and the seasonal model's wide backtest interval suggest deceleration is starting. Intervals are wide (lognormal sigma 0.30-0.52) to cover the 2x method disagreement, the provisional nature of recent weeks, and the possibility of a sharp peak or early turn.",
+  "medians": {
+    "0": 497.0,
+    "1": 650.0,
+    "2": 820.0,
+    "3": 1000.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "51.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 18,
+    "seconds": 430.7,
+    "prompt_tokens": 13834,
+    "completion_tokens": 11531,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-51-20261209-152007/transcript.json"
+  }
+}

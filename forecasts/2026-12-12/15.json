@@ -1,0 +1,45 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "15",
+  "location_name": "Hawaii",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:55:28",
+  "rationale": "Anchor: persistence (best backtest MAE at h3, 26.5, and the only method that beats flat at every horizon), with the model-consensus median (47/42/31/22) as a cross-check. The series is in a clear post-peak decline: 99 (Oct 17) \u2192 85 \u2192 81 \u2192 65 \u2192 53 \u2192 41, roughly -20%/week, and the last observed week (41) is provisional and likely to revise up, so I treat it as a floor. I set h0 median at 49 (persistence's bias-corrected value, slightly above the last observed point to allow for late-report revision), then let the decline continue gently: h1 42, h2 34, h3 28. This is between persistence (which assumes flat) and the linear/GBT methods (which extrapolate the decline further); the seasonal analogue (55/50/32) is too high because last year's December was still rising toward a January peak, whereas this year's peak came in mid-October and has been falling since. The hub ensemble's last submission (2026-12-05) had medians ~52-55, consistent with my h0. Intervals are lognormal, right-skewed, and widened with horizon (log-sd 0.55 \u2192 0.72) to cover the method disagreement (h2 methods span 19-50, a 2.7x range) and the uncertainty of whether the decline continues or flattens near the seasonal trough.",
+  "medians": {
+    "0": 49.0,
+    "1": 42.0,
+    "2": 34.0,
+    "3": 28.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "15.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 13,
+    "seconds": 614.4,
+    "prompt_tokens": 12759,
+    "completion_tokens": 12972,
+    "tools": [
+      "get_flu_hospitalizations",
+      "get_hub_forecasts",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_hub_forecasts",
+      "fit_forecast_model",
+      "get_flu_hospitalizations",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-15-20261209-155528/transcript.json"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "24",
+  "location_name": "Maryland",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:22:22",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of 216/278/370/482 for h0-h3, with gbt (lowest backtest MAE, 17.6) and loglinear (26.1) as the most reliable. The hub ensemble's last submission (ref 2026-12-05) gave medians 217/277/333/392 for the same weeks, so my h0/h1 sit right on the ensemble and the consensus; I am modestly above the ensemble at h2/h3 because the ensemble was made a week earlier, before the 185 (12/05) and the strong ILI acceleration.\n\nWhat moved me: the season is clearly accelerating. Admissions have risen 115\u2192167\u2192185 over the last three weeks (+28%, +45%, +11%), and ILI is climbing fast \u2014 Maryland 2.66\u21923.29 (+24%) and national 4.22\u21924.77 (+13%) in the last two weeks, both still rising with no plateau. The seasonal analogue (294/459/458/492) is the highest method and is consistent with a peak around early January, matching last year's peak of 828 in the week of 2026-01-03. I therefore lean toward the upper half of the method spread at h2/h3 rather than the gbt/linear lower values, but I do not extrapolate the recent +20-45% growth to its full force, since growth typically decelerates near the peak.\n\nUncertainty: I widened well beyond the backtest intervals because (a) the last observed week (185) is provisional and revises upward, so it is a floor not a centre; (b) the methods disagree by up to 1.8x at h1, which is real measured uncertainty; and (c) we are near the seasonal peak/inflection, where flu turns faster than it looks. Intervals grow with horizon (h0 95% \u2248 125-405, h3 \u2248 237-972) and are right-skewed, as admissions distributions are.",
+  "medians": {
+    "0": 225.0,
+    "1": 290.0,
+    "2": 370.0,
+    "3": 480.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "24.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 11,
+    "seconds": 299.9,
+    "prompt_tokens": 10092,
+    "completion_tokens": 7283,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-24-20261209-152222/transcript.json"
+  }
+}

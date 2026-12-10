@@ -1,0 +1,43 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "37",
+  "location_name": "North Carolina",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:14:11",
+  "rationale": "Anchor: the statistical-model consensus for NC (median across methods) was 1034/1452/1883/2448 for h0-h3, with loglinear (MAE 81.6) and seasonal (69.1) the best backtested. The prior-week hub ensemble (ref 2026-12-05) had medians 861/1003/1109/1181, but that was made before the 2026-12-05 week's +8% growth and the ILI acceleration to 3.93% (+25% wk/wk), so it is stale and too low. I moved the anchor up modestly toward the gbt/seasonal end of the model spread (1000/1350/1900/2500) because NC is still in its steep exponential growth phase (US +13% wk/wk, NC +8% but ILI +25% suggests hospitalizations lagging the outpatient signal and likely to keep climbing), and the last observed week (766) is provisional and will revise upward. Intervals are wide and right-skewed (lognormal, sigma 0.45-0.60) to cover the method disagreement (1.3-1.7x spread), the near-inflection risk of a flu peak, and the upward revision of recent weeks.",
+  "medians": {
+    "0": 1000.0,
+    "1": 1350.0,
+    "2": 1900.0,
+    "3": 2500.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "37.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 11,
+    "seconds": 459.1,
+    "prompt_tokens": 10258,
+    "completion_tokens": 7804,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-37-20261209-151411/transcript.json"
+  }
+}

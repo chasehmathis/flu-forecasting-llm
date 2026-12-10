@@ -1,0 +1,46 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "35",
+  "location_name": "New Mexico",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:48:37",
+  "rationale": "Anchor: loglinear (best backtest MAE at h3, 15.5, 100% 95% hit) with medians 172/196/300/448, cross-checked against the seasonal analogue (150/258/489/442) and the prior-week hub ensemble (120/149/181/191). The season is in clear exponential growth: admissions 18\u219250\u219238\u219248\u219249\u219283\u219293\u2192127 over the last 8 weeks, and ILI is still climbing (5.17\u21926.75, +30% wk/wk), so the hub ensemble from a week ago is stale-low. I set medians between loglinear and seasonal: 150 (h0, near the 127 floor with upward revision), 210 (h1, ~+30% growth), 280 (h2, growth moderating toward peak), 380 (h3, near-peak plateau). The 2025-26 peak was ~409 in early January, so h3 at 380 is consistent with a similar peak. Intervals are wide and right-skewed (lognormal, sigma 0.55\u21920.70 by horizon) to cover method disagreement (h3 spans 262-448), the inflection risk as the season approaches peak, and late-reporting upward revision of the recent weeks.",
+  "medians": {
+    "0": 150.0,
+    "1": 210.0,
+    "2": 280.0,
+    "3": 380.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "35.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 14,
+    "seconds": 479.5,
+    "prompt_tokens": 10844,
+    "completion_tokens": 10215,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "get_hub_forecasts",
+      "search_web",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-35-20261209-154837/transcript.json"
+  }
+}

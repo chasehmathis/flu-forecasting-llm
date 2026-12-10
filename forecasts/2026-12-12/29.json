@@ -1,0 +1,58 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "29",
+  "location_name": "Missouri",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:28:46",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) at h0=267, h1=320, h2=342, h3=532, with the seasonal analogue (best backtest MAE 24.9) and gbt (28.7) running higher. I moved the centre modestly above the consensus to ~345/410/475/540 because (1) the last observed week (243, 2026-12-05) is provisional and revises upward as late reports arrive, so it is a floor not a centre; (2) the national picture is still accelerating (US admissions 21,665 in the latest week, +13% wk/wk, and national %ILI 4.77% still rising), so the seasonal analogue's h2/h3 (518/567) is the more defensible trajectory than persistence's flat 337/422; (3) the most recent hub ensemble (ref 2026-12-05) had medians 260/330/422/510, and my centres sit ~10-15% above that, consistent with the continued upward revision and the fact that the ensemble was issued before the latest week's data. I did not depart further because the ensemble is a strong prior and the growth is decelerating (US +13% vs +27% prior week). Intervals are wide and right-skewed: the methods disagree by up to ~2x at h2/h3 (persistence 337 vs gbt 647), the season is near its peak/inflection where flu turns faster than it looks, and late-reporting revision pushes the upper tail. The 95% intervals (2.5%-97.5%) span roughly 130-750 at h0 widening to 175-1420 at h3, covering the full spread of the statistical methods plus the hub ensemble's own 97.5% bounds.",
+  "medians": {
+    "0": 345.0,
+    "1": 410.0,
+    "2": 475.0,
+    "3": 540.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "29.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 26,
+    "seconds": 537.1,
+    "prompt_tokens": 14889,
+    "completion_tokens": 11502,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "search_web",
+      "search_web",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-29-20261209-152846/transcript.json"
+  }
+}

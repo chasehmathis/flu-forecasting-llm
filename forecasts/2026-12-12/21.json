@@ -1,0 +1,47 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "21",
+  "location_name": "Kentucky",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:36:05",
+  "rationale": "Kentucky is in a steep, still-accelerating rise: 199 (11/14) \u2192 250 \u2192 393 \u2192 446 (12/05), with ILI jumping +61% last week to 4.08% and the US at 21,665 admissions. The statistical consensus median (560/680/872/1144) sits between the damped loglinear (484/620/796/889) and the seasonal analogue (693/1158/1187/1338); the seasonal method has the best backtest MAE at h3 (31.9) and its intervals are wide, so I anchor on the consensus and lean modestly toward the seasonal side, since the current trajectory is steeper than the recent damped fit implies. The hub ensemble's last submission (ref 12/05) was far below current levels (median 361 for the week that turned out to be 446), so it is stale and I depart from it on the strength of the now-observed acceleration. I set medians at 620/760/950/1150 \u2014 roughly the consensus, nudged up ~5-10% for the still-rising momentum and the provisional (likely-to-revise) last week. Intervals are right-skewed lognormal, widened with horizon (sd 0.30\u21920.38) to cover the method disagreement (1.4-1.9x spread) and the fact that flu turns faster than it looks near a peak; the last observed point is treated as a floor, not a centre.",
+  "medians": {
+    "0": 620.0,
+    "1": 760.0,
+    "2": 950.0,
+    "3": 1150.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "21.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 15,
+    "seconds": 443.8,
+    "prompt_tokens": 11746,
+    "completion_tokens": 8904,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-21-20261209-153604/transcript.json"
+  }
+}

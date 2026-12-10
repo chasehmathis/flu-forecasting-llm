@@ -1,0 +1,48 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "30",
+  "location_name": "Montana",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:59:17",
+  "rationale": "Anchor: the gbt model (best backtest MAE at h3, 11.5) and the seasonal analogue, which agree the season is still climbing; I started near gbt medians (114/161/250/276) but trimmed them modestly toward the persistence/linear cluster because the US national growth rate is decelerating (+13% last week after +27%), suggesting Montana's +35% week is near the top of the rise. The hub ensemble (last submitted 2026-12-05) sat low (65/74/83/87) but was made before the 81-admission week and before ILI accelerated to 1.70%; it is stale, so I sit well above it. Montana ILI is rising fast (1.35\u21921.70, +26%) and the national season is severe (US at 21,665 admissions, 6.37/100k), supporting continued growth through h2-h3. The last observed week (81) is provisional and a floor, not a centre. Intervals are wide and right-skewed (lognormal, sigma 0.30\u21920.36 by horizon) to cover the 2.3-2.6x spread between statistical methods, the possibility of a sharp seasonal peak, and late-reporting revisions; h3 is visibly wider than h0.",
+  "medians": {
+    "0": 110.0,
+    "1": 140.0,
+    "2": 180.0,
+    "3": 230.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "30.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 16,
+    "seconds": 495.2,
+    "prompt_tokens": 11273,
+    "completion_tokens": 12477,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "search_web",
+      "get_flu_hospitalizations",
+      "get_hub_forecasts",
+      "get_hub_forecasts",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-30-20261209-155917/transcript.json"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "16",
+  "location_name": "Idaho",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:51:02",
+  "rationale": "Anchor: the hub ensemble's last submission (ref 2026-12-05) had h0=93, h1=109, h2=131, h3=136, and the statistical models' consensus medians (30/51/58/63) were dragged down by the most recent observed week. The decisive fact is that the last observed week (2026-12-05) collapsed 70% to 22 admissions, yet the national series rose +13% (21,665) and Idaho ILI rose +4% (4.58%) in that same week \u2014 a 70% drop in hospital admissions while outpatient ILI and the national hospitalization signal both keep rising is a late-reporting artifact, not a real decline. So I treat 22 as a floor, not a centre, and anchor near the ensemble's h0 (93), nudging slightly down to 88 for h0 to reflect that the ensemble was built before the dip and the season is decelerating (national growth slowing from +27% to +13%). I let the season continue to build modestly through h3 (140), consistent with the ensemble's upward trajectory and the still-rising ILI. I moved off the statistical-model consensus (which sat at 30-63) because those methods over-weight the single anomalous 22-week point; I moved off the ensemble only slightly (a few percent) because the ensemble is a strong prior and I have no evidence of a real downturn. Intervals are wide and right-skewed (lognormal, sigma 0.45-0.55) to cover: (a) the reporting-revision risk that the last point revises upward, (b) the 2.5-3x spread among statistical methods, and (c) the possibility the season peaks and turns faster than it looks. If next week's reported admissions for 2026-12-12 come in near 22 rather than ~90, the dip is real and my forecast is too high.",
+  "medians": {
+    "0": 88.0,
+    "1": 104.0,
+    "2": 122.0,
+    "3": 140.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "16.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 13,
+    "seconds": 457.4,
+    "prompt_tokens": 11078,
+    "completion_tokens": 8309,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_flu_hospitalizations",
+      "get_hub_forecasts",
+      "get_hub_forecasts",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-16-20261209-155102/transcript.json"
+  }
+}

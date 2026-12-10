@@ -1,0 +1,55 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "10",
+  "location_name": "Delaware",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:58:31",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) from compare_forecast_models, which I weighted toward the lower-backtest-error methods (gbt MAE 23.3, seasonal 26.3) rather than the aggressive loglinear. The hub ensemble had not yet submitted for 2026-12-12, so I used its 2026-12-05 submission as the prior: its h0 median 153 maps to my h0, h1 170 to my h1, h2 175 to my h2. The recent trajectory is the key signal: admissions jumped 30\u219274\u219275\u2192140\u2192119 over the last four weeks, with ILI climbing sharply (0.91\u21921.26\u21921.83) and still rising, so the season is mid-ascent, not yet at peak. I set h0 median ~140 (near the hub's 153, slightly below since the last observed week dipped -15% and is provisional/floor), h1 ~165 (mild continued rise as ILI accelerates), h2 ~210 (approaching the late-December/early-January peak seen last year, when the 2025-12-27 week hit 211), and h3 ~260 (early-January, near or just past peak before the typical early-January plateau/decline). I moved off the hub's flat-ish ensemble (which held ~150-175 across horizons) upward at h2/h3 because the ILI curve is still steeply rising and the seasonal analogue shows a clear December-January peak. Intervals are wide and right-skewed to cover the 2-3x spread between statistical methods at h2/h3, the near-inflection uncertainty (flu turns faster than it looks), and the fact that recent weeks revise upward as late reports arrive.",
+  "medians": {
+    "0": 174.0,
+    "1": 209.0,
+    "2": 272.0,
+    "3": 346.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "10.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 23,
+    "seconds": 382.7,
+    "prompt_tokens": 13861,
+    "completion_tokens": 9323,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-10-20261209-155831/transcript.json"
+  }
+}

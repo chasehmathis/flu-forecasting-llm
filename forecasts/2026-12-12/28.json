@@ -1,0 +1,60 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "28",
+  "location_name": "Mississippi",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:49:09",
+  "rationale": "Anchor: the statistical-model consensus for Mississippi (median ~575 at h0, ~770 h1, ~1042 h2, ~1422 h3), with loglinear the best backtest performer (MAE 68.5 at h3, 92-100% 95% hit). I moved the centre down to the last observed week (331) carried forward flat across all horizons, because the growth is clearly decelerating: US admissions grew +13% last week after +27% the week before, and Mississippi's own week-over-week went from +43% (Nov 28) to +2% (Dec 5). The seasonal analogue (1311 at h1) and loglinear (950 at h1) assume the surge continues, but the national curve is flattening and the prior season's peak (42,523 US in early Jan) was followed by a -30% drop. The hub ensemble's last submission (ref 12-05) had medians ~369/383/382/356, consistent with a flat-to-slightly-declining trajectory, supporting the flat anchor. The 2025-26 season peaked at 247 MS admissions (Dec 27, 2025); this season has already exceeded that (331), so a higher peak is plausible, but the deceleration argues against the loglinear/seasonal extrapolation. Intervals are wide (sigma 0.30-0.90 in log space) to cover the 2.2x spread between methods, the provisional nature of the last two weeks (likely to revise upward), and the possibility of either a continued surge or a sharp turn. Right-skewed: the upside (continued growth toward 1000+) is larger than the downside (sharp decline to ~100).",
+  "medians": {
+    "0": 331.0,
+    "1": 331.0,
+    "2": 331.0,
+    "3": 331.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "28.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 28,
+    "seconds": 611.8,
+    "prompt_tokens": 21057,
+    "completion_tokens": 13794,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-28-20261209-154909/transcript.json"
+  }
+}

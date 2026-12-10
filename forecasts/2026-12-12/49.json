@@ -1,0 +1,45 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "49",
+  "location_name": "Utah",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:38:39",
+  "rationale": "Anchor: the loglinear model (best backtest MAE at h3, 41.4) and the FluSight-ensemble's last submission (2026-12-05), which had medians ~215-268 and was clearly tracking a rising season. The single most important fact is that the last observed week (2026-12-05) dropped to 44, a -76% crash, while the national series kept rising (+13% to 21,665) and Utah ILI kept rising (+29% to 2.01%). A -76% one-week drop in hospitalizations with ILI and national admissions still climbing is almost certainly a reporting artifact (late/missing NHSN reports), not a real collapse. The 2026-12-05 point is a floor, not a centre. I therefore do NOT anchor on persistence (57) or the raw last value; I anchor on the loglinear/ensemble trajectory (~134-215) and let the season continue its modest rise. Medians: h0 150, h1 175, h2 200, h3 225 \u2014 roughly the ensemble's prior, slightly below it because the season is maturing and growth is decelerating (national +13%, not +27%). I widened the intervals well beyond the backtest bands because (a) the methods disagree by ~2.7x, (b) the last point is a suspected artifact that could revise upward, and (c) flu turns faster than it looks near a possible peak. Right-skewed, non-negative. What would change my mind: if the 2026-12-05 week revises up toward 150-180, my h0 is right; if it stays near 44 and ILI flattens, the season is turning and I am too high.",
+  "medians": {
+    "0": 150.0,
+    "1": 175.0,
+    "2": 200.0,
+    "3": 225.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "49.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 13,
+    "seconds": 429.6,
+    "prompt_tokens": 11484,
+    "completion_tokens": 9633,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_flu_hospitalizations",
+      "get_hub_forecasts",
+      "get_ili",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-49-20261209-153839/transcript.json"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "08",
+  "location_name": "Colorado",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:28:41",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of 435/529/759/976 for h0-h3, with loglinear (best h0-h2 backtest, MAE 11-24) and seasonal (best h3, MAE 19) as the strongest single methods. I kept the consensus medians essentially intact (435/540/760/980) because the recent trajectory is a clean, accelerating rise (344 last week, +26% wk/wk; %ILI 5.35% and still climbing at +10%), which supports continued growth through the peak, and the last observed week is provisional and likely to revise upward. The prior-week hub ensemble (median 246/298/358/384) was made before the acceleration and is well below the current level, so I departed from it on the strength of the now-observed growth. Intervals are widened well beyond the backtest 95% bands (log sd 0.55-0.80 vs backtest 0.41-0.66) because h3 spans a 2.6x disagreement between methods (gbt 399 vs persistence 1034) and the season is near its peak/inflection, where flu can turn faster than it looks; the right tail is left longer than the left to reflect right-skewed admissions counts.",
+  "medians": {
+    "0": 435.0,
+    "1": 540.0,
+    "2": 760.0,
+    "3": 980.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "08.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 13,
+    "seconds": 408.2,
+    "prompt_tokens": 11061,
+    "completion_tokens": 9014,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-08-20261209-152841/transcript.json"
+  }
+}

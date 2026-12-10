@@ -1,0 +1,46 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "27",
+  "location_name": "Minnesota",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:29:19",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of 234/304/351/497 for h0-h3, with the seasonal method (lowest backtest MAE at h3, 20.7) and gbt (24.0) as the strongest single methods. I moved the centre modestly above the raw consensus to ~260/360/430/520 because (a) the last observed week (207, 2026-12-05) is provisional and revises upward as late NHSN reports arrive, so it is a floor more than a centre; (b) the recent trajectory is strongly accelerating (+73%, +22%, +88% over the last three weeks) and ILI in Minnesota is still climbing (1.91% and rising, well above the ~1% threshold), consistent with a season still on its way up rather than near a peak; (c) the seasonal analogue (292/401/485/564) and gbt (270/391/351/261) bracket the consensus and both support continued growth through mid-December. The hub ensemble's last submission (ref 2026-12-05) had medians 164/218/287/335, i.e. below my centre, but it was made before the latest two weeks of acceleration and before the 207-week revision, so I sit above it. Uncertainty is widened well beyond the backtest intervals (which assume the near future resembles the recent past): the methods disagree by 1.4x-2.2x across horizons, the season is near an inflection where flu can turn faster than it looks, and h3 spans the typical seasonal peak/turn, so I use log-normal sd of 0.55/0.60/0.65/0.70 with right skew (upper tail well above the median). What would change my mind: a flattening or decline in ILI next week, or a FluView report showing the national season already peaking, would pull the centre down and narrow the upper tail.",
+  "medians": {
+    "0": 260.0,
+    "1": 360.0,
+    "2": 430.0,
+    "3": 520.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "27.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 14,
+    "seconds": 420.8,
+    "prompt_tokens": 11021,
+    "completion_tokens": 8378,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-27-20261209-152919/transcript.json"
+  }
+}

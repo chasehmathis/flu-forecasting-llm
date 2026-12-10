@@ -1,0 +1,46 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "55",
+  "location_name": "Wisconsin",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:27:50",
+  "rationale": "Anchor: the statistical-model consensus (median 221/261/300/348) and the most recent hub ensemble (ref 2026-12-05: medians 183/235/303/354), which I shifted forward one week. Wisconsin is in a clear exponential ascent: 53\u219258\u2192106\u2192134\u2192182 over the last five weeks, with national %ILI at 4.77% and still climbing (+13% wk/wk) and WI %ILI jumping +28% last week. The gbt (best h3 backtest MAE 31) and seasonal models both point to continued growth through early January, so I sit slightly above the consensus medians (220/270/330/400), consistent with the ensemble's own upward trajectory. The last observed week (182) is provisional and will likely revise up, so I treat it as a floor. Intervals are widened well beyond the backtest ranges because the season is near its peak/inflection, methods disagree by up to 2.3x at h3, and right-skew is large; the upper tail is deliberately long to cover a faster-than-expected peak.",
+  "medians": {
+    "0": 220.0,
+    "1": 270.0,
+    "2": 330.0,
+    "3": 400.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "55.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 14,
+    "seconds": 463.6,
+    "prompt_tokens": 11582,
+    "completion_tokens": 10204,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-55-20261209-152750/transcript.json"
+  }
+}

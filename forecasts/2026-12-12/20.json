@@ -1,0 +1,48 @@
+{
+  "reference_date": "2026-12-12",
+  "location": "20",
+  "location_name": "Kansas",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-09T15:43:45",
+  "rationale": "Anchor: the statistical-model consensus (median 87/108/145/155 for h0-h3) and the last hub ensemble (2026-12-05: 73/99/131/169). The recent trajectory is a clear, accelerating rise: 26 -> 20 -> 28 -> 42 -> 53 -> 79 over the last six weeks, with %ILI in Kansas jumping from 1.47 to 2.50 over the same span and still climbing. The last observed week (79) is provisional and will revise upward, so I treat it as a floor. The gbt model (best backtest MAE 11.3) forecasts 121/209/247/277, the seasonal analogue 87/181/192/173, and the hub ensemble a week earlier 73/99/131/169. I sit between the ensemble and gbt, leaning toward the upper half because the growth is still accelerating and the seasonal analogue suggests the peak (last year's peak was ~353 in early January) is still ahead. Medians: 90/115/150/180. Intervals are wide and right-skewed to cover the method disagreement (2x spread at h1-h3), the provisional-revision risk, and the fact that flu turns faster than it looks near the peak.",
+  "medians": {
+    "0": 90.0,
+    "1": 115.0,
+    "2": 150.0,
+    "3": 180.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-12",
+    "1": "2026-12-19",
+    "2": "2026-12-26",
+    "3": "2027-01-02"
+  },
+  "csv": "20.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 16,
+    "seconds": 305.9,
+    "prompt_tokens": 12790,
+    "completion_tokens": 8394,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-20-20261209-154345/transcript.json"
+  }
+}
