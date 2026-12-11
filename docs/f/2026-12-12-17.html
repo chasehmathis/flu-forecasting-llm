@@ -57,12 +57,12 @@ document.addEventListener("DOMContentLoaded", function () {
 <svg viewBox="0 0 760 320" class="chart" role="img" aria-label="Illinois forecast from 2026-12-12">
 <line class="grid" x1="54" y1="286.0" x2="746" y2="286.0"/>
 <text class="axis" x="46" y="290.0" text-anchor="end">0</text>
-<line class="grid" x1="54" y1="189.6" x2="746" y2="189.6"/>
-<text class="axis" x="46" y="193.6" text-anchor="end">500</text>
-<line class="grid" x1="54" y1="93.3" x2="746" y2="93.3"/>
-<text class="axis" x="46" y="97.3" text-anchor="end">1.0k</text>
-<line class="grid" x1="54" y1="-3.1" x2="746" y2="-3.1"/>
-<text class="axis" x="46" y="0.9" text-anchor="end">1.5k</text>
+<line class="grid" x1="54" y1="204.3" x2="746" y2="204.3"/>
+<text class="axis" x="46" y="208.3" text-anchor="end">500</text>
+<line class="grid" x1="54" y1="122.6" x2="746" y2="122.6"/>
+<text class="axis" x="46" y="126.6" text-anchor="end">1.0k</text>
+<line class="grid" x1="54" y1="40.8" x2="746" y2="40.8"/>
+<text class="axis" x="46" y="44.8" text-anchor="end">1.5k</text>
 <text class="axis" x="54.0" y="304.0" text-anchor="start">13 Jun</text>
 <text class="axis" x="125.6" y="304.0" text-anchor="middle">4 Jul</text>
 <text class="axis" x="197.2" y="304.0" text-anchor="middle">25 Jul</text>
@@ -73,17 +73,19 @@ document.addEventListener("DOMContentLoaded", function () {
 <text class="axis" x="555.1" y="304.0" text-anchor="middle">7 Nov</text>
 <text class="axis" x="626.7" y="304.0" text-anchor="middle">28 Nov</text>
 <text class="axis" x="698.3" y="304.0" text-anchor="middle">19 Dec</text>
-<polygon class="band-95" points="650.6,100.4 674.4,89.3 698.3,74.0 722.1,65.5 746.0,44.9 746.0,220.1 722.1,229.7 698.3,237.2 674.4,248.0 650.6,100.4"/>
-<polygon class="band-50" points="650.6,100.4 674.4,156.5 698.3,112.6 722.1,89.3 746.0,77.1 746.0,188.3 722.1,202.2 698.3,214.3 674.4,229.7 650.6,100.4"/>
-<polyline class="line-history" fill="none" points="54.0,284.7 77.9,282.5 101.7,284.7 125.6,283.1 149.4,272.1 173.3,283.3 197.2,282.9 221.0,285.4 244.9,283.7 268.8,280.6 292.6,284.1 316.5,283.5 340.3,265.0 364.2,278.5 388.1,274.8 411.9,273.3 435.8,272.9 459.7,263.3 483.5,267.3 507.4,262.5 531.2,256.7 555.1,243.8 579.0,236.7 602.8,198.5 626.7,177.3 650.6,100.4"/>
-<polyline class="line-median" fill="none" points="650.6,100.4 674.4,202.2 698.3,180.6 722.1,156.5 746.0,126.6"/>
-<circle class="dot-median" cx="674.4" cy="202.2" r="3.5"/>
-<circle class="dot-median" cx="698.3" cy="180.6" r="3.5"/>
-<circle class="dot-median" cx="722.1" cy="156.5" r="3.5"/>
-<circle class="dot-median" cx="746.0" cy="126.6" r="3.5"/>
+<polygon class="band-95" points="650.6,128.6 674.4,119.1 698.3,106.2 722.1,99.0 746.0,81.5 746.0,230.1 722.1,238.3 698.3,244.7 674.4,253.8 650.6,128.6"/>
+<polygon class="band-50" points="650.6,128.6 674.4,176.2 698.3,138.9 722.1,119.1 746.0,108.8 746.0,203.1 722.1,214.9 698.3,225.2 674.4,238.3 650.6,128.6"/>
+<polyline class="line-history" fill="none" points="54.0,284.9 77.9,283.1 101.7,284.9 125.6,283.5 149.4,274.2 173.3,283.7 197.2,283.4 221.0,285.5 244.9,284.0 268.8,281.4 292.6,284.4 316.5,283.9 340.3,268.2 364.2,279.6 388.1,276.5 411.9,275.2 435.8,274.9 459.7,266.7 483.5,270.1 507.4,266.1 531.2,261.2 555.1,250.2 579.0,244.2 602.8,211.8 626.7,193.8 650.6,128.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,128.6 674.4,128.6 698.3,128.6 722.1,128.6 746.0,128.6"/>
+<polyline class="line-other other-1" fill="none" points="650.6,128.6 674.4,91.3 698.3,55.2 722.1,45.3 746.0,44.9"/>
+<polyline class="line-median" fill="none" points="650.6,128.6 674.4,214.9 698.3,196.6 722.1,176.2 746.0,150.8"/>
+<circle class="dot-median" cx="674.4" cy="214.9" r="3.5"/>
+<circle class="dot-median" cx="698.3" cy="196.6" r="3.5"/>
+<circle class="dot-median" cx="722.1" cy="176.2" r="3.5"/>
+<circle class="dot-median" cx="746.0" cy="150.8" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th></tr></thead><tbody><tr><td>0</td><td>2026-12-12</td><td><b>435</b></td></tr><tr><td>+1</td><td>2026-12-19</td><td><b>547</b></td></tr><tr><td>+2</td><td>2026-12-26</td><td><b>672</b></td></tr><tr><td>+3</td><td>2027-01-02</td><td><b>827</b></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th><th>ensemble</th></tr></thead><tbody><tr><td>0</td><td>2026-12-12</td><td><b>435</b></td><td>963 <span class="muted">(0.45x)</span></td><td>1,191 <span class="muted">(0.37x)</span></td></tr><tr><td>+1</td><td>2026-12-19</td><td><b>547</b></td><td>963 <span class="muted">(0.57x)</span></td><td>1,412 <span class="muted">(0.39x)</span></td></tr><tr><td>+2</td><td>2026-12-26</td><td><b>672</b></td><td>963 <span class="muted">(0.70x)</span></td><td>1,473 <span class="muted">(0.46x)</span></td></tr><tr><td>+3</td><td>2027-01-02</td><td><b>827</b></td><td>963 <span class="muted">(0.86x)</span></td><td>1,475 <span class="muted">(0.56x)</span></td></tr></tbody></table></div></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
    release, published through <b>2026-12-05</b>, which the
@@ -95,12 +97,12 @@ document.addEventListener("DOMContentLoaded", function () {
 <svg viewBox="0 0 760 320" class="chart" role="img" aria-label="Illinois forecast from 2026-12-12">
 <line class="grid" x1="54" y1="286.0" x2="746" y2="286.0"/>
 <text class="axis" x="46" y="290.0" text-anchor="end">0</text>
-<line class="grid" x1="54" y1="189.6" x2="746" y2="189.6"/>
-<text class="axis" x="46" y="193.6" text-anchor="end">500</text>
-<line class="grid" x1="54" y1="93.3" x2="746" y2="93.3"/>
-<text class="axis" x="46" y="97.3" text-anchor="end">1.0k</text>
-<line class="grid" x1="54" y1="-3.1" x2="746" y2="-3.1"/>
-<text class="axis" x="46" y="0.9" text-anchor="end">1.5k</text>
+<line class="grid" x1="54" y1="204.3" x2="746" y2="204.3"/>
+<text class="axis" x="46" y="208.3" text-anchor="end">500</text>
+<line class="grid" x1="54" y1="122.6" x2="746" y2="122.6"/>
+<text class="axis" x="46" y="126.6" text-anchor="end">1.0k</text>
+<line class="grid" x1="54" y1="40.8" x2="746" y2="40.8"/>
+<text class="axis" x="46" y="44.8" text-anchor="end">1.5k</text>
 <text class="axis" x="54.0" y="304.0" text-anchor="start">13 Jun</text>
 <text class="axis" x="125.6" y="304.0" text-anchor="middle">4 Jul</text>
 <text class="axis" x="197.2" y="304.0" text-anchor="middle">25 Jul</text>
@@ -111,16 +113,18 @@ document.addEventListener("DOMContentLoaded", function () {
 <text class="axis" x="555.1" y="304.0" text-anchor="middle">7 Nov</text>
 <text class="axis" x="626.7" y="304.0" text-anchor="middle">28 Nov</text>
 <text class="axis" x="698.3" y="304.0" text-anchor="middle">19 Dec</text>
-<polygon class="band-95" points="650.6,100.4 674.4,89.3 698.3,74.0 722.1,65.5 746.0,44.9 746.0,220.1 722.1,229.7 698.3,237.2 674.4,248.0 650.6,100.4"/>
-<polygon class="band-50" points="650.6,100.4 674.4,156.5 698.3,112.6 722.1,89.3 746.0,77.1 746.0,188.3 722.1,202.2 698.3,214.3 674.4,229.7 650.6,100.4"/>
-<polyline class="line-history" fill="none" points="54.0,284.7 77.9,282.5 101.7,284.7 125.6,283.1 149.4,272.1 173.3,283.3 197.2,282.9 221.0,285.4 244.9,283.7 268.8,280.6 292.6,284.1 316.5,283.5 340.3,265.0 364.2,278.5 388.1,274.8 411.9,273.3 435.8,272.9 459.7,263.3 483.5,267.3 507.4,262.5 531.2,256.7 555.1,243.8 579.0,236.7 602.8,198.5 626.7,177.3 650.6,100.4"/>
-<polyline class="line-median" fill="none" points="650.6,100.4 674.4,202.2 698.3,180.6 722.1,156.5 746.0,126.6"/>
-<circle class="dot-median" cx="674.4" cy="202.2" r="3.5"/>
-<circle class="dot-median" cx="698.3" cy="180.6" r="3.5"/>
-<circle class="dot-median" cx="722.1" cy="156.5" r="3.5"/>
-<circle class="dot-median" cx="746.0" cy="126.6" r="3.5"/>
+<polygon class="band-95" points="650.6,128.6 674.4,119.1 698.3,106.2 722.1,99.0 746.0,81.5 746.0,230.1 722.1,238.3 698.3,244.7 674.4,253.8 650.6,128.6"/>
+<polygon class="band-50" points="650.6,128.6 674.4,176.2 698.3,138.9 722.1,119.1 746.0,108.8 746.0,203.1 722.1,214.9 698.3,225.2 674.4,238.3 650.6,128.6"/>
+<polyline class="line-history" fill="none" points="54.0,284.9 77.9,283.1 101.7,284.9 125.6,283.5 149.4,274.2 173.3,283.7 197.2,283.4 221.0,285.5 244.9,284.0 268.8,281.4 292.6,284.4 316.5,283.9 340.3,268.2 364.2,279.6 388.1,276.5 411.9,275.2 435.8,274.9 459.7,266.7 483.5,270.1 507.4,266.1 531.2,261.2 555.1,250.2 579.0,244.2 602.8,211.8 626.7,193.8 650.6,128.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,128.6 674.4,128.6 698.3,128.6 722.1,128.6 746.0,128.6"/>
+<polyline class="line-other other-1" fill="none" points="650.6,128.6 674.4,91.3 698.3,55.2 722.1,45.3 746.0,44.9"/>
+<polyline class="line-median" fill="none" points="650.6,128.6 674.4,214.9 698.3,196.6 722.1,176.2 746.0,150.8"/>
+<circle class="dot-median" cx="674.4" cy="214.9" r="3.5"/>
+<circle class="dot-median" cx="698.3" cy="196.6" r="3.5"/>
+<circle class="dot-median" cx="722.1" cy="176.2" r="3.5"/>
+<circle class="dot-median" cx="746.0" cy="150.8" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble</p>
 <div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2026-12-12</td><td><b>435</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2026-12-19</td><td><b>547</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2026-12-26</td><td><b>672</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-02</td><td><b>827</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of ~1100 at h0, ~1560 h1, ~1974 h2, ~2324 h3, with gbt (best backtest MAE at h3, 73 vs 94-241 for others) at 1306/1789/1974/2209. I moved the centre down to ~1100/1300/1500/1700 because the last observed week (963, 2026-12-05) is provisional and revising upward, but the recent trajectory (+71% wk/wk) is steep and ILI is still climbing (1.93% and rising), so I do not expect a flat carry-forward; I also note the 2025-26 season peaked in early January (1741) and then fell, so a peak is plausible within these horizons. I widened the intervals well beyond the backtest 95% bands (e.g. gbt h0 317-5879) because the season is in a fast-growth phase near a possible inflection, the last point is a floor, and the methods disagree by 1.3-1.5x. Right-skew is preserved (upper tail farther from median than lower).</p></div>
 

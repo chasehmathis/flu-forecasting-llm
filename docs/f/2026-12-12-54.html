@@ -78,14 +78,16 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,253.7 674.4,179.0 698.3,116.2 722.1,77.2 746.0,44.9 746.0,253.7 722.1,256.1 698.3,258.8 674.4,261.6 650.6,253.7"/>
 <polygon class="band-50" points="650.6,253.7 674.4,217.4 698.3,184.8 722.1,162.4 746.0,145.1 746.0,214.7 722.1,220.8 698.3,229.0 674.4,240.8 650.6,253.7"/>
 <polyline class="line-history" fill="none" points="54.0,285.0 77.9,285.3 101.7,285.3 125.6,285.7 149.4,285.7 173.3,285.7 197.2,286.0 221.0,284.6 244.9,285.3 268.8,285.3 292.6,285.3 316.5,285.7 340.3,285.7 364.2,285.0 388.1,285.0 411.9,284.6 435.8,284.0 459.7,284.0 483.5,282.3 507.4,280.6 531.2,278.2 555.1,274.5 579.0,277.5 602.8,273.1 626.7,266.0 650.6,253.7"/>
+<polyline class="line-other other-0" fill="none" points="650.6,253.7 674.4,253.7 698.3,253.7 722.1,253.7 746.0,253.7"/>
+<polyline class="line-other other-1" fill="none" points="650.6,253.7 674.4,246.3 698.3,233.4 722.1,226.2 746.0,221.8"/>
 <polyline class="line-median" fill="none" points="650.6,253.7 674.4,230.0 698.3,209.6 722.1,196.0 746.0,185.5"/>
 <circle class="dot-median" cx="674.4" cy="230.0" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="209.6" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="196.0" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="185.5" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th></tr></thead><tbody><tr><td>0</td><td>2026-12-12</td><td><b>165</b></td></tr><tr><td>+1</td><td>2026-12-19</td><td><b>225</b></td></tr><tr><td>+2</td><td>2026-12-26</td><td><b>265</b></td></tr><tr><td>+3</td><td>2027-01-02</td><td><b>296</b></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th><th>ensemble</th></tr></thead><tbody><tr><td>0</td><td>2026-12-12</td><td><b>165</b></td><td>95 <span class="muted">(1.74x)</span></td><td>117 <span class="muted">(1.41x)</span></td></tr><tr><td>+1</td><td>2026-12-19</td><td><b>225</b></td><td>95 <span class="muted">(2.37x)</span></td><td>155 <span class="muted">(1.45x)</span></td></tr><tr><td>+2</td><td>2026-12-26</td><td><b>265</b></td><td>95 <span class="muted">(2.79x)</span></td><td>176 <span class="muted">(1.51x)</span></td></tr><tr><td>+3</td><td>2027-01-02</td><td><b>296</b></td><td>95 <span class="muted">(3.12x)</span></td><td>189 <span class="muted">(1.57x)</span></td></tr></tbody></table></div></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
    release, published through <b>2026-12-05</b>, which the
@@ -118,13 +120,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,253.7 674.4,179.0 698.3,116.2 722.1,77.2 746.0,44.9 746.0,253.7 722.1,256.1 698.3,258.8 674.4,261.6 650.6,253.7"/>
 <polygon class="band-50" points="650.6,253.7 674.4,217.4 698.3,184.8 722.1,162.4 746.0,145.1 746.0,214.7 722.1,220.8 698.3,229.0 674.4,240.8 650.6,253.7"/>
 <polyline class="line-history" fill="none" points="54.0,285.0 77.9,285.3 101.7,285.3 125.6,285.7 149.4,285.7 173.3,285.7 197.2,286.0 221.0,284.6 244.9,285.3 268.8,285.3 292.6,285.3 316.5,285.7 340.3,285.7 364.2,285.0 388.1,285.0 411.9,284.6 435.8,284.0 459.7,284.0 483.5,282.3 507.4,280.6 531.2,278.2 555.1,274.5 579.0,277.5 602.8,273.1 626.7,266.0 650.6,253.7"/>
+<polyline class="line-other other-0" fill="none" points="650.6,253.7 674.4,253.7 698.3,253.7 722.1,253.7 746.0,253.7"/>
+<polyline class="line-other other-1" fill="none" points="650.6,253.7 674.4,246.3 698.3,233.4 722.1,226.2 746.0,221.8"/>
 <polyline class="line-median" fill="none" points="650.6,253.7 674.4,230.0 698.3,209.6 722.1,196.0 746.0,185.5"/>
 <circle class="dot-median" cx="674.4" cy="230.0" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="209.6" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="196.0" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="185.5" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble</p>
 <div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2026-12-12</td><td><b>165</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2026-12-19</td><td><b>225</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2026-12-26</td><td><b>265</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-02</td><td><b>296</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Anchor: the seasonal model, which had the best backtest (MAE h3 = 11.0, 88% coverage) and a trajectory of 155/259/273/326. I started near it but pulled h1-h3 down modestly (to ~225/265/296 medians) because the ensemble&#x27;s last submission (ref 2026-12-05) was running below the actuals (h0 80 vs actual 95), suggesting the ensemble was underestimating the acceleration, while the gbt/loglinear models (also strong in backtest) sit between persistence and seasonal. The recent trajectory (23→34→25→38→59→95, +61% last week) with national ILI still rising (4.77% and climbing) supports continued growth through January, but the 2025-26 season peaked at ~229 in early January, so I don&#x27;t expect a sharp spike. Intervals are wide because: (1) the last observed week (95) is provisional and will revise upward, (2) the methods disagree by 1.5-1.6x at h1-h3, (3) flu turns faster than it looks near the peak, and (4) the backtest intervals assume the near future looks like the recent past, which is uncertain at a seasonal inflection. Right-skewed: the upside (a faster-rising season) is larger than the downside (a flattening).</p></div>
 
