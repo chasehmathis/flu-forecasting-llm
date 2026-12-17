@@ -1,0 +1,42 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "21",
+  "location_name": "Kentucky",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:08:53",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) at h0=585, h1=742, h2=966, h3=1051, with loglinear/seasonal best backtest (MAE h3 ~53-61). The FluSight ensemble had not submitted for this week, so the flat baseline (417) is the only hub number and it is clearly stale given the steep rise. I moved off the consensus toward the lower end (h0=540, h1=700, h2=900, h3=1050) because: (1) the most recent week (2026-12-12 = 417) fell -22% from the 532 peak, and the US series also turned down (-17%); (2) Kentucky ILI peaked at 4.08% on 2026-11-28 and fell to 3.37% the next week, suggesting the hospitalization peak is near or just past; (3) the last observed point is provisional and likely to revise upward, so I keep h0 above the last observed 417. I kept h3 near the consensus because the seasonal analogue and linear model both point to a January plateau around 1000-1300, and flu can re-accelerate. Intervals are wide (right-skewed lognormal) to cover the 1.5-1.9x spread between methods at each horizon, the inflection risk near the peak, and the upward revision of recent weeks.",
+  "medians": {
+    "0": 540.0,
+    "1": 700.0,
+    "2": 900.0,
+    "3": 1050.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "21.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 10,
+    "seconds": 753.9,
+    "prompt_tokens": 9869,
+    "completion_tokens": 7789,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-21-20261216-160853/transcript.json"
+  }
+}

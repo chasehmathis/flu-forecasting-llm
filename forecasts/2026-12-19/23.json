@@ -1,0 +1,58 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "23",
+  "location_name": "Maine",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T17:09:49",
+  "rationale": "Anchor: loglinear (best backtest MAE at h3, 9.8, 100% 95% hit) with medians 102/124/120/153, blended toward gbt (126/161/210/271) and the seasonal analogue (170/294/237/230). The hub ensemble's last submission (ref 2026-12-12) had medians 66/78/86/86 \u2014 built before the sharp acceleration (90 in the latest week, +64% wk/wk), so I am well above it; the ensemble is stale for this week. The US series shows a clear early, severe season (peak ~23.7k in week of 12/05, now 19.7k, -17% but still high), and Maine's ILI is at 3.15% and still rising. Maine's own trajectory: 14\u219238\u219239\u219242\u219268\u219255\u219290, with the dip in 12/05 likely a reporting lag; the latest week is provisional and likely to revise up. I set h0 median at 115 (between loglinear 102 and gbt 126, leaning up for the upward revision of the last week and the strong momentum), h1 at 145 (between loglinear 124 and gbt 161, with the US peak suggesting continued growth), h2 at 170 (US is now declining, so I damp the gbt 210 toward loglinear 120), and h3 at 210 (US decline should continue, but Maine's seasonal peak is typically mid-January). Intervals are wide (log-normal, sigma 0.45-0.60) to cover the method disagreement (1.7-2.4x spread), the inflection risk near the seasonal peak, and the right-skew of admission counts.",
+  "medians": {
+    "0": 115.0,
+    "1": 145.0,
+    "2": 170.0,
+    "3": 210.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "23.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 26,
+    "seconds": 651.9,
+    "prompt_tokens": 17463,
+    "completion_tokens": 15486,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "search_web",
+      "get_flu_hospitalizations",
+      "search_web",
+      "list_hub_models",
+      "get_hub_forecasts",
+      "search_web",
+      "get_hub_forecasts",
+      "search_web",
+      "get_ili",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-23-20261216-170949/transcript.json"
+  }
+}

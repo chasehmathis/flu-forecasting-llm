@@ -1,0 +1,37 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "15",
+  "location_name": "Hawaii",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:32:54",
+  "rationale": "Anchor: statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of 35/29/22/15 for h0-h3, with persistence the lowest-MAE method (21.4 at h3) and the hub baseline flat at 36. Hawaii is in a declining phase of an early-season surge: admissions peaked at 99 (2026-10-17) and have fallen steadily to 36 (2026-12-12, provisional), and ILI has been choppy around 4% with no clear uptick. I kept h0 near the consensus (~46) because the last observed week is a floor that revises upward as late reports arrive, and the decline is decelerating (-12% last week). For h1-h3 I lean toward the persistence/seasonal side of the spread rather than the aggressive linear/loglinear decline, because the seasonal analogue (35/29/15) and the flat baseline both argue the decline flattens rather than continues at -20%/week. Intervals are widened well beyond the backtest ranges, especially at h2-h3, to cover the 2-3x disagreement between methods and the right-skew of small counts (the last observed point is a floor, not a centre).",
+  "medians": {
+    "0": 46.0,
+    "1": 43.0,
+    "2": 40.0,
+    "3": 37.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "15.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 5,
+    "seconds": 399.9,
+    "prompt_tokens": 7251,
+    "completion_tokens": 5582,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-15-20261216-163254/transcript.json"
+  }
+}

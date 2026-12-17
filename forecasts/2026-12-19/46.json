@@ -1,0 +1,44 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "46",
+  "location_name": "South Dakota",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:43:13",
+  "rationale": "Anchor: loglinear (damped exponential) had the best backtest (MAE 10.2 at h3) and its medians (58/72/91/120) match the observed trajectory (23\u219243\u219255, +87%/+28% wk/wk, decelerating). I started there but nudged the centre up modestly toward the gbt/seasonal side (60/75/95/120) because: (1) the last observed week (55) is provisional and revises upward as late reports arrive, so it is a floor not a centre; (2) the US national series is still rising (23715\u219219727 is a provisional dip, not a confirmed turn) and SD ILI is still climbing (0.84% after a 1.02% peak, well below the national 4.59%); (3) the seasonal analogue (173) and gbt (105-213) both sit well above loglinear, and the 2.2-3x spread between methods at each horizon is real uncertainty I carry in the tails. No hub ensemble was submitted for this week, only the flat baseline (55), which I treat as a weak prior. I widened the intervals with horizon (sigma 0.55\u21920.70) and made them right-skewed (lognormal) because admissions are counts that can spike on a severe week. What would change my mind: if the 2026-12-12 US dip is confirmed as a true national turn, I would shift the centre down ~15% and tighten the upper tail.",
+  "medians": {
+    "0": 60.0,
+    "1": 75.0,
+    "2": 95.0,
+    "3": 120.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "46.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 12,
+    "seconds": 522.6,
+    "prompt_tokens": 10433,
+    "completion_tokens": 7604,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "get_flu_hospitalizations",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-46-20261216-164313/transcript.json"
+  }
+}

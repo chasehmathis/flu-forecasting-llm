@@ -1,0 +1,47 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "32",
+  "location_name": "Nevada",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T17:08:31",
+  "rationale": "Anchor: loglinear (best backtest, MAE 21 at h3, 100% 95% hit) medians 235/277/278/289, but it was fitted on the last 8 weeks of steep growth and over-extrapolates. The last two observed weeks (177, 143) and the US series (23715 -> 19727, -17%) both show the season has turned from its mid-December peak, and NV %ILI fell 4.31 -> 3.95. I pulled the medians down to ~190/200/195/180, between the loglinear and the seasonal/persistence anchors, reflecting a plateau-then-slow-decline rather than continued growth. The hub ensemble had no submission, so the flat baseline (143) is the only external prior; I sit above it because the recent level is well above 143 and the turn is not yet confirmed. Intervals are widened well beyond the backtest (log sd 0.38-0.52) because we are at a possible inflection and the last observed point is a floor that will revise upward; the right tail is longer than the left to reflect right-skew and the risk of a renewed surge.",
+  "medians": {
+    "0": 190.0,
+    "1": 200.0,
+    "2": 195.0,
+    "3": 180.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "32.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 15,
+    "seconds": 573.6,
+    "prompt_tokens": 11865,
+    "completion_tokens": 13684,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "get_flu_hospitalizations",
+      "search_web",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-32-20261216-170831/transcript.json"
+  }
+}

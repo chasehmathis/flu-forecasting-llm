@@ -1,0 +1,41 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "38",
+  "location_name": "North Dakota",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:45:31",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) at h0=35, h1=44, h2=55, h3=63, with loglinear having the lowest backtest MAE (5.4 at h3). I moved the medians up to 38/50/62/72 because (a) the last observed week (30, 2026-12-12) is provisional and revises upward as late NHSN reports arrive, so it is a floor; (b) ND ILI is still climbing (0.74 -> 1.09 -> 1.03% over the last three weeks), consistent with an ongoing rise rather than a plateau; and (c) the seasonal analogue (h1=81) and gbt (h1=66) both sit above the consensus, reflecting that the 2025-26 season peaked near 159 in early January, so the next few weeks are likely to be well above the flat baseline. The hub ensemble has not submitted for this week, so the only external reference is the flat baseline (median 30 at every horizon), which I treat as a lower bound, not a centre. Intervals are widened with horizon and made right-skewed (lognormal shape) to cover the method disagreement (h1 spans 40-81, a 2x spread) and the possibility of a faster turn than the recent +25%/week trend.",
+  "medians": {
+    "0": 38.0,
+    "1": 50.0,
+    "2": 62.0,
+    "3": 72.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "38.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 9,
+    "seconds": 527.0,
+    "prompt_tokens": 9043,
+    "completion_tokens": 6251,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-38-20261216-164531/transcript.json"
+  }
+}

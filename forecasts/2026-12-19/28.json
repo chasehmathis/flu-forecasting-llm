@@ -1,0 +1,42 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "28",
+  "location_name": "Mississippi",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:26:38",
+  "rationale": "Anchor: the statistical-model consensus (median of methods) gave h0=485, h1=762, h2=1005, h3=1162, but the methods span 2-3x at every horizon and the hub ensemble has not submitted, so I had to judge the trajectory myself. The series peaked at 351 (week 2026-12-05) and fell 29% to 250 (2026-12-12, provisional and likely to revise up); nationally the same -17% dip occurred, and MS ILI also turned down (-15% last week), so the season is past its peak and rolling over. I therefore moved well below the consensus: h0 median 300 (a modest continuation of the decline, with the provisional 250 treated as a floor), h1 330 (slight uptick as the season re-levels), h2 380, h3 430 (a slow seasonal decline toward January, consistent with last year's pattern of a high plateau in late Dec/early Jan). I kept the right-skew wide because the last observed point is a floor, the season is near an inflection (peak just passed), and the statistical methods disagree by up to 3x at h3; intervals widen with horizon and the upper tail is stretched for the possibility of a second wave or late-reporting revision.",
+  "medians": {
+    "0": 300.0,
+    "1": 330.0,
+    "2": 380.0,
+    "3": 430.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "28.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 10,
+    "seconds": 427.7,
+    "prompt_tokens": 9676,
+    "completion_tokens": 6237,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-28-20261216-162638/transcript.json"
+  }
+}

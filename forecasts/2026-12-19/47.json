@@ -1,0 +1,44 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "47",
+  "location_name": "Tennessee",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T15:31:53",
+  "rationale": "Anchor: the statistical-model consensus (median across methods ~923 at h0) and the best-backtested gbt (686 at h0, MAE 121 at h3). I moved well below both. The season peaked the week ending 2026-12-05 (758) and the most recent provisional week (2026-12-12) fell 29% to 541; the national series turned the same week (23715\u219219727, -17%) and TN ILI turned from 7.59% to 6.70% (-12%). Both the gbt and loglinear models still forecast growth because they are anchored on the prior 8-week exponential ramp, but the observed inflection is real and consistent across hospitalizations, ILI, and the national picture, so I treat the decline as the signal. I set h0 near the last observed 541 (a floor, since late reports revise it up), then a gentle decay of roughly -13% per week (470, 410, 360) consistent with the observed -29% week and the national -17% week. Intervals are right-skewed (admissions are right-skewed) and widen with horizon: log-sd 0.20 at h0 growing to 0.32 at h3, reflecting the model disagreement (h0 span 665-1070, h3 span 1295-2564) and the risk of a second wave or a faster-than-expected decline. I would revise upward if the 2026-12-19 week reports above ~700 (reversing the decline) or if ILI re-accelerates.",
+  "medians": {
+    "0": 541.0,
+    "1": 470.0,
+    "2": 410.0,
+    "3": 360.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "47.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 12,
+    "seconds": 679.5,
+    "prompt_tokens": 11322,
+    "completion_tokens": 9880,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "fit_forecast_model",
+      "get_ili",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-47-20261216-153153/transcript.json"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "10",
+  "location_name": "Delaware",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:40:37",
+  "rationale": "Anchor: gbt (lowest h3 backtest MAE 35.5) medians 116/177/353/416, blended toward the consensus (190/252/415/416) and the seasonal analogue, since the last observed week (85, provisional, likely to revise up) is a floor not a centre. I moved off the flat baseline (85) because the season is clearly still rising: national %ILI hit 4.77% on 11/28 then dipped only -4% to 4.59% on 12/05, and Delaware's own %ILI is still climbing (+28% to 2.34% on 12/05) with admissions at 85 vs a peak of 140 two weeks earlier \u2014 a decelerating but not yet turning trajectory. I moved off loglinear (357/676/884/1346) because it over-extrapolates the early exponential phase; the recent wk/wk growth has been negative (-15%, -29%), so I expect a peak near h0-h1 and a slow decline through h3, not continued growth. No hub ensemble was available, so the statistical spread (3.3-3.9x across methods at each horizon) is my main uncertainty source, and I widened intervals with horizon and right-skew (lognormal shape) to cover the possibility of a late-season surge.",
+  "medians": {
+    "0": 110.0,
+    "1": 130.0,
+    "2": 155.0,
+    "3": 185.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "10.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 10,
+    "seconds": 462.3,
+    "prompt_tokens": 9730,
+    "completion_tokens": 6898,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-10-20261216-164037/transcript.json"
+  }
+}

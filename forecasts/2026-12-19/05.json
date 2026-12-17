@@ -1,0 +1,41 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "05",
+  "location_name": "Arkansas",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:22:48",
+  "rationale": "Anchor: the model consensus medians (h0 239, h1 349, h2 390, h3 453), which I kept essentially as-is. The series is in a clear early-season upswing (64\u2192103\u2192163\u2192236\u2192157 over the last 5 weeks), and the -33% dip in the last observed week (2026-12-12) is likely partly late-reporting lag, so I did not let persistence (209) drag the h0 median down. The loglinear method (MAE 20 at h3) and gbt (MAE 17.5) both support continued growth, while the seasonal analogue (h1 543) reflects last year's later, higher peak \u2014 that disagreement is why the h1-h3 intervals are wide. ILI in Arkansas is still rising (3.67% in the latest week, up from ~1% in October), consistent with an ongoing ascent rather than a turn. No hub ensemble was available for this week, so the statistical consensus is the strongest prior. Intervals are right-skewed (lognormal shape) and widen with horizon, reflecting both the method disagreement (2x spread at h1/h3) and the possibility of a faster-than-expected peak.",
+  "medians": {
+    "0": 239.0,
+    "1": 349.0,
+    "2": 390.0,
+    "3": 453.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "05.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 9,
+    "seconds": 578.0,
+    "prompt_tokens": 9007,
+    "completion_tokens": 6636,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-05-20261216-162248/transcript.json"
+  }
+}

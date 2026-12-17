@@ -1,0 +1,46 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "09",
+  "location_name": "Connecticut",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:13:10",
+  "rationale": "Anchor: loglinear model (best backtest MAE at every horizon, 16-30 vs 25-80 for others), medians 282/394/523/568. The last observed week (191) is provisional and likely to revise up; ILI in CT is still climbing (3.82% and rising, +9% wk/wk) while admissions dipped -15% last week, suggesting the dip is a reporting lag rather than a true turn. I nudged h0 up to ~290 (between loglinear 282 and persistence 258, leaning toward the upward revision), h1 to ~360 (slightly below loglinear 394 given the -15% dip), h2 to ~430 (between loglinear 523 and seasonal 358, given the US national series also dipped -17% last week, so peak may be near), and h3 to ~480 (roughly flat from h2, consistent with seasonal model's flat plateau and the national dip). No hub ensemble available, so I rely on the statistical models. Intervals widened with horizon (log sd 0.55\u21920.70) to cover the method disagreement (up to 2.9x at h3) and the possibility of a near-term inflection as the season peaks. Right-skewed throughout.",
+  "medians": {
+    "0": 290.0,
+    "1": 360.0,
+    "2": 430.0,
+    "3": 480.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "09.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 14,
+    "seconds": 633.3,
+    "prompt_tokens": 11179,
+    "completion_tokens": 9791,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "search_web",
+      "search_web",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-09-20261216-161310/transcript.json"
+  }
+}

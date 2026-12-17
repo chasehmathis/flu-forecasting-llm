@@ -1,0 +1,51 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "30",
+  "location_name": "Montana",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:46:15",
+  "rationale": "Anchor: the prior-week (2026-12-12) FluSight-ensemble for Montana, which had medians 94/107/110/105 at h0-h3, and the linear/loglinear statistical fits (medians 78-82 at h0, 98-107 at h1, 153-167 at h2, 160-183 at h3). I moved off the ensemble's flat plateau because the most recent observed week (52, ending 2026-12-12) is a provisional floor that has revised upward in prior weeks, and the national series shows the season still climbing (US went 19489 -> 23715 -> 19727, the last dip likely a reporting lag). ILI in Montana is still rising (1.70 -> 2.10 wk/wk +23%), consistent with admissions continuing to grow through mid-December. I set h0 median at 52 (last observed, treating it as a floor), h1 at 60 (mild growth, between persistence 61 and the ensemble's 107), h2 at 75, and h3 at 90, reflecting a season that is still ascending but with the recent -32% dip suggesting the peak may be near. Intervals are wide and right-skewed (lognormal shape) because: (1) the last observed point is provisional and revises up; (2) the statistical methods disagree by 2x at h0-h1; (3) we are near a possible peak/inflection where flu turns faster than it looks; (4) small-count noise in a state of ~1.1M. The 97.5% bounds grow with horizon (214 -> 546) to cover the possibility of a continued sharp rise if the dip was a reporting artefact.",
+  "medians": {
+    "0": 52.0,
+    "1": 60.0,
+    "2": 75.0,
+    "3": 90.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "30.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 19,
+    "seconds": 928.2,
+    "prompt_tokens": 14071,
+    "completion_tokens": 12501,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "get_flu_hospitalizations",
+      "search_web",
+      "list_hub_models",
+      "get_hub_forecasts",
+      "search_web",
+      "get_hub_forecasts",
+      "get_hub_forecasts",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-30-20261216-164615/transcript.json"
+  }
+}

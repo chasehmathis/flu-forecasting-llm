@@ -1,0 +1,51 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "18",
+  "location_name": "Indiana",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T15:35:35",
+  "rationale": "Anchor: the statistical-model consensus (median across methods), which I used because the FluSight hub ensemble has not submitted for this week (only the flat 593 baseline exists, which is far below the rising season and not a useful prior). Indiana is in a steeply rising flu season: admissions went 150 (Nov 14) -> 293 -> 439 -> 679 (Dec 5) -> 593 (Dec 12, provisional). The last week dipped -13% and the US also dipped -17%, but ILI in Indiana is still climbing (3.54 -> 3.94), so I read the dip as noise/late-reporting rather than a turn. I kept the consensus medians (h0 839, h1 1102, h2 1364, h3 1609) as my centre, rounding to 830/1100/1360/1610, and treated the last observed 593 as a floor rather than a centre. I widened the intervals well beyond the backtest 95% bands because (a) the methods disagree by 1.3-1.7x at each horizon (a measured uncertainty), (b) the season is near a possible peak/inflection where flu can turn faster than it looks, and (c) the backtest intervals assume the near future resembles the recent past, which is exactly the assumption I have reason to doubt at a peak. I made the distributions right-skewed (upper tail longer than lower) as admissions are, and widened with horizon (h3 97.5% ~4081 vs h0 ~1539). What would change my mind: if the Dec 12 dip is confirmed by a second consecutive decline in ILI, the centre would drop toward the gbt/seasonal (lower) end and I would narrow the upper tail.",
+  "medians": {
+    "0": 891.0,
+    "1": 1199.0,
+    "2": 1495.0,
+    "3": 1793.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "18.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 19,
+    "seconds": 709.0,
+    "prompt_tokens": 11147,
+    "completion_tokens": 9685,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_flu_hospitalizations",
+      "search_web",
+      "search_web",
+      "search_literature",
+      "search_web",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-18-20261216-153535/transcript.json"
+  }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iowa - 2026-12-19 &middot; flu forecasts</title>
+<link rel="stylesheet" href="../style.css">
+<script>
+document.documentElement.classList.add("js");
+document.addEventListener("DOMContentLoaded", function () {
+  var KEY = "flufc-source", names = ["hub", "nhsn"];
+  function show(name) {
+    if (names.indexOf(name) < 0) name = "hub";
+    document.querySelectorAll("[data-pane]").forEach(function (el) {
+      el.classList.toggle("on", el.dataset.pane === name);
+    });
+    document.querySelectorAll("[data-tab]").forEach(function (el) {
+      var on = el.dataset.tab === name;
+      el.classList.toggle("on", on);
+      el.setAttribute("aria-selected", on);
+    });
+    try { localStorage.setItem(KEY, name); } catch (e) {}
+    document.querySelectorAll("a[href^='f/'], a[href^='../index.html']")
+      .forEach(function (a) { a.hash = name; });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  show(location.hash.slice(1) || saved);
+  document.querySelectorAll("[data-tab]").forEach(function (el) {
+    el.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      history.replaceState(null, "", "#" + el.dataset.tab);
+      show(el.dataset.tab);
+    });
+  });
+});
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">flu-forecasting-llm</a>
+       &middot; <a href="https://github.com/chasehmathis/flu-forecasting-llm">source</a>
+       &middot; <a href="../slides/forecasting-wtf-final-presentation.pdf">slides</a>
+       (<a href="../slides/forecasting-wtf-final-presentation.pptx">pptx</a>)</p>
+    <h1>Iowa &mdash; 2026-12-19</h1>
+    <p class="lede">Forecast made 2026-12-16T16:21:45, by <code>qwen-agent/qwen3.8-27b</code>, after 15 tool calls.</p>
+  </div>
+</header>
+<main class="wrap">
+
+<nav class="tabs" role="tablist">
+  <a class="tab" role="tab" href="#hub" data-tab="hub">FluSight hub truth</a>
+  <a class="tab" role="tab" href="#nhsn" data-tab="nhsn">NHSN (preliminary)</a>
+</nav>
+<div class="pane" id="pane-hub" data-pane="hub"><p class="status pending">Waiting on truth. The hub has published through <b>2026-12-12</b>; this forecast covers 2026-12-19, 2026-12-26, 2027-01-02, 2027-01-09.</p>
+<svg viewBox="0 0 760 320" class="chart" role="img" aria-label="Iowa forecast from 2026-12-19">
+<line class="grid" x1="54" y1="286.0" x2="746" y2="286.0"/>
+<text class="axis" x="46" y="290.0" text-anchor="end">0</text>
+<line class="grid" x1="54" y1="229.1" x2="746" y2="229.1"/>
+<text class="axis" x="46" y="233.1" text-anchor="end">200</text>
+<line class="grid" x1="54" y1="172.3" x2="746" y2="172.3"/>
+<text class="axis" x="46" y="176.3" text-anchor="end">400</text>
+<line class="grid" x1="54" y1="115.4" x2="746" y2="115.4"/>
+<text class="axis" x="46" y="119.4" text-anchor="end">600</text>
+<line class="grid" x1="54" y1="58.6" x2="746" y2="58.6"/>
+<text class="axis" x="46" y="62.6" text-anchor="end">800</text>
+<line class="grid" x1="54" y1="1.7" x2="746" y2="1.7"/>
+<text class="axis" x="46" y="5.7" text-anchor="end">1.0k</text>
+<text class="axis" x="54.0" y="304.0" text-anchor="start">20 Jun</text>
+<text class="axis" x="125.6" y="304.0" text-anchor="middle">11 Jul</text>
+<text class="axis" x="197.2" y="304.0" text-anchor="middle">1 Aug</text>
+<text class="axis" x="268.8" y="304.0" text-anchor="middle">22 Aug</text>
+<text class="axis" x="340.3" y="304.0" text-anchor="middle">12 Sep</text>
+<text class="axis" x="411.9" y="304.0" text-anchor="middle">3 Oct</text>
+<text class="axis" x="483.5" y="304.0" text-anchor="middle">24 Oct</text>
+<text class="axis" x="555.1" y="304.0" text-anchor="middle">14 Nov</text>
+<text class="axis" x="626.7" y="304.0" text-anchor="middle">5 Dec</text>
+<text class="axis" x="698.3" y="304.0" text-anchor="middle">26 Dec</text>
+<polygon class="band-95" points="650.6,256.2 674.4,160.6 698.3,132.8 722.1,97.2 746.0,44.9 746.0,273.2 722.1,272.9 698.3,272.6 674.4,271.5 650.6,256.2"/>
+<polygon class="band-50" points="650.6,256.2 674.4,224.3 698.3,217.2 722.1,207.5 746.0,194.5 746.0,252.5 722.1,254.4 698.3,255.9 674.4,256.4 650.6,256.2"/>
+<polyline class="line-history" fill="none" points="54.0,285.4 77.9,285.4 101.7,285.4 125.6,285.4 149.4,286.0 173.3,286.0 197.2,286.0 221.0,285.4 244.9,285.1 268.8,285.4 292.6,284.3 316.5,286.0 340.3,285.7 364.2,282.9 388.1,283.2 411.9,279.7 435.8,279.7 459.7,281.5 483.5,276.6 507.4,274.9 531.2,278.6 555.1,277.8 579.0,270.4 602.8,269.2 626.7,254.7 650.6,256.2"/>
+<polyline class="line-other other-0" fill="none" points="650.6,256.2 674.4,256.2 698.3,256.2 722.1,256.2 746.0,256.2"/>
+<polyline class="line-median" fill="none" points="650.6,256.2 674.4,243.4 698.3,240.5 722.1,236.3 746.0,230.6"/>
+<circle class="dot-median" cx="674.4" cy="243.4" r="3.5"/>
+<circle class="dot-median" cx="698.3" cy="240.5" r="3.5"/>
+<circle class="dot-median" cx="722.1" cy="236.3" r="3.5"/>
+<circle class="dot-median" cx="746.0" cy="230.6" r="3.5"/>
+</svg>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th></tr></thead><tbody><tr><td>0</td><td>2026-12-19</td><td><b>150</b></td><td>105 <span class="muted">(1.43x)</span></td></tr><tr><td>+1</td><td>2026-12-26</td><td><b>160</b></td><td>105 <span class="muted">(1.52x)</span></td></tr><tr><td>+2</td><td>2027-01-02</td><td><b>175</b></td><td>105 <span class="muted">(1.67x)</span></td></tr><tr><td>+3</td><td>2027-01-09</td><td><b>195</b></td><td>105 <span class="muted">(1.86x)</span></td></tr></tbody></table></div></div>
+<div class="pane" id="pane-nhsn" data-pane="nhsn">
+<p class="status pending">Testing numbers. Scored against the latest NHSN
+   release, published through <b>2026-12-12</b>, which the
+   CDC still revises for recent weeks. Out of season there is no FluSight field
+   to rank against, so &ldquo;vs. flat&rdquo; is a flat baseline built here
+   from the last NHSN week before each reference date &mdash; not
+   FluSight-baseline. The hub tab is the official record.</p>
+<p class="status pending">NHSN has published through <b>2026-12-12</b>; this forecast covers 2026-12-19, 2026-12-26, 2027-01-02, 2027-01-09.</p>
+<svg viewBox="0 0 760 320" class="chart" role="img" aria-label="Iowa forecast from 2026-12-19">
+<line class="grid" x1="54" y1="286.0" x2="746" y2="286.0"/>
+<text class="axis" x="46" y="290.0" text-anchor="end">0</text>
+<line class="grid" x1="54" y1="229.1" x2="746" y2="229.1"/>
+<text class="axis" x="46" y="233.1" text-anchor="end">200</text>
+<line class="grid" x1="54" y1="172.3" x2="746" y2="172.3"/>
+<text class="axis" x="46" y="176.3" text-anchor="end">400</text>
+<line class="grid" x1="54" y1="115.4" x2="746" y2="115.4"/>
+<text class="axis" x="46" y="119.4" text-anchor="end">600</text>
+<line class="grid" x1="54" y1="58.6" x2="746" y2="58.6"/>
+<text class="axis" x="46" y="62.6" text-anchor="end">800</text>
+<line class="grid" x1="54" y1="1.7" x2="746" y2="1.7"/>
+<text class="axis" x="46" y="5.7" text-anchor="end">1.0k</text>
+<text class="axis" x="54.0" y="304.0" text-anchor="start">20 Jun</text>
+<text class="axis" x="125.6" y="304.0" text-anchor="middle">11 Jul</text>
+<text class="axis" x="197.2" y="304.0" text-anchor="middle">1 Aug</text>
+<text class="axis" x="268.8" y="304.0" text-anchor="middle">22 Aug</text>
+<text class="axis" x="340.3" y="304.0" text-anchor="middle">12 Sep</text>
+<text class="axis" x="411.9" y="304.0" text-anchor="middle">3 Oct</text>
+<text class="axis" x="483.5" y="304.0" text-anchor="middle">24 Oct</text>
+<text class="axis" x="555.1" y="304.0" text-anchor="middle">14 Nov</text>
+<text class="axis" x="626.7" y="304.0" text-anchor="middle">5 Dec</text>
+<text class="axis" x="698.3" y="304.0" text-anchor="middle">26 Dec</text>
+<polygon class="band-95" points="650.6,256.2 674.4,160.6 698.3,132.8 722.1,97.2 746.0,44.9 746.0,273.2 722.1,272.9 698.3,272.6 674.4,271.5 650.6,256.2"/>
+<polygon class="band-50" points="650.6,256.2 674.4,224.3 698.3,217.2 722.1,207.5 746.0,194.5 746.0,252.5 722.1,254.4 698.3,255.9 674.4,256.4 650.6,256.2"/>
+<polyline class="line-history" fill="none" points="54.0,285.4 77.9,285.4 101.7,285.4 125.6,285.4 149.4,286.0 173.3,286.0 197.2,286.0 221.0,285.4 244.9,285.1 268.8,285.4 292.6,284.3 316.5,286.0 340.3,285.7 364.2,282.9 388.1,283.2 411.9,279.7 435.8,279.7 459.7,281.5 483.5,276.6 507.4,274.9 531.2,278.6 555.1,277.8 579.0,270.4 602.8,269.2 626.7,254.7 650.6,256.2"/>
+<polyline class="line-other other-0" fill="none" points="650.6,256.2 674.4,256.2 698.3,256.2 722.1,256.2 746.0,256.2"/>
+<polyline class="line-median" fill="none" points="650.6,256.2 674.4,243.4 698.3,240.5 722.1,236.3 746.0,230.6"/>
+<circle class="dot-median" cx="674.4" cy="243.4" r="3.5"/>
+<circle class="dot-median" cx="698.3" cy="240.5" r="3.5"/>
+<circle class="dot-median" cx="722.1" cy="236.3" r="3.5"/>
+<circle class="dot-median" cx="746.0" cy="230.6" r="3.5"/>
+</svg>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2026-12-19</td><td><b>150</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2026-12-26</td><td><b>160</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-02</td><td><b>175</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-09</td><td><b>195</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
+<div class="why"><h3>Why this forecast</h3><p>Anchor: the model-consensus median (134/181/177/197 for h0-h3), with gbt (best backtest MAE at h3, 17.5) as the strongest single method. I started near the consensus but pulled the centre up modestly toward gbt&#x27;s higher values (157/298/357/407) because the season is still rising: Iowa admissions went 26→55→59→110→105 over the last five weeks, and the US series (23715 the prior week, 19727 last week, -17%) shows the national peak may be just ahead or just passed, so Iowa is likely still climbing into early January. The seasonal analogue (208 at h0) and the 2025-26 Iowa peak (377 in early January) support a centre above flat persistence. I did not take gbt&#x27;s full h1-h3 values because the US dip suggests the upswing is decelerating, so I split the difference: medians 150/160/175/195. The last observed week (105) is provisional and revises upward, so I treat it as a floor. Uncertainty is widened well beyond the backtest intervals because (a) the methods disagree by 2.5-2.6x at h1-h3, (b) the season is near a possible peak/inflection where flu turns faster than it looks, and (c) the backtest intervals assume the recent past is representative, which is risky at a seasonal turning point. Intervals are right-skewed (upper tail ~2.5-3x the median, lower tail ~0.3x) consistent with count data.</p></div>
+
+<section class="card">
+  <div class="card-head"><h2>The submission</h2></div>
+  <p class="muted">The model states all 23 FluSight quantile levels itself, so
+     the distribution below is its own and not an interpolation of a few
+     anchors. Five of the 23 are shown; the rest are in the CSV.</p>
+  <div class="scroll"><table class="grid">
+    <thead><tr><th>horizon</th><th>week ending</th><th>2.5%</th><th>25%</th><th>median</th><th>75%</th><th>97.5%</th></tr></thead><tbody><tr><td>0</td><td>2026-12-19</td><td>51</td><td>104</td><td>150</td><td>217</td><td>441</td></tr><tr><td>+1</td><td>2026-12-26</td><td>47</td><td>106</td><td>160</td><td>242</td><td>539</td></tr><tr><td>+2</td><td>2027-01-02</td><td>46</td><td>111</td><td>175</td><td>276</td><td>664</td></tr><tr><td>+3</td><td>2027-01-09</td><td>45</td><td>118</td><td>195</td><td>322</td><td>848</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Provenance</h2></div>
+  <table class="grid meta"><tbody><tr><th>made</th><td>2026-12-16T16:21:45</td></tr><tr><th>model</th><td>qwen-agent/qwen3.8-27b</td></tr><tr><th>stopped</th><td>terminal</td></tr><tr><th>tool calls</th><td>15</td></tr><tr><th>wall clock</th><td>773s</td></tr><tr><th>tokens</th><td>11,409 prompt / 9,993 completion</td></tr><tr><th>tools used</th><td>calculate &times;4, compare_forecast_models, fit_forecast_model, get_flu_hospitalizations &times;2, get_hub_forecasts &times;2, get_ili &times;2, search_web &times;2, submit_forecast</td></tr></tbody></table>
+  <p class="muted"><a href="https://github.com/chasehmathis/flu-forecasting-llm/blob/main/forecasts/2026-12-19/19.csv">the submission CSV</a> as it was
+     written, in the repository.</p>
+</section>
+</main>
+<footer class="wrap">
+  <p class="muted">Forecasts are made by a locally served Qwen with tools, and
+     scored with the weighted interval score against the FluSight hub's
+     published truth. Everything here is generated from the CSVs in
+     <code>forecasts/</code> by <code>flufc site</code>.</p>
+</footer>
+</body>
+</html>

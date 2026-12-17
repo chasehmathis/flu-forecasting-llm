@@ -1,0 +1,43 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "54",
+  "location_name": "West Virginia",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:32:38",
+  "rationale": "Anchor: the cross-method consensus medians (h0 158, h1 214, h2 296, h3 310), which I kept essentially as-is. The series is in a clear exponential growth phase (101 in the last observed week, +61% the week before, +55% before that), and the damped-exponential (loglinear) and boosted-tree methods \u2014 the two with the lowest backtest MAE (12.3 and 12.6 at h3) \u2014 both project continued growth, so I did not pull the medians down toward the flat baseline (101). The FluSight ensemble had not submitted for this week, so the statistical consensus is my anchor rather than the hub. I nudged h3 slightly up (310 vs the 273-310 method range) because the seasonal analogue (396) and gbt (416) both point higher and the growth has not yet shown any sign of peaking, but I did not go all the way to the seasonal number because the recent growth is decelerating week-over-week. ILI (3.89% and still rising) confirms the season is active and not yet at its peak. Intervals: I widened them well beyond the model backtest intervals because (a) the methods disagree by up to 1.77x at h0, (b) the last observed week is provisional and revises upward, and (c) flu is near a possible inflection where it can turn faster than it looks. I used lognormal shapes with sigma growing from 0.45 (h0) to 0.75 (h3), right-skewed so the upper tail is longer than the lower, and floored at zero.",
+  "medians": {
+    "0": 158.0,
+    "1": 214.0,
+    "2": 296.0,
+    "3": 310.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "54.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 11,
+    "seconds": 589.4,
+    "prompt_tokens": 9904,
+    "completion_tokens": 8231,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-54-20261216-163238/transcript.json"
+  }
+}

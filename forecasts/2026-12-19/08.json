@@ -1,0 +1,49 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "08",
+  "location_name": "Colorado",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T15:56:19",
+  "rationale": "Anchor: loglinear (damped exponential) model, the best backtest performer at h3 (MAE 54.9 vs 124.8 for persistence, 30.0 for seasonal). Medians 476/597/855/1127 for h0-h3. The last observed week (317, 2026-12-12) is provisional and likely to revise upward; the prior week was 370 and the trend over the last 6 weeks is strongly upward (+36%, +43%, +35%, +36%, -14%). ILI in Colorado is still rising (5.64% at week 48, +5% wk/wk) and nationally just plateaued (4.59%, -4%), suggesting Colorado is near or just past peak but the hospitalization signal lags ILI by ~2-3 weeks, so h0-h1 should still be elevated. The seasonal model (median 408/558/551/422) is much lower at h2-h3 because it assumes the season turns down in January, but the loglinear model's damped growth is more consistent with the current steep trajectory. I kept the loglinear medians as the anchor because its backtest error is lowest and the recent growth is real. The -14% dip in the last week is likely a reporting lag rather than a true decline. Intervals use the model's own backtest log-sd (0.30-0.33), widened slightly at h3 to account for the possibility of an early peak or a second wave. No hub ensemble available, so no external prior to reconcile against.",
+  "medians": {
+    "0": 476.0,
+    "1": 597.0,
+    "2": 855.0,
+    "3": 1127.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "08.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 17,
+    "seconds": 1329.3,
+    "prompt_tokens": 12031,
+    "completion_tokens": 12625,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "get_flu_hospitalizations",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-08-20261216-155619/transcript.json"
+  }
+}

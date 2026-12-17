@@ -1,0 +1,47 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "53",
+  "location_name": "Washington",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T15:30:00",
+  "rationale": "Anchor: consensus of the five statistical models (median ~363 h0, ~381 h1, ~434 h2, ~414 h3), with linear and gbt (the two lowest-MAE methods, MAE h3 \u2248 53) pulling the centre toward ~360\u2013440. The FluSight ensemble had not submitted for this week, so the flat baseline (296) was the only hub reference; I departed from it because the last observed week (296) is provisional and the season is still rising \u2014 ILI in WA hit 4.23% the week of 11/28 and only ticked down to 3.19% on 12/5, while national ILI is still climbing (4.77% \u2192 4.59%), so admissions are likely to keep climbing through mid-December before turning. I set medians at 360/380/430/440, roughly the model consensus, with a slight upward tilt at h2\u2013h3 to reflect that the seasonal peak for WA typically lands in mid-January. Intervals are right-skewed lognormal (sigma 0.42\u20130.55), widened with horizon to cover the method disagreement (1.3\u20131.8x spread at h3) and the fact that the last observed point is a floor, not a centre.",
+  "medians": {
+    "0": 360.0,
+    "1": 380.0,
+    "2": 430.0,
+    "3": 440.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "53.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 15,
+    "seconds": 649.1,
+    "prompt_tokens": 11453,
+    "completion_tokens": 9671,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "fit_forecast_model",
+      "get_ili",
+      "get_ili",
+      "search_web",
+      "fit_forecast_model",
+      "search_web",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-53-20261216-152959/transcript.json"
+  }
+}

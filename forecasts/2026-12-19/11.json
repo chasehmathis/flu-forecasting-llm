@@ -1,0 +1,49 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "11",
+  "location_name": "District of Columbia",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:52:10",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) gave h0\u224832, h1\u224840, h2\u224852, h3\u224848, with loglinear the best backtest performer (MAE 5.3 at h3). I started from that consensus and pulled it modestly toward the seasonal analogue for h1\u2013h2: last year DC peaked around 100 admissions in late December/early January (2025-12-27: 98, 2026-01-03: 106), and this season's DC trajectory (16\u219214\u219211\u219219\u219225\u219229\u219223) is still climbing toward that peak, so the seasonal method's h1=66/h2=68 is more plausible than the flat-ish loglinear 40/56. The US national series also still rising (23,715 last week, -17% wk/wk but near peak), supporting continued DC growth. I nudged h0 up to ~30 (above the last observed 23, which is provisional and likely to revise upward, and above the flat baseline of 23). No hub ensemble was available for this week, only the flat baseline (23), which I treat as a floor. Intervals are wide and right-skewed: DC is a small location (counts of ~30\u201350), the seasonal method's backtest 95% intervals were very wide (e.g. h1: 18\u2013228), and flu is near a possible peak/inflection, so I widened beyond the backtest intervals, especially at h2\u2013h3.",
+  "medians": {
+    "0": 34.0,
+    "1": 44.0,
+    "2": 56.0,
+    "3": 62.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "11.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 17,
+    "seconds": 689.5,
+    "prompt_tokens": 12501,
+    "completion_tokens": 9292,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_flu_hospitalizations",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "get_flu_hospitalizations",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-11-20261216-165210/transcript.json"
+  }
+}

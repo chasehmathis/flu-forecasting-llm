@@ -1,0 +1,49 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "35",
+  "location_name": "New Mexico",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T16:30:47",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) gave h0\u2248255, h1\u2248318, h2\u2248430, h3\u2248476. The hub ensemble had not submitted for this week, only the flat baseline (217 at every horizon), so I had no ensemble to lean on. I started from the consensus but pulled it down toward the flat baseline for h0 and h1: the last observed week (217) is provisional and likely to revise upward, and the recent NM trajectory (+48% wk/wk into 12/12) is decelerating as the national series already turned down (-17% wk/wk at 12/12) while NM ILI is still climbing (+14% at 12/05), suggesting NM is a week or so behind the national peak. So h0 median 217 (flat baseline, treating 217 as a floor), h1 260 (mild growth as the season crests), h2 330 (peak/plateau), h3 400 (early decline). I widened the intervals well beyond the backtest 95% bands because (a) the methods disagree by 1.5-1.7x at each horizon, (b) we are near the seasonal inflection where flu turns faster than it looks, and (c) the backtest intervals assume the recent past is representative, which is not true at a peak. Right-skew is preserved (upper tail longer than lower).",
+  "medians": {
+    "0": 217.0,
+    "1": 260.0,
+    "2": 330.0,
+    "3": 400.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "35.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 17,
+    "seconds": 634.5,
+    "prompt_tokens": 11464,
+    "completion_tokens": 8951,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_flu_hospitalizations",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "get_ili",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-35-20261216-163047/transcript.json"
+  }
+}

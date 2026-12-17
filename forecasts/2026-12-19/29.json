@@ -1,0 +1,60 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "29",
+  "location_name": "Missouri",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T15:56:24",
+  "rationale": "Anchor: gbt (best backtest MAE at h3, 33.3 vs 88.5 for persistence) with medians 386/493/695/803, blended toward seasonal (469/506/601/581) which also scored well. I moved the anchor down modestly: the US national series turned over (23715 -> 19727, -17% wk/wk) and national %ILI dipped -4%, suggesting the national peak is near and Missouri's recent flat week (269 after 266) is consistent with a plateau rather than continued exponential growth. The last observed week is provisional and likely to revise upward, so I kept h0 median near 330 (between persistence 303 and gbt 386). For h1-h3 I lean toward the seasonal/gbt middle but widened intervals substantially because (a) methods disagree by 1.5-1.7x at h3, (b) we are near a possible peak/inflection where flu can turn either way, and (c) the backtest intervals assume the recent past is representative, which is risky at a seasonal peak. Right-skew is preserved: upper tail extends well beyond the median to cover a continued-growth scenario, while the lower tail is bounded by the recent level.",
+  "medians": {
+    "0": 330.0,
+    "1": 325.0,
+    "2": 331.0,
+    "3": 326.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "29.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 28,
+    "seconds": 1583.9,
+    "prompt_tokens": 17694,
+    "completion_tokens": 15176,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-29-20261216-155623/transcript.json"
+  }
+}

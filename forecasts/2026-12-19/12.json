@@ -1,0 +1,52 @@
+{
+  "reference_date": "2026-12-19",
+  "location": "12",
+  "location_name": "Florida",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-16T15:11:45",
+  "rationale": "Anchor: the model consensus from compare_forecast_models (h0 1770, h1 2093, h2 2298, h3 2072), the median across persistence, linear, loglinear, seasonal and gbt. The last observed week (2026-12-12) was 1530, down 16% from 1820, but the US series shows the same -17% dip after a strong December rise (US went 23715 -> 19727), and national %ILI is still high (4.59%, falling only slightly), so this looks like a temporary wobble near the seasonal peak rather than a turn. The FluSight ensemble had not submitted for this week, so the baseline (flat at 1530) is the only hub reference; I stay above it because the recent trajectory is still upward and the last point is provisional (likely to revise up). I kept the medians close to the consensus, nudging h3 down slightly toward the seasonal analogue (2072) since the US dip suggests the peak may be near. Uncertainty is widened well beyond the backtest intervals (sigma 0.30-0.38, growing with horizon) because the methods disagree by up to ~2x at h2/h3, the season is near a possible inflection, and the last observed point is a floor rather than a centre. Right-skewed: upper tail extends further than the lower.",
+  "medians": {
+    "0": 1770.0,
+    "1": 2093.0,
+    "2": 2298.0,
+    "3": 2072.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-19",
+    "1": "2026-12-26",
+    "2": "2027-01-02",
+    "3": "2027-01-09"
+  },
+  "csv": "12.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 20,
+    "seconds": 692.8,
+    "prompt_tokens": 14109,
+    "completion_tokens": 9978,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-12-20261216-151145/transcript.json"
+  }
+}
