@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <a class="tab" role="tab" href="#hub" data-tab="hub">FluSight hub truth</a>
   <a class="tab" role="tab" href="#nhsn" data-tab="nhsn">NHSN (preliminary)</a>
 </nav>
-<div class="pane" id="pane-hub" data-pane="hub"><p class="status pending">Waiting on truth. The hub has published through <b>2026-12-12</b>; this forecast covers 2026-12-19, 2026-12-26, 2027-01-02, 2027-01-09.</p>
+<div class="pane" id="pane-hub" data-pane="hub"><p class="status bad">Ranked <b>68 of 81</b> teams &middot; WIS <b>1.04x</b> the flat baseline (worse than doing nothing) &middot; did not beat the hub ensemble (2.49x). Horizons 1, 2, 3 are still waiting on truth.</p>
 <svg viewBox="0 0 760 320" class="chart" role="img" aria-label="Oklahoma forecast from 2026-12-19">
 <line class="grid" x1="54" y1="286.0" x2="746" y2="286.0"/>
 <text class="axis" x="46" y="290.0" text-anchor="end">0</text>
@@ -67,37 +67,49 @@ document.addEventListener("DOMContentLoaded", function () {
 <text class="axis" x="46" y="71.6" text-anchor="end">2.0k</text>
 <line class="grid" x1="54" y1="13.0" x2="746" y2="13.0"/>
 <text class="axis" x="46" y="17.0" text-anchor="end">2.5k</text>
-<text class="axis" x="54.0" y="304.0" text-anchor="start">20 Jun</text>
-<text class="axis" x="125.6" y="304.0" text-anchor="middle">11 Jul</text>
-<text class="axis" x="197.2" y="304.0" text-anchor="middle">1 Aug</text>
-<text class="axis" x="268.8" y="304.0" text-anchor="middle">22 Aug</text>
-<text class="axis" x="340.3" y="304.0" text-anchor="middle">12 Sep</text>
-<text class="axis" x="411.9" y="304.0" text-anchor="middle">3 Oct</text>
-<text class="axis" x="483.5" y="304.0" text-anchor="middle">24 Oct</text>
-<text class="axis" x="555.1" y="304.0" text-anchor="middle">14 Nov</text>
-<text class="axis" x="626.7" y="304.0" text-anchor="middle">5 Dec</text>
-<text class="axis" x="698.3" y="304.0" text-anchor="middle">26 Dec</text>
-<polygon class="band-95" points="650.6,264.4 674.4,189.7 698.3,137.4 722.1,83.0 746.0,44.9 746.0,270.5 722.1,270.2 698.3,271.8 674.4,274.9 650.6,264.4"/>
-<polygon class="band-50" points="650.6,264.4 674.4,238.5 698.3,217.3 722.1,198.0 746.0,188.0 746.0,247.9 722.1,249.3 698.3,255.4 674.4,263.4 650.6,264.4"/>
-<polyline class="line-history" fill="none" points="54.0,285.3 77.9,285.1 101.7,284.8 125.6,285.1 149.4,284.9 173.3,285.5 197.2,284.5 221.0,285.0 244.9,285.1 268.8,285.7 292.6,285.1 316.5,285.2 340.3,284.0 364.2,284.8 388.1,284.6 411.9,282.7 435.8,282.4 459.7,282.1 483.5,277.6 507.4,279.4 531.2,277.7 555.1,276.4 579.0,270.3 602.8,265.0 626.7,257.1 650.6,264.4"/>
-<polyline class="line-other other-0" fill="none" points="650.6,264.4 674.4,264.4 698.3,264.4 722.1,264.4 746.0,264.4"/>
-<polyline class="line-other other-1" fill="none" points="650.6,264.4 674.4,258.5 698.3,255.8 722.1,258.7 746.0,261.1"/>
-<polyline class="line-median" fill="none" points="650.6,264.4 674.4,253.2 698.3,240.1 722.1,229.2 746.0,224.9"/>
-<circle class="dot-median" cx="674.4" cy="253.2" r="3.5"/>
-<circle class="dot-median" cx="698.3" cy="240.1" r="3.5"/>
-<circle class="dot-median" cx="722.1" cy="229.2" r="3.5"/>
+<text class="axis" x="54.0" y="304.0" text-anchor="start">27 Jun</text>
+<text class="axis" x="128.1" y="304.0" text-anchor="middle">18 Jul</text>
+<text class="axis" x="202.3" y="304.0" text-anchor="middle">8 Aug</text>
+<text class="axis" x="276.4" y="304.0" text-anchor="middle">29 Aug</text>
+<text class="axis" x="350.6" y="304.0" text-anchor="middle">19 Sep</text>
+<text class="axis" x="424.7" y="304.0" text-anchor="middle">10 Oct</text>
+<text class="axis" x="498.9" y="304.0" text-anchor="middle">31 Oct</text>
+<text class="axis" x="573.0" y="304.0" text-anchor="middle">21 Nov</text>
+<text class="axis" x="647.1" y="304.0" text-anchor="middle">12 Dec</text>
+<text class="axis" x="721.3" y="304.0" text-anchor="middle">2 Jan</text>
+<polygon class="band-95" points="671.9,257.9 671.9,189.7 696.6,137.4 721.3,83.0 746.0,44.9 746.0,270.5 721.3,270.2 696.6,271.8 671.9,274.9 671.9,257.9"/>
+<polygon class="band-50" points="671.9,257.9 671.9,238.5 696.6,217.3 721.3,198.0 746.0,188.0 746.0,247.9 721.3,249.3 696.6,255.4 671.9,263.4 671.9,257.9"/>
+<polyline class="line-history" fill="none" points="54.0,285.1 78.7,284.8 103.4,285.1 128.1,284.9 152.9,285.5 177.6,284.5 202.3,285.0 227.0,285.1 251.7,285.7 276.4,285.1 301.1,285.2 325.9,284.0 350.6,284.8 375.3,284.6 400.0,282.7 424.7,282.4 449.4,282.1 474.1,277.6 498.9,279.4 523.6,277.7 548.3,276.4 573.0,270.3 597.7,264.5 622.4,256.7 647.1,263.9 671.9,257.9"/>
+<polyline class="line-other other-0" fill="none" points="671.9,257.9 671.9,264.4 696.6,264.4 721.3,264.4 746.0,264.4"/>
+<polyline class="line-other other-1" fill="none" points="671.9,257.9 671.9,258.5 696.6,255.8 721.3,258.7 746.0,261.1"/>
+<polyline class="line-median" fill="none" points="671.9,257.9 671.9,253.2 696.6,240.1 721.3,229.2 746.0,224.9"/>
+<circle class="dot-median" cx="671.9" cy="253.2" r="3.5"/>
+<circle class="dot-median" cx="696.6" cy="240.1" r="3.5"/>
+<circle class="dot-median" cx="721.3" cy="229.2" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="224.9" r="3.5"/>
+<circle class="dot-observed" cx="671.9" cy="257.9" r="4"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th><th>ensemble</th></tr></thead><tbody><tr><td>0</td><td>2026-12-19</td><td><b>300</b></td><td>198 <span class="muted">(1.52x)</span></td><td>252 <span class="muted">(1.19x)</span></td></tr><tr><td>+1</td><td>2026-12-26</td><td><b>420</b></td><td>198 <span class="muted">(2.12x)</span></td><td>277 <span class="muted">(1.52x)</span></td></tr><tr><td>+2</td><td>2027-01-02</td><td><b>520</b></td><td>198 <span class="muted">(2.63x)</span></td><td>250 <span class="muted">(2.08x)</span></td></tr><tr><td>+3</td><td>2027-01-09</td><td><b>560</b></td><td>198 <span class="muted">(2.83x)</span></td><td>228 <span class="muted">(2.46x)</span></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble <span class="key k-truth"></span>what happened</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th><th>ensemble</th><th>observed</th></tr></thead><tbody><tr><td>0</td><td>2026-12-19</td><td><b>300</b></td><td>198 <span class="muted">(1.52x)</span></td><td>252 <span class="muted">(1.19x)</span></td><td><b>257</b></td></tr><tr><td>+1</td><td>2026-12-26</td><td><b>420</b></td><td>198 <span class="muted">(2.12x)</span></td><td>277 <span class="muted">(1.52x)</span></td><td><span class="muted">pending</span></td></tr><tr><td>+2</td><td>2027-01-02</td><td><b>520</b></td><td>198 <span class="muted">(2.63x)</span></td><td>250 <span class="muted">(2.08x)</span></td><td><span class="muted">pending</span></td></tr><tr><td>+3</td><td>2027-01-09</td><td><b>560</b></td><td>198 <span class="muted">(2.83x)</span></td><td>228 <span class="muted">(2.46x)</span></td><td><span class="muted">pending</span></td></tr></tbody></table></div>
+
+<section class="card">
+  <div class="card-head"><h2>Against the field</h2></div>
+  <p class="muted">Every FluSight team scored on the same weeks
+     (2026-12-19) with the same truth. 86 team(s) did not submit for this week and 0 covered only some horizons; both are left out of the ranking.</p>
+  <div class="scroll"><table class="grid board">
+    <thead><tr><th>rank</th><th>model</th><th>WIS</th><th>rel</th>
+      <th>MAE</th><th>50%</th><th>95%</th></tr></thead>
+    <tbody><tr class=""><td>1</td><td>nkrishna-weekly</td><td>12.7</td><td>0.32</td><td>1.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>2</td><td>Miutrix-Draft_01</td><td>13.1</td><td>0.33</td><td>5.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>3</td><td>SahilLab-Trio</td><td>13.7</td><td>0.35</td><td>19.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>4</td><td>GT_Influencers-ensemble</td><td>14.1</td><td>0.36</td><td>8.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>5</td><td>LUcompUncertLab-puca</td><td>14.4</td><td>0.37</td><td>14.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>6</td><td>NU-FLARE</td><td>15.0</td><td>0.38</td><td>11.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>7</td><td>CCC_and_Tom-ARX23</td><td>15.8</td><td>0.40</td><td>21.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>8</td><td>NEU_ISI-AdaptiveEnsemble</td><td>16.0</td><td>0.41</td><td>14.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>9</td><td>ACCIDDA-Chromantis</td><td>16.3</td><td>0.41</td><td>3.0</td><td>100%</td><td>100%</td></tr><tr class="hub"><td>10</td><td>FluSight-ensemble</td><td>16.6</td><td>0.42</td><td>5.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>11</td><td>Emory-EpiRSI</td><td>16.6</td><td>0.42</td><td>16.9</td><td>100%</td><td>100%</td></tr><tr class=""><td>12</td><td>CU-STS_base</td><td>16.8</td><td>0.43</td><td>3.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>13</td><td>PLANET_NEU-ClaudeScience</td><td>16.9</td><td>0.43</td><td>5.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>14</td><td>FluSight-HJudge_ensemble</td><td>17.1</td><td>0.43</td><td>6.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>15</td><td>FluSight-trained_mean</td><td>17.4</td><td>0.44</td><td>2.3</td><td>100%</td><td>100%</td></tr><tr class=""><td>16</td><td>BYFlu-STMGGP</td><td>17.7</td><td>0.45</td><td>27.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>17</td><td>NAU_PyBNF-OracleSIHRS</td><td>18.2</td><td>0.46</td><td>23.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>18</td><td>Epistorm-Ensemble_Flu</td><td>18.5</td><td>0.47</td><td>16.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>19</td><td>NU-EMBERS</td><td>18.6</td><td>0.47</td><td>15.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>20</td><td>Xi_lab-Agents_Adapt</td><td>18.6</td><td>0.47</td><td>0.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>21</td><td>CU-STS_Residual</td><td>18.6</td><td>0.47</td><td>19.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>22</td><td>FluSight-trained_med</td><td>18.8</td><td>0.48</td><td>3.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>23</td><td>UGA_flucast-Scenariocast</td><td>19.3</td><td>0.49</td><td>16.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>24</td><td>NU-EMBERS_MELT</td><td>19.3</td><td>0.49</td><td>13.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>25</td><td>NAU-epymorph</td><td>19.7</td><td>0.50</td><td>2.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>26</td><td>UMass-flusion</td><td>19.8</td><td>0.50</td><td>24.5</td><td>100%</td><td>100%</td></tr><tr class=""><td>27</td><td>Xi_lab-Agents</td><td>20.3</td><td>0.51</td><td>14.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>28</td><td>FluSight-lop_norm</td><td>20.4</td><td>0.52</td><td>2.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>29</td><td>Google_SAI-FluEns</td><td>20.7</td><td>0.52</td><td>26.2</td><td>100%</td><td>100%</td></tr><tr class=""><td>30</td><td>NEU_ISI-FluBcast</td><td>20.7</td><td>0.53</td><td>39.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>31</td><td>NAU_PyBNF-GroundHogCGR</td><td>21.3</td><td>0.54</td><td>4.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>32</td><td>Xi_lab-GLEAM_AI_hybrid</td><td>21.3</td><td>0.54</td><td>29.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>33</td><td>DMAPRIME-HYB</td><td>21.7</td><td>0.55</td><td>41.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>34</td><td>UMass-axial_r2</td><td>21.7</td><td>0.55</td><td>38.7</td><td>100%</td><td>100%</td></tr><tr class=""><td>35</td><td>UM-DeepOutbreak</td><td>21.8</td><td>0.55</td><td>38.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>36</td><td>OHTJHU-BM</td><td>21.9</td><td>0.56</td><td>18.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>37</td><td>MOBS-GLEAM_NCB_FLUH</td><td>22.0</td><td>0.56</td><td>42.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>38</td><td>Gatech-ensemble_prob</td><td>22.0</td><td>0.56</td><td>51.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>39</td><td>MIGHTE-Base</td><td>22.6</td><td>0.57</td><td>11.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>40</td><td>CEPH-Rtrend_dyn</td><td>23.0</td><td>0.58</td><td>13.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>41</td><td>AAdeoye-GBQR</td><td>23.0</td><td>0.58</td><td>54.5</td><td>100%</td><td>100%</td></tr><tr class=""><td>42</td><td>Xi_lab-GLEAM_AI</td><td>23.2</td><td>0.59</td><td>33.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>43</td><td>MIGHTE-Nsemble</td><td>23.3</td><td>0.59</td><td>3.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>44</td><td>CFA-PyRenew_H</td><td>23.9</td><td>0.61</td><td>43.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>45</td><td>YHatLabs-Chakra</td><td>24.3</td><td>0.62</td><td>47.2</td><td>0%</td><td>100%</td></tr><tr class=""><td>46</td><td>Cornell_JHU-SCARCHhierarSIR</td><td>24.4</td><td>0.62</td><td>43.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>47</td><td>NAU-ABERT</td><td>24.5</td><td>0.62</td><td>28.8</td><td>100%</td><td>100%</td></tr><tr class=""><td>48</td><td>CMU-TimeSeries_Cal</td><td>24.9</td><td>0.63</td><td>36.1</td><td>100%</td><td>100%</td></tr><tr class=""><td>49</td><td>reasonspire-lagQR</td><td>26.2</td><td>0.67</td><td>42.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>50</td><td>DMAPRIME-QR</td><td>26.9</td><td>0.68</td><td>60.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>51</td><td>AAdeoye-GrowthModels</td><td>27.2</td><td>0.69</td><td>43.4</td><td>0%</td><td>100%</td></tr><tr class=""><td>52</td><td>MIGHTE-Linear</td><td>27.2</td><td>0.69</td><td>28.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>53</td><td>ACCIDDA-insightcast</td><td>27.4</td><td>0.70</td><td>30.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>54</td><td>CEPH-Rtrend_fluH</td><td>27.7</td><td>0.70</td><td>49.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>55</td><td>bayvaxbio-CountCast</td><td>28.1</td><td>0.71</td><td>44.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>56</td><td>UVAFluX-Ensemble</td><td>28.7</td><td>0.73</td><td>54.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>57</td><td>UGA_CEID-Walk</td><td>29.9</td><td>0.76</td><td>52.9</td><td>0%</td><td>100%</td></tr><tr class=""><td>58</td><td>NAU-vulPES</td><td>30.2</td><td>0.77</td><td>35.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>59</td><td>CMU-TimeSeries</td><td>30.2</td><td>0.77</td><td>52.7</td><td>100%</td><td>100%</td></tr><tr class=""><td>60</td><td>HallAI-FluTrend</td><td>32.4</td><td>0.82</td><td>64.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>61</td><td>CU-ensemble</td><td>32.8</td><td>0.83</td><td>38.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>62</td><td>UGA_flucast-Copycat</td><td>35.6</td><td>0.90</td><td>41.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>63</td><td>UGA_CEID-auto_AVG_LB</td><td>35.6</td><td>0.90</td><td>69.7</td><td>0%</td><td>100%</td></tr><tr class=""><td>64</td><td>docxology-panelqr</td><td>35.6</td><td>0.90</td><td>72.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>65</td><td>EvaBAV-Mix</td><td>36.3</td><td>0.92</td><td>73.0</td><td>0%</td><td>100%</td></tr><tr class="hub"><td>66</td><td>FluSight-baseline</td><td>39.4</td><td>1.00</td><td>59.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>67</td><td>FluRidge-AnnualRidge</td><td>40.1</td><td>1.02</td><td>65.0</td><td>100%</td><td>100%</td></tr><tr class="you"><td>68</td><td>you (40)</td><td>41.2</td><td>1.04</td><td>43.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>69</td><td>UCB_Stat-LLMagent</td><td>41.2</td><td>1.04</td><td>43.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>70</td><td>EvaBAV-XR</td><td>42.5</td><td>1.08</td><td>75.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>71</td><td>NAU-FourCAT</td><td>46.7</td><td>1.19</td><td>82.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>72</td><td>OHTJHU-FLUFFHEAD</td><td>50.6</td><td>1.28</td><td>93.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>73</td><td>UMass-AR2</td><td>51.2</td><td>1.30</td><td>86.6</td><td>0%</td><td>100%</td></tr><tr class=""><td>74</td><td>VTSanghani-PRIME</td><td>58.4</td><td>1.48</td><td>96.0</td><td>100%</td><td>100%</td></tr><tr class=""><td>75</td><td>UGA_flucast-INFLAenza</td><td>64.5</td><td>1.64</td><td>113.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>76</td><td>DSU-HybridUDE</td><td>64.8</td><td>1.65</td><td>114.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>77</td><td>CFA-PyRenew_HE</td><td>74.8</td><td>1.90</td><td>130.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>78</td><td>OHT_JHU-nbxd</td><td>81.5</td><td>2.07</td><td>133.3</td><td>0%</td><td>100%</td></tr><tr class=""><td>79</td><td>Cornell_JHU-hierarchSIR</td><td>98.0</td><td>2.49</td><td>163.0</td><td>0%</td><td>100%</td></tr><tr class=""><td>80</td><td>MOBS-GLEAM_PONG</td><td>98.9</td><td>2.51</td><td>155.6</td><td>0%</td><td>0%</td></tr><tr class=""><td>81</td><td>MTsim-FluCast</td><td>133.5</td><td>3.39</td><td>198.0</td><td>0%</td><td>0%</td></tr></tbody>
+  </table></div>
+</section></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
-   release, published through <b>2026-12-12</b>, which the
+   release, published through <b>2026-12-19</b>, which the
    CDC still revises for recent weeks. Out of season there is no FluSight field
    to rank against, so &ldquo;vs. flat&rdquo; is a flat baseline built here
    from the last NHSN week before each reference date &mdash; not
    FluSight-baseline. The hub tab is the official record.</p>
-<p class="status pending">NHSN has published through <b>2026-12-12</b>; this forecast covers 2026-12-19, 2026-12-26, 2027-01-02, 2027-01-09.</p>
+<p class="status bad"><b>1 of 4</b> horizons have NHSN data &middot; WIS <b>41.2</b> &middot; <b>1.41x</b> the flat baseline's WIS (worse) &middot; 95% interval coverage 100%.</p>
 <svg viewBox="0 0 760 320" class="chart" role="img" aria-label="Oklahoma forecast from 2026-12-19">
 <line class="grid" x1="54" y1="286.0" x2="746" y2="286.0"/>
 <text class="axis" x="46" y="290.0" text-anchor="end">0</text>
@@ -111,29 +123,30 @@ document.addEventListener("DOMContentLoaded", function () {
 <text class="axis" x="46" y="71.6" text-anchor="end">2.0k</text>
 <line class="grid" x1="54" y1="13.0" x2="746" y2="13.0"/>
 <text class="axis" x="46" y="17.0" text-anchor="end">2.5k</text>
-<text class="axis" x="54.0" y="304.0" text-anchor="start">20 Jun</text>
-<text class="axis" x="125.6" y="304.0" text-anchor="middle">11 Jul</text>
-<text class="axis" x="197.2" y="304.0" text-anchor="middle">1 Aug</text>
-<text class="axis" x="268.8" y="304.0" text-anchor="middle">22 Aug</text>
-<text class="axis" x="340.3" y="304.0" text-anchor="middle">12 Sep</text>
-<text class="axis" x="411.9" y="304.0" text-anchor="middle">3 Oct</text>
-<text class="axis" x="483.5" y="304.0" text-anchor="middle">24 Oct</text>
-<text class="axis" x="555.1" y="304.0" text-anchor="middle">14 Nov</text>
-<text class="axis" x="626.7" y="304.0" text-anchor="middle">5 Dec</text>
-<text class="axis" x="698.3" y="304.0" text-anchor="middle">26 Dec</text>
-<polygon class="band-95" points="650.6,264.4 674.4,189.7 698.3,137.4 722.1,83.0 746.0,44.9 746.0,270.5 722.1,270.2 698.3,271.8 674.4,274.9 650.6,264.4"/>
-<polygon class="band-50" points="650.6,264.4 674.4,238.5 698.3,217.3 722.1,198.0 746.0,188.0 746.0,247.9 722.1,249.3 698.3,255.4 674.4,263.4 650.6,264.4"/>
-<polyline class="line-history" fill="none" points="54.0,285.3 77.9,285.1 101.7,284.8 125.6,285.1 149.4,284.9 173.3,285.5 197.2,284.5 221.0,285.0 244.9,285.1 268.8,285.7 292.6,285.1 316.5,285.2 340.3,284.0 364.2,284.8 388.1,284.6 411.9,282.7 435.8,282.4 459.7,282.1 483.5,277.6 507.4,279.4 531.2,277.7 555.1,276.4 579.0,270.3 602.8,265.0 626.7,257.1 650.6,264.4"/>
-<polyline class="line-other other-0" fill="none" points="650.6,264.4 674.4,264.4 698.3,264.4 722.1,264.4 746.0,264.4"/>
-<polyline class="line-other other-1" fill="none" points="650.6,264.4 674.4,258.5 698.3,255.8 722.1,258.7 746.0,261.1"/>
-<polyline class="line-median" fill="none" points="650.6,264.4 674.4,253.2 698.3,240.1 722.1,229.2 746.0,224.9"/>
-<circle class="dot-median" cx="674.4" cy="253.2" r="3.5"/>
-<circle class="dot-median" cx="698.3" cy="240.1" r="3.5"/>
-<circle class="dot-median" cx="722.1" cy="229.2" r="3.5"/>
+<text class="axis" x="54.0" y="304.0" text-anchor="start">27 Jun</text>
+<text class="axis" x="128.1" y="304.0" text-anchor="middle">18 Jul</text>
+<text class="axis" x="202.3" y="304.0" text-anchor="middle">8 Aug</text>
+<text class="axis" x="276.4" y="304.0" text-anchor="middle">29 Aug</text>
+<text class="axis" x="350.6" y="304.0" text-anchor="middle">19 Sep</text>
+<text class="axis" x="424.7" y="304.0" text-anchor="middle">10 Oct</text>
+<text class="axis" x="498.9" y="304.0" text-anchor="middle">31 Oct</text>
+<text class="axis" x="573.0" y="304.0" text-anchor="middle">21 Nov</text>
+<text class="axis" x="647.1" y="304.0" text-anchor="middle">12 Dec</text>
+<text class="axis" x="721.3" y="304.0" text-anchor="middle">2 Jan</text>
+<polygon class="band-95" points="671.9,257.9 671.9,189.7 696.6,137.4 721.3,83.0 746.0,44.9 746.0,270.5 721.3,270.2 696.6,271.8 671.9,274.9 671.9,257.9"/>
+<polygon class="band-50" points="671.9,257.9 671.9,238.5 696.6,217.3 721.3,198.0 746.0,188.0 746.0,247.9 721.3,249.3 696.6,255.4 671.9,263.4 671.9,257.9"/>
+<polyline class="line-history" fill="none" points="54.0,285.1 78.7,284.8 103.4,285.1 128.1,284.9 152.9,285.5 177.6,284.5 202.3,285.0 227.0,285.1 251.7,285.7 276.4,285.1 301.1,285.2 325.9,284.0 350.6,284.8 375.3,284.6 400.0,282.7 424.7,282.4 449.4,282.1 474.1,277.6 498.9,279.4 523.6,277.7 548.3,276.4 573.0,270.3 597.7,264.5 622.4,256.7 647.1,263.9 671.9,257.9"/>
+<polyline class="line-other other-0" fill="none" points="671.9,257.9 671.9,264.4 696.6,264.4 721.3,264.4 746.0,264.4"/>
+<polyline class="line-other other-1" fill="none" points="671.9,257.9 671.9,258.5 696.6,255.8 721.3,258.7 746.0,261.1"/>
+<polyline class="line-median" fill="none" points="671.9,257.9 671.9,253.2 696.6,240.1 721.3,229.2 746.0,224.9"/>
+<circle class="dot-median" cx="671.9" cy="253.2" r="3.5"/>
+<circle class="dot-median" cx="696.6" cy="240.1" r="3.5"/>
+<circle class="dot-median" cx="721.3" cy="229.2" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="224.9" r="3.5"/>
+<circle class="dot-observed" cx="671.9" cy="257.9" r="4"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2026-12-19</td><td><b>300</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2026-12-26</td><td><b>420</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-02</td><td><b>520</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-09</td><td><b>560</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble <span class="key k-truth"></span>what happened</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2026-12-19</td><td><b>300</b></td><td><b>257</b></td><td>41.2</td><td>43</td><td><span class="good">yes</span></td><td><span class="good">yes</span></td></tr><tr><td>+1</td><td>2026-12-26</td><td><b>420</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-02</td><td><b>520</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-09</td><td><b>560</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Anchored on the statistical-model consensus (medians 314/397/494/557 across persistence, linear, loglinear, seasonal, gbt), with loglinear (lowest backtest MAE at h3, 25.6) and seasonal (41.2) as the most reliable. The hub ensemble had not submitted, so the flat baseline (198) was the only hub reference and is clearly too low given the steep rise. The last observed week (198, 2026-12-12) is provisional and likely to revise upward; the prior week was 265, so the true h0 centre is probably above the last point. ILI in Oklahoma is still rising (3.45% and climbing), and the national series shows the same pattern (23715 then 19727, with the dip likely a reporting lag), so I expect continued growth through the peak. I set medians slightly below the model consensus (300/420/520/560) to reflect the recent week-over-week dip and the possibility of a plateau, but kept the upper tail wide because flu turns faster than it looks and the backtest intervals assume a representative recent past. Intervals widen with horizon and are right-skewed (admissions are right-skewed counts).</p></div>
 
 <section class="card">
