@@ -1,0 +1,43 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "01",
+  "location_name": "Alabama",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T16:21:59",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) of 404/500/639/789 for h0-h3, with gbt (best backtest MAE 60.5) at 346/307/321/186 and linear (MAE 108.8) at 498/608/765/991. The prior-week hub ensemble (ref 2026-12-19) sat at 310/309/283/234, i.e. flat-to-declining, but that was made before the 12-05 peak of 420 and the two-week plateau at ~320. The series shows a strong rise from 160 (10-31) to 420 (12-05), then a -25% dip to 315 and a +3% recovery to 323; ILI in Alabama peaked at 4.47% (11-28) and has eased to 4.05%, suggesting the hospitalization peak is near but the level is elevated. I set h0 at 420 (above the 323 last-observed floor, consistent with the 12-05 peak and upward revision of the provisional week), h1 at 470 (mild continued rise as the season matures), h2 at 560 (peak), h3 at 680 (early decline). I sit between the gbt (too low, ignores the recent surge) and linear (too high, extrapolates the full growth) methods, and above the prior hub ensemble because the ensemble's flat trajectory predates the plateau. Intervals are right-skewed and widen with horizon (h3 97.5% ~2010) to cover the method disagreement (5.3x spread at h3), the inflection risk near the peak, and late-reporting revision.",
+  "medians": {
+    "0": 420.0,
+    "1": 470.0,
+    "2": 560.0,
+    "3": 680.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "01.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 11,
+    "seconds": 182.6,
+    "prompt_tokens": 9773,
+    "completion_tokens": 7673,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-01-20261223-162159/transcript.json"
+  }
+}

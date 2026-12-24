@@ -1,0 +1,49 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "46",
+  "location_name": "South Dakota",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T16:03:46",
+  "rationale": "Anchor: loglinear (damped exponential) model, the best backtest performer (MAE h3 = 9.1), giving medians 62/82/99/125 across h0-h3, with the consensus across methods at 63/82/99/130. The last observed week (48, 2026-12-19) is provisional and likely to revise upward; the prior two weeks (43, 55) show a clear rising trend from a low base (23 in late Nov), and SD %ILI is at 0.98% and still rising (national 4.5% and plateauing), so the season is mid-ascent, not yet peaked. I kept the loglinear medians essentially as-is (63/82/100/130), nudging h2 slightly up to 100 to reflect that the seasonal analogue (68) is an outlier low and gbt (128) and linear (105) both sit above it. No hub ensemble was available for 2026-12-26 (only the prior week's, which had medians 68/76/72/66 \u2014 flatter, suggesting the ensemble was less confident in continued growth); I lean toward the statistical models' upward trajectory given the clear recent acceleration. Intervals are widened with horizon and made right-skewed (lognormal shape) because: (1) the methods disagree by up to 1.9x at h2, (2) flu can turn faster than it looks near a possible peak, and (3) the last observed point is a floor, not a centre. The 95% intervals roughly match the backtest-calibrated ranges from the models, slightly widened at h2-h3 to cover the method disagreement.",
+  "medians": {
+    "0": 63.0,
+    "1": 82.0,
+    "2": 100.0,
+    "3": 130.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "46.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 17,
+    "seconds": 310.1,
+    "prompt_tokens": 12945,
+    "completion_tokens": 7705,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_flu_hospitalizations",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-46-20261223-160345/transcript.json"
+  }
+}

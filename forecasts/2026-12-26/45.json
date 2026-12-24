@@ -1,0 +1,55 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "45",
+  "location_name": "South Carolina",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T15:36:03",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) at h0-h3 of 560/653/643/742, with gbt (lowest backtest MAE at h3, 113.5) giving 414/525/516/423. The FluSight ensemble's last submission (ref 2026-12-19) had medians 386/371/326/264 for the following weeks, i.e. it expected a decline. The recent trajectory is the key signal: admissions rose steeply from ~210 (11/07) to a peak of 436 (12/05), then eased modestly to 360 (12/19, provisional). ILI in SC peaked at 9.72% (12/05) and has turned down to 8.82% (12/12), nationally 4.52% and flat \u2014 consistent with the season having just passed its peak and now declining. I therefore sit between the gbt (which captures the recent momentum and the turn) and the ensemble's decline, slightly above the ensemble because the last observed week is provisional and likely to revise up, and because the decline has only been -10%/-8% over two weeks, not a sharp collapse. Medians: h0 420 (above last observed 360 for late-report revision, below the 436 peak), h1 430 (mild, near-flat), h2 450 (slight uptick from holiday reporting noise), h3 480 (early-January uptick as the season re-accelerates). Intervals are wide and right-skewed (lognormal, sigma 0.30-0.34) to cover the method disagreement (h3 spans 279-1300 across methods) and the inflection risk near the seasonal peak.",
+  "medians": {
+    "0": 420.0,
+    "1": 430.0,
+    "2": 450.0,
+    "3": 480.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "45.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 23,
+    "seconds": 576.6,
+    "prompt_tokens": 16672,
+    "completion_tokens": 11521,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "fit_forecast_model",
+      "get_hub_forecasts",
+      "search_web",
+      "get_ili",
+      "get_ili",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-45-20261223-153603/transcript.json"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "21",
+  "location_name": "Kentucky",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T15:38:50",
+  "rationale": "Kentucky is in a steeply rising flu season: admissions went 59 (Oct 3) to 559 (Dec 5), then eased to 375 last week (provisional, likely to revise up). I anchored on the loglinear model (best backtest MAE at h3, 65.8, and it beats flat by 58%), which gives medians 612/883/975/1101. The hub ensemble (last submitted 12/19) sat much lower at 450/447/388/315, but it was made before the Dec 5 peak and the two-week deceleration, and it underweights the still-revising recent weeks. The statistical methods disagree widely (h3 spans 246-1247), so I took a middle path: h0 ~500 (between the hub's 450 and loglinear's 612, acknowledging the provisional 375 is a floor), then a gentle rise to ~680 by h3 as the season likely crests in mid-January rather than the loglinear's aggressive growth. ILI peaked at 4.07% on 11/28 and has eased to 3.04%, consistent with a decelerating but still-elevated season. Intervals are right-skewed and widened with horizon (sigma 0.30 to 0.40) to cover the method disagreement and the inflection risk near the seasonal peak.",
+  "medians": {
+    "0": 500.0,
+    "1": 560.0,
+    "2": 620.0,
+    "3": 680.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "21.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 12,
+    "seconds": 528.5,
+    "prompt_tokens": 10430,
+    "completion_tokens": 10296,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "fit_forecast_model",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-21-20261223-153850/transcript.json"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "18",
+  "location_name": "Indiana",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T15:25:35",
+  "rationale": "Anchor: the model-consensus medians (906/1106/1163/1470), which weight the low-MAE methods (loglinear, seasonal, gbt) over persistence. The last observed week (548, provisional) is a floor, not a centre; the season is at/near its peak \u2014 US admissions plateaued (23909 \u2192 21386 \u2192 22112) and Indiana's %ILI has flattened (3.94 \u2192 3.99) while admissions dipped two weeks (-8%, -13%), so I do not expect the sharp growth the linear/loglinear models imply, but I also do not expect the steep decline gbt/seasonal project. Hence medians sit near the consensus, slightly below the growth models at h1-h3. The hub ensemble (last seen 2026-12-19, medians ~640/644/592/494) is well below my h1-h3 because it was made before the peak and is now stale; I depart from it because the current trajectory is flat-to-declining, not collapsing. Uncertainty is widened well beyond the backtest intervals: methods disagree by 2-7x across horizons, the season is at a possible inflection (peak vs. decline), and late reports revise recent weeks upward. Intervals are right-skewed (lognormal) and grow with horizon.",
+  "medians": {
+    "0": 752.0,
+    "1": 890.0,
+    "2": 896.0,
+    "3": 1078.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "18.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 11,
+    "seconds": 433.6,
+    "prompt_tokens": 10114,
+    "completion_tokens": 8939,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-18-20261223-152535/transcript.json"
+  }
+}

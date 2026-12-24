@@ -1,0 +1,52 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "72",
+  "location_name": "Puerto Rico",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T15:49:53",
+  "rationale": "Anchor: gbt (lowest backtest MAE at h3, 86.5) with medians 124/140/104/96, cross-checked against the FluSight ensemble (146/150/147/138) and the seasonal analogue. The US national series has plateaued (23909\u219221386\u219222112) and national %ILI is flat for three weeks (4.58\u21924.52), so I lean slightly below the ensemble's flat medians at h1\u2013h3 (135/120/105 vs 150/147/138). Puerto Rico's recent wobble (206\u2192124\u2192162) rather than a smooth decline, plus the provisional last point (162, a floor not a centre), argues for wider intervals: sigma grows with horizon (0.42\u21920.56) and the 95% bounds track the ensemble's own 97.5% bounds while covering the method disagreement (h2 spans 51\u2013151, h3 spans 28\u2013142). Right-skewed lognormal shape throughout; intervals non-negative and monotonic.",
+  "medians": {
+    "0": 145.0,
+    "1": 135.0,
+    "2": 120.0,
+    "3": 105.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "72.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 20,
+    "seconds": 580.9,
+    "prompt_tokens": 12617,
+    "completion_tokens": 14221,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "search_web",
+      "get_hub_forecasts",
+      "search_web",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-72-20261223-154952/transcript.json"
+  }
+}

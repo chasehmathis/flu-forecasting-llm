@@ -1,0 +1,42 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "53",
+  "location_name": "Washington",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T15:19:11",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) at h0=279, h1=305, h2=313, h3=283, cross-checked against the CDC FluSight ensemble's last submission (ref 2026-12-19: medians 310/304/276/239). I kept the consensus medians essentially as-is. The recent trajectory is a plateau after a sharp rise: admissions jumped from ~137 (Oct 3) to a 377 peak (Dec 5), then eased to 284 and 243 over the last two weeks; ILI peaked at 4.23% (Nov 28) and has fallen to 2.85% (Dec 12), consistent with a season that has crested and is now declining. The last observed week (243) is provisional and likely to revise upward, so I do not push h0 below the model consensus. I moved slightly off the ensemble only in the tails: the ensemble's own 95% bands (e.g. h0 169-505) are narrower than the spread between the statistical methods (h2 spans 139-382, h3 spans 70-401), so I widened the intervals with horizon to cover that method disagreement and the right-skew of admission counts. I see no evidence of an unusual subtype or reporting change that would shift the centre, so the correction is mostly in the uncertainty, not the point estimate.",
+  "medians": {
+    "0": 279.0,
+    "1": 305.0,
+    "2": 313.0,
+    "3": 283.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "53.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 10,
+    "seconds": 325.0,
+    "prompt_tokens": 9655,
+    "completion_tokens": 7158,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-53-20261223-151911/transcript.json"
+  }
+}

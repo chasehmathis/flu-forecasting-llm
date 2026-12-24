@@ -1,0 +1,46 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "49",
+  "location_name": "Utah",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T16:22:02",
+  "rationale": "Anchor: loglinear model (best backtest MAE at h3, 49.7 vs 70.8 linear / 91.5 persistence), medians 360/432/563/578. The seasonal analogue (387/361/237/160) and the prior-week hub ensemble (220/221/212/161) both imply a sharp post-peak decline, but the recent trajectory (180\u2192246\u2192205\u2192239, with the 12/19 week provisional and likely to revise up) and the national %ILI still near its peak (4.52% after 4.77%) argue the season is not yet turning. I split the difference: h0 ~340 (between loglinear 360 and the hub's 220, leaning toward the still-rising admissions), h1 ~420 (near loglinear 432, above seasonal 361), h2 ~480 (between loglinear 563 and seasonal 237), h3 ~520 (between loglinear 578 and seasonal 160). I widened the intervals well beyond the backtest ones because the methods disagree by up to 5x at h3, the last observed point is a floor (late reports), and flu can turn faster than it looks. Right-skewed lognormal shape throughout.",
+  "medians": {
+    "0": 340.0,
+    "1": 420.0,
+    "2": 480.0,
+    "3": 520.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "49.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 14,
+    "seconds": 185.1,
+    "prompt_tokens": 11043,
+    "completion_tokens": 7832,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-49-20261223-162202/transcript.json"
+  }
+}

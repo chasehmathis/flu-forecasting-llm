@@ -1,0 +1,49 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "51",
+  "location_name": "Virginia",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T15:19:51",
+  "rationale": "Anchor: the gbt model (lowest backtest MAE at every horizon, 53.5 at h3, 100% 95% hit at h0/h1) plus the prior-week hub ensemble (median 548 at h0, 560 at h1, 519 at h2, 433 at h3). Both agree the season has plateaued: VA admissions have declined two straight weeks (564\u2192500\u2192473) and national %ILI has flattened (4.77\u21924.58\u21924.52) after a sharp rise, so I expect a flat-to-slightly-declining trajectory rather than the continued growth the seasonal analogue (990/1348/1007/683) or loglinear (998/1378/1959/2439) imply. I kept medians near the gbt/hub values (560, 570, 540, 500) but widened the intervals well beyond the gbt backtest bands because (a) the methods disagree by up to 9x at h3, (b) the last observed week is provisional and revises upward, and (c) flu is near a possible peak/turn where the trajectory can change fast. Right-skew is preserved (upper tail longer than lower). What would change my mind: if next week's VA admissions jump back above 600 or national %ILI resumes >10% weekly growth, the seasonal/loglinear upward path becomes more likely and I would shift medians up ~30-50% at h1-h3.",
+  "medians": {
+    "0": 560.0,
+    "1": 570.0,
+    "2": 540.0,
+    "3": 500.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "51.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 17,
+    "seconds": 451.2,
+    "prompt_tokens": 14758,
+    "completion_tokens": 10441,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "get_flu_hospitalizations",
+      "search_web",
+      "get_flu_hospitalizations",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-51-20261223-151951/transcript.json"
+  }
+}

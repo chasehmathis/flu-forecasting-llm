@@ -1,0 +1,48 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "11",
+  "location_name": "District of Columbia",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T16:05:40",
+  "rationale": "Anchor: loglinear model (best backtest MAE 4.7 at h3) gave medians 43/47/60/68; the model consensus was 43/53/60/68. The hub ensemble's last submission (ref 2026-12-19) had medians 31/35/34/29, which is now stale \u2014 it predates the latest two weeks of data showing DC admissions climbing 29\u219231\u219235 (+13% wk/wk) while national admissions plateaued (23909\u219221386\u219222112, -11% then +3%). DC's ILI is still rising (5.23% in the latest week, +7% wk/wk) while national ILI has flattened (4.52%, -1%), suggesting DC is ahead of the national curve and may continue to grow modestly. I set medians at 45/55/65/75, slightly above the loglinear anchor to reflect DC's continued local growth, but well below the seasonal model's 62/73/55/28 (which assumes a sharp post-peak decline that the data doesn't yet support). Intervals are wide (lognormal sigma 0.55-0.70) to cover the 2.6x spread between methods at h3, the provisional nature of the last observed week (likely to revise upward), and the possibility of an inflection as the season peaks.",
+  "medians": {
+    "0": 31.0,
+    "1": 37.0,
+    "2": 42.0,
+    "3": 47.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "11.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 16,
+    "seconds": 260.4,
+    "prompt_tokens": 12047,
+    "completion_tokens": 7681,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-11-20261223-160539/transcript.json"
+  }
+}

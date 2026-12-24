@@ -1,0 +1,49 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "24",
+  "location_name": "Maryland",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T15:30:02",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) of 292/330/420/494 for h0-h3, with the loglinear method (best backtest MAE at h0-h2, 7.5/9.8/14.5) giving 296/365/441/570. I started near the loglinear/consensus medians. Two adjustments moved me. (1) The last observed week (204, 2026-12-19) is provisional and revises upward; the national series shows the same pattern (21386 -> 22112, +3% after a -11% dip), and MD's ILI is flat-to-rising (3.67% at 12/12), so I treat 204 as a floor, not a centre, and keep h0 near 285 rather than the gbt's 247. (2) The gbt (lowest h3 MAE, 23.7) and seasonal model both forecast a decline into January (114/138 at h3), but the national picture is a large, still-high season (US ~22k admissions, ILI ~4.5%) with no clear turn, so I do not trust a sharp decline; I blend toward the loglinear/consensus upward trajectory, landing at 285/340/390/430. The hub ensemble (last submitted 12/19) had medians 259/290/279/255, i.e. flatter than my h1-h3; I sit above it because the recent MD momentum (+11%, +13%, -3%) and national ILI level argue for continued growth through early January. Uncertainty: I widened well beyond the backtest intervals because (a) the methods disagree by up to 5.7x at h3, (b) flu is near a possible peak/turn where it can move faster than it looks, and (c) the last point is a floor. Right-skew is preserved (upper tail longer than lower). I would revise down if next week's MD admissions and national ILI both fall, confirming a peak.",
+  "medians": {
+    "0": 285.0,
+    "1": 340.0,
+    "2": 390.0,
+    "3": 430.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "24.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 17,
+    "seconds": 650.6,
+    "prompt_tokens": 12359,
+    "completion_tokens": 13483,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "search_web",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "get_hub_forecasts",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-24-20261223-153002/transcript.json"
+  }
+}

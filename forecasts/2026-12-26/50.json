@@ -1,0 +1,41 @@
+{
+  "reference_date": "2026-12-26",
+  "location": "50",
+  "location_name": "Vermont",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-23T16:06:19",
+  "rationale": "Anchor: loglinear (best backtest, MAE 5.8 at h3, 100% 95% hit) with medians 43/51/60/78, cross-checked against the seasonal analogue (50/86/92/82) and the prior-week hub ensemble (26/30/29/27, made before the recent acceleration). Vermont is rising steadily (22\u219224\u219228 over the last 3 weeks, ~+15%/wk) and the national picture is still climbing (US 21386\u219222112, +3%), so I lean toward the loglinear/seasonal side over the hub's lower medians, but keep h0 near the last observed 28 (median 53 reflects the upward revision of the provisional week plus the growth trend). Medians: h0 53, h1 63, h2 72, h3 80 \u2014 roughly the loglinear path, slightly damped toward the seasonal peak. Intervals are wide and right-skewed because (a) the methods disagree by ~1.7x at h1-h3, (b) flu is near a possible peak/inflection, and (c) the last observed week is a floor that revises upward. 95% bounds span the full method disagreement (e.g. h3 22-205 covers gbt's 35 through seasonal's 82 and beyond).",
+  "medians": {
+    "0": 53.0,
+    "1": 63.0,
+    "2": 72.0,
+    "3": 80.0
+  },
+  "target_end_dates": {
+    "0": "2026-12-26",
+    "1": "2027-01-02",
+    "2": "2027-01-09",
+    "3": "2027-01-16"
+  },
+  "csv": "50.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 9,
+    "seconds": 261.6,
+    "prompt_tokens": 9262,
+    "completion_tokens": 8545,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-50-20261223-160618/transcript.json"
+  }
+}
