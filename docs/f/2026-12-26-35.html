@@ -76,14 +76,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,64.6 674.4,44.9 698.3,44.9 722.1,44.9 746.0,44.9 746.0,133.5 722.1,133.5 698.3,133.5 674.4,133.5 650.6,64.6"/>
 <polygon class="band-50" points="650.6,64.6 674.4,57.2 698.3,57.2 722.1,57.2 746.0,57.2 746.0,94.9 722.1,94.9 698.3,94.9 674.4,94.9 650.6,64.6"/>
 <polyline class="line-history" fill="none" points="54.0,286.0 77.9,283.5 101.7,286.0 125.6,285.2 149.4,284.4 173.3,285.2 197.2,285.2 221.0,285.2 244.9,283.5 268.8,283.5 292.6,285.2 316.5,282.7 340.3,280.3 364.2,278.6 388.1,277.8 411.9,277.0 435.8,271.2 459.7,245.0 483.5,254.8 507.4,246.6 531.2,245.8 555.1,217.9 579.0,208.9 602.8,162.2 626.7,104.8 650.6,64.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,64.6 674.4,64.6 698.3,64.6 722.1,64.6 746.0,64.6"/>
 <polyline class="line-median" fill="none" points="650.6,64.6 674.4,73.6 698.3,73.6 722.1,73.6 746.0,73.6"/>
 <circle class="dot-median" cx="674.4" cy="73.6" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="73.6" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="73.6" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="73.6" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th></tr></thead><tbody><tr><td>0</td><td>2026-12-26</td><td><b>259</b></td></tr><tr><td>+1</td><td>2027-01-02</td><td><b>259</b></td></tr><tr><td>+2</td><td>2027-01-09</td><td><b>259</b></td></tr><tr><td>+3</td><td>2027-01-16</td><td><b>259</b></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th></tr></thead><tbody><tr><td>0</td><td>2026-12-26</td><td><b>259</b></td><td>270 <span class="muted">(0.96x)</span></td></tr><tr><td>+1</td><td>2027-01-02</td><td><b>259</b></td><td>270 <span class="muted">(0.96x)</span></td></tr><tr><td>+2</td><td>2027-01-09</td><td><b>259</b></td><td>270 <span class="muted">(0.96x)</span></td></tr><tr><td>+3</td><td>2027-01-16</td><td><b>259</b></td><td>270 <span class="muted">(0.96x)</span></td></tr></tbody></table></div></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
    release, published through <b>2026-12-19</b>, which the
@@ -114,13 +115,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,64.6 674.4,44.9 698.3,44.9 722.1,44.9 746.0,44.9 746.0,133.5 722.1,133.5 698.3,133.5 674.4,133.5 650.6,64.6"/>
 <polygon class="band-50" points="650.6,64.6 674.4,57.2 698.3,57.2 722.1,57.2 746.0,57.2 746.0,94.9 722.1,94.9 698.3,94.9 674.4,94.9 650.6,64.6"/>
 <polyline class="line-history" fill="none" points="54.0,286.0 77.9,283.5 101.7,286.0 125.6,285.2 149.4,284.4 173.3,285.2 197.2,285.2 221.0,285.2 244.9,283.5 268.8,283.5 292.6,285.2 316.5,282.7 340.3,280.3 364.2,278.6 388.1,277.8 411.9,277.0 435.8,271.2 459.7,245.0 483.5,254.8 507.4,246.6 531.2,245.8 555.1,217.9 579.0,208.9 602.8,162.2 626.7,104.8 650.6,64.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,64.6 674.4,64.6 698.3,64.6 722.1,64.6 746.0,64.6"/>
 <polyline class="line-median" fill="none" points="650.6,64.6 674.4,73.6 698.3,73.6 722.1,73.6 746.0,73.6"/>
 <circle class="dot-median" cx="674.4" cy="73.6" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="73.6" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="73.6" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="73.6" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
 <div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2026-12-26</td><td><b>259</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2027-01-02</td><td><b>259</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-09</td><td><b>259</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-16</td><td><b>259</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Anchored on the FluSight ensemble&#x27;s most recent submission (ref 2026-12-19, medians ~253/255/241/200), which I carried forward as the prior since no ensemble exists for 2026-12-26. The statistical models split sharply: loglinear (best h3 backtest MAE 28.4) and persistence project continued growth to 444-856, while seasonal and gbt project a decline to 133-273. The decisive evidence is that NM&#x27;s %ILI (8.79%, still rising +14% wk/wk) is nearly double the national rate (4.52%, now flat/declining), indicating NM is ahead of the national curve and likely to peak later and higher than the national seasonal analogue suggests. I set medians near the ensemble (~260) but widened intervals substantially (95% ~195-294) to cover the 6.4x method disagreement at h3 and the possibility of either a continued rise (loglinear) or an early peak (seasonal). The last observed week (270) is provisional and likely to revise upward, so I treat it as a floor. I could not differentiate horizons in time; if NM&#x27;s ILI continues rising while national flattens, h1-h3 medians should be revised up toward the loglinear values.</p></div>
 
