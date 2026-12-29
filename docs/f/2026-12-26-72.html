@@ -79,14 +79,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-50" points="650.6,175.4 674.4,154.9 698.3,158.3 722.1,167.2 746.0,181.5 746.0,236.8 722.1,229.3 698.3,219.1 674.4,211.6 650.6,175.4"/>
 <polyline class="line-history" fill="none" points="54.0,272.3 77.9,273.7 101.7,274.4 125.6,269.6 149.4,268.9 173.3,263.5 197.2,271.7 221.0,271.0 244.9,253.9 268.8,256.0 292.6,251.2 316.5,242.3 340.3,214.3 364.2,203.4 388.1,208.1 411.9,151.5 435.8,163.1 459.7,124.8 483.5,85.2 507.4,105.7 531.2,109.8 555.1,126.9 579.0,181.5 602.8,145.3 626.7,201.3 650.6,175.4"/>
 <polyline class="line-other other-0" fill="none" points="650.6,175.4 674.4,175.4 698.3,175.4 722.1,175.4 746.0,175.4"/>
+<polyline class="line-other other-1" fill="none" points="650.6,175.4 674.4,164.4 698.3,167.9 722.1,177.4 746.0,182.9"/>
 <polyline class="line-median" fill="none" points="650.6,175.4 674.4,187.0 698.3,193.8 722.1,204.0 746.0,214.3"/>
 <circle class="dot-median" cx="674.4" cy="187.0" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="193.8" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="204.0" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="214.3" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th></tr></thead><tbody><tr><td>0</td><td>2026-12-26</td><td><b>145</b></td><td>162 <span class="muted">(0.90x)</span></td></tr><tr><td>+1</td><td>2027-01-02</td><td><b>135</b></td><td>162 <span class="muted">(0.83x)</span></td></tr><tr><td>+2</td><td>2027-01-09</td><td><b>120</b></td><td>162 <span class="muted">(0.74x)</span></td></tr><tr><td>+3</td><td>2027-01-16</td><td><b>105</b></td><td>162 <span class="muted">(0.65x)</span></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th><th>ensemble</th></tr></thead><tbody><tr><td>0</td><td>2026-12-26</td><td><b>145</b></td><td>162 <span class="muted">(0.90x)</span></td><td>178 <span class="muted">(0.81x)</span></td></tr><tr><td>+1</td><td>2027-01-02</td><td><b>135</b></td><td>162 <span class="muted">(0.83x)</span></td><td>173 <span class="muted">(0.78x)</span></td></tr><tr><td>+2</td><td>2027-01-09</td><td><b>120</b></td><td>162 <span class="muted">(0.74x)</span></td><td>159 <span class="muted">(0.75x)</span></td></tr><tr><td>+3</td><td>2027-01-16</td><td><b>105</b></td><td>162 <span class="muted">(0.65x)</span></td><td>151 <span class="muted">(0.70x)</span></td></tr></tbody></table></div></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
    release, published through <b>2026-12-19</b>, which the
@@ -120,13 +121,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-50" points="650.6,175.4 674.4,154.9 698.3,158.3 722.1,167.2 746.0,181.5 746.0,236.8 722.1,229.3 698.3,219.1 674.4,211.6 650.6,175.4"/>
 <polyline class="line-history" fill="none" points="54.0,272.3 77.9,273.7 101.7,274.4 125.6,269.6 149.4,268.9 173.3,263.5 197.2,271.7 221.0,271.0 244.9,253.9 268.8,256.0 292.6,251.2 316.5,242.3 340.3,214.3 364.2,203.4 388.1,208.1 411.9,151.5 435.8,163.1 459.7,124.8 483.5,85.2 507.4,105.7 531.2,109.8 555.1,126.9 579.0,181.5 602.8,145.3 626.7,201.3 650.6,175.4"/>
 <polyline class="line-other other-0" fill="none" points="650.6,175.4 674.4,175.4 698.3,175.4 722.1,175.4 746.0,175.4"/>
+<polyline class="line-other other-1" fill="none" points="650.6,175.4 674.4,164.4 698.3,167.9 722.1,177.4 746.0,182.9"/>
 <polyline class="line-median" fill="none" points="650.6,175.4 674.4,187.0 698.3,193.8 722.1,204.0 746.0,214.3"/>
 <circle class="dot-median" cx="674.4" cy="187.0" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="193.8" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="204.0" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="214.3" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline <span class="key k-other other-1"></span>FluSight-ensemble</p>
 <div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2026-12-26</td><td><b>145</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2027-01-02</td><td><b>135</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-09</td><td><b>120</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-16</td><td><b>105</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Anchor: gbt (lowest backtest MAE at h3, 86.5) with medians 124/140/104/96, cross-checked against the FluSight ensemble (146/150/147/138) and the seasonal analogue. The US national series has plateaued (23909→21386→22112) and national %ILI is flat for three weeks (4.58→4.52), so I lean slightly below the ensemble&#x27;s flat medians at h1–h3 (135/120/105 vs 150/147/138). Puerto Rico&#x27;s recent wobble (206→124→162) rather than a smooth decline, plus the provisional last point (162, a floor not a centre), argues for wider intervals: sigma grows with horizon (0.42→0.56) and the 95% bounds track the ensemble&#x27;s own 97.5% bounds while covering the method disagreement (h2 spans 51–151, h3 spans 28–142). Right-skewed lognormal shape throughout; intervals non-negative and monotonic.</p></div>
 
