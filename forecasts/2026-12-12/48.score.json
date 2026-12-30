@@ -3,10 +3,10 @@
   "location": "48",
   "scored_horizons": [
     0,
-    1
+    1,
+    2
   ],
   "unscored_horizons": [
-    2,
     3
   ],
   "target_end_dates": {
@@ -15,1086 +15,1163 @@
     "2": "2026-12-26",
     "3": "2027-01-02"
   },
-  "truth_last_date": "2026-12-19",
-  "baseline_wis": 105.78,
+  "truth_last_date": "2026-12-26",
+  "baseline_wis": 245.318,
   "n_partial": 0,
   "n_missing": 94,
   "entries": [
     {
-      "model": "FluSight-baseline",
+      "model": "CEPH-Rtrend_fluH",
       "rank": 1,
-      "mean_wis": 105.78,
-      "rel_wis": 1.0,
-      "mean_abs_error": 153.5,
-      "coverage_50": 0.5,
+      "mean_wis": 216.715,
+      "rel_wis": 0.883,
+      "mean_abs_error": 363.667,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 152.693,
-        "1": 58.866
+        "0": 152.102,
+        "1": 104.121,
+        "2": 393.921
       },
       "is_you": false
     },
     {
-      "model": "CEPH-Rtrend_fluH",
+      "model": "UGA_flucast-Scenariocast",
       "rank": 2,
-      "mean_wis": 129.829,
-      "rel_wis": 1.227,
-      "mean_abs_error": 138.5,
-      "coverage_50": 0.5,
+      "mean_wis": 217.196,
+      "rel_wis": 0.885,
+      "mean_abs_error": 364.0,
+      "coverage_50": 0.667,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 158.015,
-        "1": 101.643
+        "0": 282.768,
+        "1": 165.431,
+        "2": 203.389
+      },
+      "is_you": false
+    },
+    {
+      "model": "Emory-EpiRSI",
+      "rank": 3,
+      "mean_wis": 221.846,
+      "rel_wis": 0.904,
+      "mean_abs_error": 325.309,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 206.936,
+        "1": 134.58,
+        "2": 324.021
+      },
+      "is_you": false
+    },
+    {
+      "model": "UM-DeepOutbreak",
+      "rank": 4,
+      "mean_wis": 226.533,
+      "rel_wis": 0.923,
+      "mean_abs_error": 353.0,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 319.986,
+        "1": 146.945,
+        "2": 212.667
+      },
+      "is_you": false
+    },
+    {
+      "model": "CFA-PyRenew_HE",
+      "rank": 5,
+      "mean_wis": 232.536,
+      "rel_wis": 0.948,
+      "mean_abs_error": 410.5,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 326.538,
+        "1": 140.552,
+        "2": 230.519
       },
       "is_you": false
     },
     {
       "model": "GT_Influencers-ensemble",
-      "rank": 3,
-      "mean_wis": 144.051,
-      "rel_wis": 1.362,
-      "mean_abs_error": 94.5,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 122.175,
-        "1": 165.927
-      },
-      "is_you": false
-    },
-    {
-      "model": "AAdeoye-GBQR",
-      "rank": 4,
-      "mean_wis": 148.446,
-      "rel_wis": 1.403,
-      "mean_abs_error": 170.415,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 148.98,
-        "1": 147.912
-      },
-      "is_you": false
-    },
-    {
-      "model": "UGA_CEID-auto_AVG_LB",
-      "rank": 5,
-      "mean_wis": 154.06,
-      "rel_wis": 1.456,
-      "mean_abs_error": 224.475,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 162.13,
-        "1": 145.989
-      },
-      "is_you": false
-    },
-    {
-      "model": "NAU-ABERT",
       "rank": 6,
-      "mean_wis": 155.44,
-      "rel_wis": 1.469,
-      "mean_abs_error": 158.274,
-      "coverage_50": 0.5,
+      "mean_wis": 237.535,
+      "rel_wis": 0.968,
+      "mean_abs_error": 357.333,
+      "coverage_50": 0.667,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 197.84,
-        "1": 113.04
+        "0": 120.436,
+        "1": 168.405,
+        "2": 423.763
       },
       "is_you": false
     },
     {
-      "model": "SahilLab-Trio",
+      "model": "NEU_ISI-FluBcast",
       "rank": 7,
-      "mean_wis": 159.387,
-      "rel_wis": 1.507,
-      "mean_abs_error": 239.5,
-      "coverage_50": 0.5,
+      "mean_wis": 237.879,
+      "rel_wis": 0.97,
+      "mean_abs_error": 421.333,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 160.41,
-        "1": 158.365
+        "0": 231.09,
+        "1": 157.461,
+        "2": 325.085
       },
       "is_you": false
     },
     {
       "model": "UMass-AR2",
       "rank": 8,
-      "mean_wis": 169.48,
-      "rel_wis": 1.602,
-      "mean_abs_error": 219.394,
-      "coverage_50": 0.5,
+      "mean_wis": 240.924,
+      "rel_wis": 0.982,
+      "mean_abs_error": 376.986,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 212.14,
-        "1": 126.819
-      },
-      "is_you": false
-    },
-    {
-      "model": "Emory-EpiRSI",
-      "rank": 9,
-      "mean_wis": 174.085,
-      "rel_wis": 1.646,
-      "mean_abs_error": 213.476,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 211.091,
-        "1": 137.079
-      },
-      "is_you": false
-    },
-    {
-      "model": "UGA_CEID-Walk",
-      "rank": 10,
-      "mean_wis": 181.407,
-      "rel_wis": 1.715,
-      "mean_abs_error": 299.788,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 84.717,
-        "1": 278.097
-      },
-      "is_you": false
-    },
-    {
-      "model": "Gatech-ensemble_prob",
-      "rank": 11,
-      "mean_wis": 186.742,
-      "rel_wis": 1.765,
-      "mean_abs_error": 195.0,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 235.524,
-        "1": 137.96
-      },
-      "is_you": false
-    },
-    {
-      "model": "reasonspire-lagQR",
-      "rank": 12,
-      "mean_wis": 190.041,
-      "rel_wis": 1.797,
-      "mean_abs_error": 240.5,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 164.656,
-        "1": 215.426
-      },
-      "is_you": false
-    },
-    {
-      "model": "CCC_and_Tom-ARX23",
-      "rank": 13,
-      "mean_wis": 194.431,
-      "rel_wis": 1.838,
-      "mean_abs_error": 144.0,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 184.872,
-        "1": 203.99
-      },
-      "is_you": false
-    },
-    {
-      "model": "PLANET_NEU-ClaudeScience",
-      "rank": 14,
-      "mean_wis": 194.93,
-      "rel_wis": 1.843,
-      "mean_abs_error": 242.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 241.23,
-        "1": 148.631
-      },
-      "is_you": false
-    },
-    {
-      "model": "DMAPRIME-QR",
-      "rank": 15,
-      "mean_wis": 196.452,
-      "rel_wis": 1.857,
-      "mean_abs_error": 253.0,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 110.446,
-        "1": 282.459
+        "0": 206.922,
+        "1": 124.41,
+        "2": 391.441
       },
       "is_you": false
     },
     {
       "model": "MOBS-GLEAM_PONG",
-      "rank": 16,
-      "mean_wis": 197.877,
-      "rel_wis": 1.871,
-      "mean_abs_error": 263.833,
+      "rank": 9,
+      "mean_wis": 245.232,
+      "rel_wis": 1.0,
+      "mean_abs_error": 231.644,
       "coverage_50": 1.0,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 125.09,
-        "1": 270.663
+        "0": 125.438,
+        "1": 250.781,
+        "2": 359.476
       },
       "is_you": false
     },
     {
-      "model": "ACCIDDA-Chromantis",
-      "rank": 17,
-      "mean_wis": 201.564,
-      "rel_wis": 1.906,
-      "mean_abs_error": 272.0,
-      "coverage_50": 0.5,
+      "model": "FluSight-baseline",
+      "rank": 10,
+      "mean_wis": 245.318,
+      "rel_wis": 1.0,
+      "mean_abs_error": 379.0,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 234.584,
-        "1": 168.543
+        "0": 147.041,
+        "1": 79.257,
+        "2": 509.656
       },
       "is_you": false
     },
     {
-      "model": "NEU_ISI-FluBcast",
-      "rank": 18,
-      "mean_wis": 202.863,
-      "rel_wis": 1.918,
-      "mean_abs_error": 345.0,
-      "coverage_50": 0.5,
+      "model": "NAU-ABERT",
+      "rank": 11,
+      "mean_wis": 245.536,
+      "rel_wis": 1.001,
+      "mean_abs_error": 361.009,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 235.612,
-        "1": 170.113
-      },
-      "is_you": false
-    },
-    {
-      "model": "BFrimpong-sirs_hol",
-      "rank": 19,
-      "mean_wis": 210.243,
-      "rel_wis": 1.988,
-      "mean_abs_error": 83.0,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 159.423,
-        "1": 261.062
-      },
-      "is_you": false
-    },
-    {
-      "model": "DMAPRIME-HYB",
-      "rank": 20,
-      "mean_wis": 223.855,
-      "rel_wis": 2.116,
-      "mean_abs_error": 390.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 83.494,
-        "1": 364.216
-      },
-      "is_you": false
-    },
-    {
-      "model": "BFrimpong-baseline",
-      "rank": 21,
-      "mean_wis": 227.731,
-      "rel_wis": 2.153,
-      "mean_abs_error": 153.5,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 197.92,
-        "1": 257.543
-      },
-      "is_you": false
-    },
-    {
-      "model": "MOBS-GLEAM_NCB_FLUH",
-      "rank": 22,
-      "mean_wis": 238.052,
-      "rel_wis": 2.25,
-      "mean_abs_error": 342.24,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 148.169,
-        "1": 327.934
-      },
-      "is_you": false
-    },
-    {
-      "model": "UGA_flucast-Scenariocast",
-      "rank": 23,
-      "mean_wis": 238.991,
-      "rel_wis": 2.259,
-      "mean_abs_error": 418.0,
-      "coverage_50": 0.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 288.681,
-        "1": 189.301
-      },
-      "is_you": false
-    },
-    {
-      "model": "Epistorm-Ensemble_Flu",
-      "rank": 24,
-      "mean_wis": 239.506,
-      "rel_wis": 2.264,
-      "mean_abs_error": 359.75,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 261.005,
-        "1": 218.007
-      },
-      "is_you": false
-    },
-    {
-      "model": "UM-DeepOutbreak",
-      "rank": 25,
-      "mean_wis": 245.618,
-      "rel_wis": 2.322,
-      "mean_abs_error": 396.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 325.899,
-        "1": 165.337
-      },
-      "is_you": false
-    },
-    {
-      "model": "CFA-PyRenew_HE",
-      "rank": 26,
-      "mean_wis": 247.38,
-      "rel_wis": 2.339,
-      "mean_abs_error": 433.25,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 332.451,
-        "1": 162.309
-      },
-      "is_you": false
-    },
-    {
-      "model": "UMass-axial_r2",
-      "rank": 27,
-      "mean_wis": 258.903,
-      "rel_wis": 2.448,
-      "mean_abs_error": 464.717,
-      "coverage_50": 0.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 181.812,
-        "1": 335.994
-      },
-      "is_you": false
-    },
-    {
-      "model": "MIGHTE-Linear",
-      "rank": 28,
-      "mean_wis": 260.267,
-      "rel_wis": 2.46,
-      "mean_abs_error": 193.0,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 242.416,
-        "1": 278.117
-      },
-      "is_you": false
-    },
-    {
-      "model": "FluSight-HJudge_ensemble",
-      "rank": 29,
-      "mean_wis": 266.942,
-      "rel_wis": 2.524,
-      "mean_abs_error": 419.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 284.616,
-        "1": 249.267
-      },
-      "is_you": false
-    },
-    {
-      "model": "FluSight-ensemble",
-      "rank": 30,
-      "mean_wis": 267.515,
-      "rel_wis": 2.529,
-      "mean_abs_error": 423.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 289.143,
-        "1": 245.887
-      },
-      "is_you": false
-    },
-    {
-      "model": "BFrimpong-sirs",
-      "rank": 31,
-      "mean_wis": 270.216,
-      "rel_wis": 2.555,
-      "mean_abs_error": 271.0,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 265.343,
-        "1": 275.089
-      },
-      "is_you": false
-    },
-    {
-      "model": "BFrimpong-trend",
-      "rank": 32,
-      "mean_wis": 272.213,
-      "rel_wis": 2.573,
-      "mean_abs_error": 306.5,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 253.923,
-        "1": 290.503
-      },
-      "is_you": false
-    },
-    {
-      "model": "NAU-epymorph",
-      "rank": 33,
-      "mean_wis": 278.127,
-      "rel_wis": 2.629,
-      "mean_abs_error": 341.0,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 327.802,
-        "1": 228.453
-      },
-      "is_you": false
-    },
-    {
-      "model": "CEPH-Rtrend_dyn",
-      "rank": 34,
-      "mean_wis": 280.047,
-      "rel_wis": 2.647,
-      "mean_abs_error": 248.5,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 271.728,
-        "1": 288.365
+        "0": 193.318,
+        "1": 123.848,
+        "2": 419.442
       },
       "is_you": false
     },
     {
       "model": "FluSight-trained_mean",
-      "rank": 35,
-      "mean_wis": 287.226,
-      "rel_wis": 2.715,
-      "mean_abs_error": 482.731,
-      "coverage_50": 0.0,
+      "rank": 12,
+      "mean_wis": 246.051,
+      "rel_wis": 1.003,
+      "mean_abs_error": 368.354,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 314.382,
-        "1": 260.07
+        "0": 308.469,
+        "1": 231.839,
+        "2": 197.845
       },
       "is_you": false
     },
     {
-      "model": "Miutrix-Draft_01",
-      "rank": 36,
-      "mean_wis": 289.085,
-      "rel_wis": 2.733,
-      "mean_abs_error": 237.5,
-      "coverage_50": 0.5,
+      "model": "Epistorm-Ensemble_Flu",
+      "rank": 13,
+      "mean_wis": 247.634,
+      "rel_wis": 1.009,
+      "mean_abs_error": 382.333,
+      "coverage_50": 0.667,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 339.708,
-        "1": 238.462
-      },
-      "is_you": false
-    },
-    {
-      "model": "FluSight-lop_norm",
-      "rank": 37,
-      "mean_wis": 294.548,
-      "rel_wis": 2.785,
-      "mean_abs_error": 476.0,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 294.572,
-        "1": 294.525
-      },
-      "is_you": false
-    },
-    {
-      "model": "Sentinel-Ens",
-      "rank": 38,
-      "mean_wis": 296.603,
-      "rel_wis": 2.804,
-      "mean_abs_error": 398.0,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 332.833,
-        "1": 260.373
-      },
-      "is_you": false
-    },
-    {
-      "model": "Xi_lab-GLEAM_AI",
-      "rank": 39,
-      "mean_wis": 302.507,
-      "rel_wis": 2.86,
-      "mean_abs_error": 196.0,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 316.59,
-        "1": 288.424
-      },
-      "is_you": false
-    },
-    {
-      "model": "HallAI-FluTrend",
-      "rank": 40,
-      "mean_wis": 303.207,
-      "rel_wis": 2.866,
-      "mean_abs_error": 253.0,
-      "coverage_50": 1.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 249.604,
-        "1": 356.81
+        "0": 255.788,
+        "1": 201.181,
+        "2": 285.932
       },
       "is_you": false
     },
     {
       "model": "NU-EMBERS_MELT",
-      "rank": 41,
-      "mean_wis": 306.627,
-      "rel_wis": 2.899,
-      "mean_abs_error": 549.5,
-      "coverage_50": 0.0,
+      "rank": 14,
+      "mean_wis": 248.527,
+      "rel_wis": 1.013,
+      "mean_abs_error": 407.333,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 342.073,
-        "1": 271.181
+        "0": 336.16,
+        "1": 241.398,
+        "2": 168.023
       },
       "is_you": false
     },
     {
-      "model": "Xi_lab-Agents_Adapt",
-      "rank": 42,
-      "mean_wis": 317.511,
-      "rel_wis": 3.002,
-      "mean_abs_error": 574.0,
-      "coverage_50": 0.0,
+      "model": "UMass-axial_r2",
+      "rank": 15,
+      "mean_wis": 249.234,
+      "rel_wis": 1.016,
+      "mean_abs_error": 375.003,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 326.859,
-        "1": 308.164
+        "0": 177.986,
+        "1": 308.733,
+        "2": 260.983
+      },
+      "is_you": false
+    },
+    {
+      "model": "ACCIDDA-Chromantis",
+      "rank": 16,
+      "mean_wis": 251.181,
+      "rel_wis": 1.024,
+      "mean_abs_error": 387.0,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 230.062,
+        "1": 161.108,
+        "2": 362.373
+      },
+      "is_you": false
+    },
+    {
+      "model": "FluSight-HJudge_ensemble",
+      "rank": 17,
+      "mean_wis": 268.142,
+      "rel_wis": 1.093,
+      "mean_abs_error": 421.667,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 279.398,
+        "1": 229.397,
+        "2": 295.632
+      },
+      "is_you": false
+    },
+    {
+      "model": "CCC_and_Tom-ARX23",
+      "rank": 18,
+      "mean_wis": 270.032,
+      "rel_wis": 1.101,
+      "mean_abs_error": 354.0,
+      "coverage_50": 1.0,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 181.742,
+        "1": 205.337,
+        "2": 423.018
+      },
+      "is_you": false
+    },
+    {
+      "model": "FluSight-ensemble",
+      "rank": 19,
+      "mean_wis": 271.085,
+      "rel_wis": 1.105,
+      "mean_abs_error": 424.0,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 284.622,
+        "1": 228.539,
+        "2": 300.094
+      },
+      "is_you": false
+    },
+    {
+      "model": "PLANET_NEU-ClaudeScience",
+      "rank": 20,
+      "mean_wis": 272.578,
+      "rel_wis": 1.111,
+      "mean_abs_error": 441.333,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 236.012,
+        "1": 147.37,
+        "2": 434.353
+      },
+      "is_you": false
+    },
+    {
+      "model": "BFrimpong-sirs_hol",
+      "rank": 21,
+      "mean_wis": 274.072,
+      "rel_wis": 1.117,
+      "mean_abs_error": 240.0,
+      "coverage_50": 1.0,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 160.466,
+        "1": 263.54,
+        "2": 398.21
       },
       "is_you": false
     },
     {
       "model": "AAdeoye-GrowthModels",
-      "rank": 43,
-      "mean_wis": 319.956,
-      "rel_wis": 3.025,
-      "mean_abs_error": 668.925,
-      "coverage_50": 0.5,
+      "rank": 22,
+      "mean_wis": 277.47,
+      "rel_wis": 1.131,
+      "mean_abs_error": 474.633,
+      "coverage_50": 0.667,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 346.866,
-        "1": 293.046
-      },
-      "is_you": false
-    },
-    {
-      "model": "NEU_ISI-AdaptiveEnsemble",
-      "rank": 44,
-      "mean_wis": 320.495,
-      "rel_wis": 3.03,
-      "mean_abs_error": 591.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 244.707,
-        "1": 396.284
-      },
-      "is_you": false
-    },
-    {
-      "model": "FluSight-trained_med",
-      "rank": 45,
-      "mean_wis": 320.88,
-      "rel_wis": 3.033,
-      "mean_abs_error": 556.25,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 362.003,
-        "1": 279.756
-      },
-      "is_you": false
-    },
-    {
-      "model": "UMass-flusion",
-      "rank": 46,
-      "mean_wis": 321.764,
-      "rel_wis": 3.042,
-      "mean_abs_error": 615.954,
-      "coverage_50": 0.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 254.128,
-        "1": 389.399
-      },
-      "is_you": false
-    },
-    {
-      "model": "OHTJHU-BM",
-      "rank": 47,
-      "mean_wis": 324.8,
-      "rel_wis": 3.071,
-      "mean_abs_error": 570.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 377.208,
-        "1": 272.391
-      },
-      "is_you": false
-    },
-    {
-      "model": "Xi_lab-GLEAM_AI_hybrid",
-      "rank": 48,
-      "mean_wis": 327.144,
-      "rel_wis": 3.093,
-      "mean_abs_error": 481.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 370.638,
-        "1": 283.651
-      },
-      "is_you": false
-    },
-    {
-      "model": "NAU-vulPES",
-      "rank": 49,
-      "mean_wis": 338.543,
-      "rel_wis": 3.2,
-      "mean_abs_error": 556.0,
-      "coverage_50": 0.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 403.376,
-        "1": 273.71
-      },
-      "is_you": false
-    },
-    {
-      "model": "Xi_lab-Agents",
-      "rank": 50,
-      "mean_wis": 338.94,
-      "rel_wis": 3.204,
-      "mean_abs_error": 572.0,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 347.382,
-        "1": 330.498
-      },
-      "is_you": false
-    },
-    {
-      "model": "ACCIDDA-insightcast",
-      "rank": 51,
-      "mean_wis": 350.812,
-      "rel_wis": 3.316,
-      "mean_abs_error": 521.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 413.397,
-        "1": 288.226
-      },
-      "is_you": false
-    },
-    {
-      "model": "CU-STS_base",
-      "rank": 52,
-      "mean_wis": 359.556,
-      "rel_wis": 3.399,
-      "mean_abs_error": 623.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 443.367,
-        "1": 275.744
+        "0": 343.04,
+        "1": 272.73,
+        "2": 216.64
       },
       "is_you": false
     },
     {
       "model": "CFA-PyRenew_H",
-      "rank": 53,
-      "mean_wis": 361.127,
-      "rel_wis": 3.414,
-      "mean_abs_error": 567.25,
-      "coverage_50": 0.0,
-      "coverage_95": 0.5,
+      "rank": 23,
+      "mean_wis": 277.918,
+      "rel_wis": 1.133,
+      "mean_abs_error": 391.0,
+      "coverage_50": 0.333,
+      "coverage_95": 0.667,
       "wis_by_horizon": {
-        "0": 399.677,
-        "1": 322.577
-      },
-      "is_you": false
-    },
-    {
-      "model": "bayvaxbio-CountCast",
-      "rank": 54,
-      "mean_wis": 361.387,
-      "rel_wis": 3.416,
-      "mean_abs_error": 594.5,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 324.268,
-        "1": 398.506
+        "0": 391.681,
+        "1": 281.751,
+        "2": 160.322
       },
       "is_you": false
     },
     {
       "model": "NU-EMBERS",
-      "rank": 55,
-      "mean_wis": 362.35,
-      "rel_wis": 3.426,
-      "mean_abs_error": 623.5,
-      "coverage_50": 0.0,
+      "rank": 24,
+      "mean_wis": 280.801,
+      "rel_wis": 1.145,
+      "mean_abs_error": 424.0,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 377.973,
-        "1": 346.726
+        "0": 371.799,
+        "1": 309.552,
+        "2": 161.053
+      },
+      "is_you": false
+    },
+    {
+      "model": "Gatech-ensemble_prob",
+      "rank": 25,
+      "mean_wis": 282.088,
+      "rel_wis": 1.15,
+      "mean_abs_error": 436.0,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 231.003,
+        "1": 138.091,
+        "2": 477.169
       },
       "is_you": false
     },
     {
       "model": "UVAFluX-Ensemble",
-      "rank": 56,
-      "mean_wis": 391.296,
-      "rel_wis": 3.699,
-      "mean_abs_error": 639.0,
-      "coverage_50": 0.0,
-      "coverage_95": 0.5,
+      "rank": 26,
+      "mean_wis": 286.112,
+      "rel_wis": 1.166,
+      "mean_abs_error": 421.333,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 499.739,
-        "1": 282.853
+        "0": 492.957,
+        "1": 246.896,
+        "2": 118.483
       },
       "is_you": false
     },
     {
-      "model": "OHT_JHU-nbxd",
-      "rank": 57,
-      "mean_wis": 391.535,
-      "rel_wis": 3.701,
-      "mean_abs_error": 575.42,
-      "coverage_50": 0.5,
+      "model": "OHTJHU-BM",
+      "rank": 27,
+      "mean_wis": 287.587,
+      "rel_wis": 1.172,
+      "mean_abs_error": 415.0,
+      "coverage_50": 0.667,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 519.27,
-        "1": 263.801
+        "0": 371.99,
+        "1": 251.304,
+        "2": 239.467
       },
       "is_you": false
     },
     {
-      "model": "Cornell_JHU-SCARCHhierarSIR",
-      "rank": 58,
-      "mean_wis": 420.328,
-      "rel_wis": 3.974,
-      "mean_abs_error": 761.5,
-      "coverage_50": 0.0,
+      "model": "UGA_CEID-auto_AVG_LB",
+      "rank": 28,
+      "mean_wis": 288.056,
+      "rel_wis": 1.174,
+      "mean_abs_error": 499.867,
+      "coverage_50": 0.667,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 348.477,
-        "1": 492.18
+        "0": 158.999,
+        "1": 158.38,
+        "2": 546.788
       },
       "is_you": false
     },
     {
-      "model": "LUcompUncertLab-puca",
-      "rank": 59,
-      "mean_wis": 424.111,
-      "rel_wis": 4.009,
-      "mean_abs_error": 697.0,
-      "coverage_50": 0.0,
+      "model": "FluSight-trained_med",
+      "rank": 29,
+      "mean_wis": 288.558,
+      "rel_wis": 1.176,
+      "mean_abs_error": 412.833,
+      "coverage_50": 0.667,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 419.926,
-        "1": 428.296
+        "0": 356.785,
+        "1": 260.607,
+        "2": 248.282
+      },
+      "is_you": false
+    },
+    {
+      "model": "NAU-vulPES",
+      "rank": 30,
+      "mean_wis": 292.892,
+      "rel_wis": 1.194,
+      "mean_abs_error": 456.0,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 397.463,
+        "1": 249.84,
+        "2": 231.372
+      },
+      "is_you": false
+    },
+    {
+      "model": "BFrimpong-baseline",
+      "rank": 31,
+      "mean_wis": 296.878,
+      "rel_wis": 1.21,
+      "mean_abs_error": 379.0,
+      "coverage_50": 1.0,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 196.877,
+        "1": 260.022,
+        "2": 433.734
+      },
+      "is_you": false
+    },
+    {
+      "model": "CU-STS_base",
+      "rank": 32,
+      "mean_wis": 301.608,
+      "rel_wis": 1.229,
+      "mean_abs_error": 394.667,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 437.106,
+        "1": 253.44,
+        "2": 214.279
+      },
+      "is_you": false
+    },
+    {
+      "model": "FluSight-lop_norm",
+      "rank": 33,
+      "mean_wis": 303.46,
+      "rel_wis": 1.237,
+      "mean_abs_error": 383.0,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 290.05,
+        "1": 278.482,
+        "2": 341.848
+      },
+      "is_you": false
+    },
+    {
+      "model": "SahilLab-Trio",
+      "rank": 34,
+      "mean_wis": 305.796,
+      "rel_wis": 1.247,
+      "mean_abs_error": 530.333,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 156.583,
+        "1": 170.843,
+        "2": 589.963
+      },
+      "is_you": false
+    },
+    {
+      "model": "MIGHTE-Linear",
+      "rank": 35,
+      "mean_wis": 307.998,
+      "rel_wis": 1.256,
+      "mean_abs_error": 326.667,
+      "coverage_50": 1.0,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 240.677,
+        "1": 275.638,
+        "2": 407.678
+      },
+      "is_you": false
+    },
+    {
+      "model": "Sentinel-Ens",
+      "rank": 36,
+      "mean_wis": 311.735,
+      "rel_wis": 1.271,
+      "mean_abs_error": 430.333,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 327.616,
+        "1": 247.2,
+        "2": 360.388
+      },
+      "is_you": false
+    },
+    {
+      "model": "BFrimpong-trend",
+      "rank": 37,
+      "mean_wis": 312.35,
+      "rel_wis": 1.273,
+      "mean_abs_error": 347.0,
+      "coverage_50": 1.0,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 251.488,
+        "1": 287.329,
+        "2": 398.232
+      },
+      "is_you": false
+    },
+    {
+      "model": "AAdeoye-GBQR",
+      "rank": 38,
+      "mean_wis": 314.597,
+      "rel_wis": 1.282,
+      "mean_abs_error": 459.38,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 145.154,
+        "1": 161.809,
+        "2": 636.828
+      },
+      "is_you": false
+    },
+    {
+      "model": "Xi_lab-Agents_Adapt",
+      "rank": 39,
+      "mean_wis": 324.05,
+      "rel_wis": 1.321,
+      "mean_abs_error": 450.0,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 321.641,
+        "1": 281.686,
+        "2": 368.822
+      },
+      "is_you": false
+    },
+    {
+      "model": "Xi_lab-GLEAM_AI_hybrid",
+      "rank": 40,
+      "mean_wis": 324.937,
+      "rel_wis": 1.325,
+      "mean_abs_error": 463.0,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 366.812,
+        "1": 271.955,
+        "2": 336.043
+      },
+      "is_you": false
+    },
+    {
+      "model": "NEU_ISI-AdaptiveEnsemble",
+      "rank": 41,
+      "mean_wis": 328.04,
+      "rel_wis": 1.337,
+      "mean_abs_error": 579.333,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 239.49,
+        "1": 374.067,
+        "2": 370.563
+      },
+      "is_you": false
+    },
+    {
+      "model": "UMass-flusion",
+      "rank": 42,
+      "mean_wis": 333.044,
+      "rel_wis": 1.358,
+      "mean_abs_error": 633.747,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 248.91,
+        "1": 357.181,
+        "2": 393.04
+      },
+      "is_you": false
+    },
+    {
+      "model": "BFrimpong-sirs",
+      "rank": 43,
+      "mean_wis": 334.348,
+      "rel_wis": 1.363,
+      "mean_abs_error": 461.667,
+      "coverage_50": 1.0,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 262.213,
+        "1": 272.61,
+        "2": 468.222
       },
       "is_you": false
     },
     {
       "model": "EvaBAV-XR",
-      "rank": 60,
-      "mean_wis": 431.06,
-      "rel_wis": 4.075,
-      "mean_abs_error": 718.5,
-      "coverage_50": 0.0,
+      "rank": 44,
+      "mean_wis": 334.771,
+      "rel_wis": 1.365,
+      "mean_abs_error": 527.0,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 417.013,
-        "1": 445.108
+        "0": 410.404,
+        "1": 406.803,
+        "2": 187.105
+      },
+      "is_you": false
+    },
+    {
+      "model": "Xi_lab-Agents",
+      "rank": 45,
+      "mean_wis": 336.082,
+      "rel_wis": 1.37,
+      "mean_abs_error": 383.0,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 342.164,
+        "1": 313.063,
+        "2": 353.02
+      },
+      "is_you": false
+    },
+    {
+      "model": "NAU-epymorph",
+      "rank": 46,
+      "mean_wis": 336.251,
+      "rel_wis": 1.371,
+      "mean_abs_error": 503.667,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 323.802,
+        "1": 225.975,
+        "2": 458.975
+      },
+      "is_you": false
+    },
+    {
+      "model": "LUcompUncertLab-puca",
+      "rank": 47,
+      "mean_wis": 338.677,
+      "rel_wis": 1.381,
+      "mean_abs_error": 554.333,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 413.317,
+        "1": 386.166,
+        "2": 216.547
+      },
+      "is_you": false
+    },
+    {
+      "model": "ACCIDDA-insightcast",
+      "rank": 48,
+      "mean_wis": 358.22,
+      "rel_wis": 1.46,
+      "mean_abs_error": 513.0,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 408.179,
+        "1": 274.791,
+        "2": 391.689
       },
       "is_you": false
     },
     {
       "model": "CU-STS_Residual",
-      "rank": 61,
-      "mean_wis": 448.608,
-      "rel_wis": 4.241,
-      "mean_abs_error": 760.5,
-      "coverage_50": 0.0,
+      "rank": 49,
+      "mean_wis": 360.222,
+      "rel_wis": 1.468,
+      "mean_abs_error": 509.333,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 563.06,
-        "1": 334.157
+        "0": 556.451,
+        "1": 306.897,
+        "2": 217.319
+      },
+      "is_you": false
+    },
+    {
+      "model": "DMAPRIME-HYB",
+      "rank": 50,
+      "mean_wis": 360.691,
+      "rel_wis": 1.47,
+      "mean_abs_error": 652.333,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 85.233,
+        "1": 401.39,
+        "2": 595.449
+      },
+      "is_you": false
+    },
+    {
+      "model": "DMAPRIME-QR",
+      "rank": 51,
+      "mean_wis": 362.437,
+      "rel_wis": 1.477,
+      "mean_abs_error": 612.667,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 110.098,
+        "1": 294.85,
+        "2": 682.363
+      },
+      "is_you": false
+    },
+    {
+      "model": "bayvaxbio-CountCast",
+      "rank": 52,
+      "mean_wis": 367.518,
+      "rel_wis": 1.498,
+      "mean_abs_error": 451.0,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 320.442,
+        "1": 376.637,
+        "2": 405.474
+      },
+      "is_you": false
+    },
+    {
+      "model": "reasonspire-lagQR",
+      "rank": 53,
+      "mean_wis": 367.653,
+      "rel_wis": 1.499,
+      "mean_abs_error": 605.667,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 162.221,
+        "1": 222.861,
+        "2": 717.876
+      },
+      "is_you": false
+    },
+    {
+      "model": "Cornell_JHU-SCARCHhierarSIR",
+      "rank": 54,
+      "mean_wis": 373.792,
+      "rel_wis": 1.524,
+      "mean_abs_error": 617.333,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 343.26,
+        "1": 458.832,
+        "2": 319.283
+      },
+      "is_you": false
+    },
+    {
+      "model": "Miutrix-Draft_01",
+      "rank": 55,
+      "mean_wis": 378.201,
+      "rel_wis": 1.542,
+      "mean_abs_error": 548.333,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 333.795,
+        "1": 240.94,
+        "2": 559.867
+      },
+      "is_you": false
+    },
+    {
+      "model": "CEPH-Rtrend_dyn",
+      "rank": 56,
+      "mean_wis": 383.673,
+      "rel_wis": 1.564,
+      "mean_abs_error": 571.333,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 268.597,
+        "1": 290.843,
+        "2": 591.578
+      },
+      "is_you": false
+    },
+    {
+      "model": "Xi_lab-GLEAM_AI",
+      "rank": 57,
+      "mean_wis": 390.595,
+      "rel_wis": 1.592,
+      "mean_abs_error": 518.667,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 314.851,
+        "1": 290.902,
+        "2": 566.031
+      },
+      "is_you": false
+    },
+    {
+      "model": "UGA_CEID-Walk",
+      "rank": 58,
+      "mean_wis": 394.884,
+      "rel_wis": 1.61,
+      "mean_abs_error": 649.227,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 87.152,
+        "1": 315.271,
+        "2": 782.23
+      },
+      "is_you": false
+    },
+    {
+      "model": "HallAI-FluTrend",
+      "rank": 59,
+      "mean_wis": 401.413,
+      "rel_wis": 1.636,
+      "mean_abs_error": 503.0,
+      "coverage_50": 1.0,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 247.169,
+        "1": 354.332,
+        "2": 602.737
       },
       "is_you": false
     },
     {
       "model": "NAU-FourCAT",
-      "rank": 62,
-      "mean_wis": 454.415,
-      "rel_wis": 4.296,
-      "mean_abs_error": 769.5,
-      "coverage_50": 0.5,
+      "rank": 60,
+      "mean_wis": 414.803,
+      "rel_wis": 1.691,
+      "mean_abs_error": 717.667,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 635.665,
-        "1": 273.166
+        "0": 629.752,
+        "1": 255.818,
+        "2": 358.84
       },
       "is_you": false
     },
     {
       "model": "MIGHTE-Nsemble",
+      "rank": 61,
+      "mean_wis": 433.792,
+      "rel_wis": 1.768,
+      "mean_abs_error": 564.0,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 437.876,
+        "1": 474.358,
+        "2": 389.141
+      },
+      "is_you": false
+    },
+    {
+      "model": "MOBS-GLEAM_NCB_FLUH",
+      "rank": 62,
+      "mean_wis": 444.691,
+      "rel_wis": 1.813,
+      "mean_abs_error": 762.475,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 147.821,
+        "1": 351.225,
+        "2": 835.028
+      },
+      "is_you": false
+    },
+    {
+      "model": "OHT_JHU-nbxd",
       "rank": 63,
-      "mean_wis": 472.356,
-      "rel_wis": 4.465,
-      "mean_abs_error": 840.5,
-      "coverage_50": 0.0,
+      "mean_wis": 468.841,
+      "rel_wis": 1.911,
+      "mean_abs_error": 773.933,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 443.093,
-        "1": 501.619
-      },
-      "is_you": false
-    },
-    {
-      "model": "CMU-TimeSeries",
-      "rank": 64,
-      "mean_wis": 517.951,
-      "rel_wis": 4.896,
-      "mean_abs_error": 935.28,
-      "coverage_50": 0.5,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 493.857,
-        "1": 542.045
-      },
-      "is_you": false
-    },
-    {
-      "model": "NAU_PyBNF-OracleSIHRS",
-      "rank": 65,
-      "mean_wis": 546.841,
-      "rel_wis": 5.17,
-      "mean_abs_error": 970.5,
-      "coverage_50": 0.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 386.003,
-        "1": 707.679
+        "0": 514.052,
+        "1": 256.366,
+        "2": 636.104
       },
       "is_you": false
     },
     {
       "model": "NU-FLARE",
-      "rank": 66,
-      "mean_wis": 555.466,
-      "rel_wis": 5.251,
-      "mean_abs_error": 863.5,
+      "rank": 64,
+      "mean_wis": 478.063,
+      "rel_wis": 1.949,
+      "mean_abs_error": 777.667,
       "coverage_50": 0.0,
-      "coverage_95": 0.5,
+      "coverage_95": 0.667,
       "wis_by_horizon": {
-        "0": 547.48,
-        "1": 563.453
+        "0": 540.176,
+        "1": 518.105,
+        "2": 375.909
+      },
+      "is_you": false
+    },
+    {
+      "model": "CMU-TimeSeries",
+      "rank": 65,
+      "mean_wis": 479.017,
+      "rel_wis": 1.953,
+      "mean_abs_error": 620.131,
+      "coverage_50": 0.667,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 489.335,
+        "1": 522.138,
+        "2": 425.578
       },
       "is_you": false
     },
     {
       "model": "CMU-TimeSeries_Cal",
-      "rank": 67,
-      "mean_wis": 570.253,
-      "rel_wis": 5.391,
-      "mean_abs_error": 1051.858,
-      "coverage_50": 0.5,
+      "rank": 66,
+      "mean_wis": 509.193,
+      "rel_wis": 2.076,
+      "mean_abs_error": 727.474,
+      "coverage_50": 0.667,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 561.342,
-        "1": 579.164
-      },
-      "is_you": false
-    },
-    {
-      "model": "you (48)",
-      "rank": 68,
-      "mean_wis": 631.981,
-      "rel_wis": 5.974,
-      "mean_abs_error": 980.0,
-      "coverage_50": 0.0,
-      "coverage_95": 0.5,
-      "wis_by_horizon": {
-        "0": 438.27,
-        "1": 825.691
-      },
-      "is_you": true
-    },
-    {
-      "model": "UCB_Stat-LLMagent",
-      "rank": 69,
-      "mean_wis": 631.981,
-      "rel_wis": 5.974,
-      "mean_abs_error": 980.0,
-      "coverage_50": 0.0,
-      "coverage_95": 0.5,
-      "wis_by_horizon": {
-        "0": 438.27,
-        "1": 825.691
-      },
-      "is_you": false
-    },
-    {
-      "model": "VTSanghani-PRIME",
-      "rank": 70,
-      "mean_wis": 638.734,
-      "rel_wis": 6.038,
-      "mean_abs_error": 1126.0,
-      "coverage_50": 0.0,
-      "coverage_95": 1.0,
-      "wis_by_horizon": {
-        "0": 505.624,
-        "1": 771.843
+        "0": 556.125,
+        "1": 556.86,
+        "2": 414.594
       },
       "is_you": false
     },
     {
       "model": "MIGHTE-Base",
-      "rank": 71,
-      "mean_wis": 667.664,
-      "rel_wis": 6.312,
-      "mean_abs_error": 1150.0,
-      "coverage_50": 0.0,
+      "rank": 67,
+      "mean_wis": 586.927,
+      "rel_wis": 2.393,
+      "mean_abs_error": 887.0,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 639.353,
-        "1": 695.975
+        "0": 633.44,
+        "1": 662.888,
+        "2": 464.452
       },
       "is_you": false
     },
     {
-      "model": "OHTJHU-FLUFFHEAD",
-      "rank": 72,
-      "mean_wis": 684.155,
-      "rel_wis": 6.468,
-      "mean_abs_error": 1130.5,
+      "model": "NAU_PyBNF-OracleSIHRS",
+      "rank": 68,
+      "mean_wis": 629.561,
+      "rel_wis": 2.566,
+      "mean_abs_error": 1123.667,
       "coverage_50": 0.0,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 289.387,
-        "1": 1078.923
+        "0": 380.786,
+        "1": 670.505,
+        "2": 837.392
+      },
+      "is_you": false
+    },
+    {
+      "model": "you (48)",
+      "rank": 69,
+      "mean_wis": 690.571,
+      "rel_wis": 2.815,
+      "mean_abs_error": 1099.333,
+      "coverage_50": 0.0,
+      "coverage_95": 0.667,
+      "wis_by_horizon": {
+        "0": 431.662,
+        "1": 773.648,
+        "2": 866.402
+      },
+      "is_you": true
+    },
+    {
+      "model": "UCB_Stat-LLMagent",
+      "rank": 70,
+      "mean_wis": 690.571,
+      "rel_wis": 2.815,
+      "mean_abs_error": 1099.333,
+      "coverage_50": 0.0,
+      "coverage_95": 0.667,
+      "wis_by_horizon": {
+        "0": 431.662,
+        "1": 773.648,
+        "2": 866.402
+      },
+      "is_you": false
+    },
+    {
+      "model": "VTSanghani-PRIME",
+      "rank": 71,
+      "mean_wis": 731.506,
+      "rel_wis": 2.982,
+      "mean_abs_error": 1263.0,
+      "coverage_50": 0.0,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 500.407,
+        "1": 739.626,
+        "2": 954.485
       },
       "is_you": false
     },
     {
       "model": "CU-ensemble",
-      "rank": 73,
-      "mean_wis": 689.21,
-      "rel_wis": 6.516,
-      "mean_abs_error": 1152.0,
-      "coverage_50": 0.0,
+      "rank": 72,
+      "mean_wis": 860.353,
+      "rel_wis": 3.507,
+      "mean_abs_error": 1407.667,
+      "coverage_50": 0.333,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 500.515,
-        "1": 877.905
+        "0": 496.689,
+        "1": 850.644,
+        "2": 1233.727
       },
       "is_you": false
     },
     {
       "model": "MTsim-FluCast",
-      "rank": 74,
-      "mean_wis": 697.077,
-      "rel_wis": 6.59,
-      "mean_abs_error": 1129.0,
+      "rank": 73,
+      "mean_wis": 1066.296,
+      "rel_wis": 4.347,
+      "mean_abs_error": 1716.0,
       "coverage_50": 0.0,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 357.94,
-        "1": 1036.214
+        "0": 354.114,
+        "1": 999.04,
+        "2": 1845.735
+      },
+      "is_you": false
+    },
+    {
+      "model": "UGA_flucast-Copycat",
+      "rank": 74,
+      "mean_wis": 1143.39,
+      "rel_wis": 4.661,
+      "mean_abs_error": 1981.333,
+      "coverage_50": 0.333,
+      "coverage_95": 1.0,
+      "wis_by_horizon": {
+        "0": 1053.719,
+        "1": 1277.419,
+        "2": 1099.031
       },
       "is_you": false
     },
     {
       "model": "Cornell_JHU-hierarchSIR",
       "rank": 75,
-      "mean_wis": 875.48,
-      "rel_wis": 8.276,
-      "mean_abs_error": 1376.0,
+      "mean_wis": 1146.961,
+      "rel_wis": 4.675,
+      "mean_abs_error": 1805.0,
       "coverage_50": 0.0,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 608.254,
-        "1": 1142.706
+        "0": 601.645,
+        "1": 1095.619,
+        "2": 1743.62
       },
       "is_you": false
     },
     {
-      "model": "UGA_flucast-Copycat",
+      "model": "OHTJHU-FLUFFHEAD",
       "rank": 76,
-      "mean_wis": 1187.113,
-      "rel_wis": 11.222,
-      "mean_abs_error": 2088.75,
+      "mean_wis": 1147.145,
+      "rel_wis": 4.676,
+      "mean_abs_error": 1781.333,
       "coverage_50": 0.0,
-      "coverage_95": 1.0,
+      "coverage_95": 0.667,
       "wis_by_horizon": {
-        "0": 1059.632,
-        "1": 1314.593
+        "0": 284.866,
+        "1": 1031.836,
+        "2": 2124.734
       },
       "is_you": false
     },
     {
       "model": "UGA_flucast-INFLAenza",
       "rank": 77,
-      "mean_wis": 1211.39,
-      "rel_wis": 11.452,
-      "mean_abs_error": 2003.0,
+      "mean_wis": 1303.912,
+      "rel_wis": 5.315,
+      "mean_abs_error": 2199.333,
       "coverage_50": 0.0,
       "coverage_95": 1.0,
       "wis_by_horizon": {
-        "0": 815.847,
-        "1": 1606.934
+        "0": 809.934,
+        "1": 1559.847,
+        "2": 1541.956
       },
       "is_you": false
     }
@@ -1115,25 +1192,26 @@
     }
   },
   "observed": {
-    "0": 2200.0,
-    "1": 2507.0,
-    "2": null,
+    "0": 2208.0,
+    "1": 2564.0,
+    "2": 3222.0,
     "3": null
   },
   "you": {
     "model": "you (48)",
-    "rank": 68,
-    "mean_wis": 631.981,
-    "rel_wis": 5.974,
-    "mean_abs_error": 980.0,
+    "rank": 69,
+    "mean_wis": 690.571,
+    "rel_wis": 2.815,
+    "mean_abs_error": 1099.333,
     "coverage_50": 0.0,
-    "coverage_95": 0.5,
+    "coverage_95": 0.667,
     "wis_by_horizon": {
-      "0": 438.27,
-      "1": 825.691
+      "0": 431.662,
+      "1": 773.648,
+      "2": 866.402
     },
     "is_you": true,
-    "beat": 8,
+    "beat": 7,
     "field": 76,
     "rows": [
       {
@@ -1141,9 +1219,9 @@
         "horizon": 0,
         "target_end_date": "2026-12-12",
         "median": 2915.0,
-        "observed": 2200.0,
-        "wis": 438.27,
-        "abs_error": 715.0,
+        "observed": 2208.0,
+        "wis": 431.662,
+        "abs_error": 707.0,
         "cover_50": false,
         "cover_95": true,
         "note": ""
@@ -1153,30 +1231,43 @@
         "horizon": 1,
         "target_end_date": "2026-12-19",
         "median": 3752.0,
-        "observed": 2507.0,
-        "wis": 825.691,
-        "abs_error": 1245.0,
+        "observed": 2564.0,
+        "wis": 773.648,
+        "abs_error": 1188.0,
         "cover_50": false,
         "cover_95": false,
+        "note": ""
+      },
+      {
+        "location": "48",
+        "horizon": 2,
+        "target_end_date": "2026-12-26",
+        "median": 4625.0,
+        "observed": 3222.0,
+        "wis": 866.402,
+        "abs_error": 1403.0,
+        "cover_50": false,
+        "cover_95": true,
         "note": ""
       }
     ]
   },
   "ensemble": {
     "model": "FluSight-ensemble",
-    "rank": 30,
-    "mean_wis": 267.515,
-    "rel_wis": 2.529,
-    "mean_abs_error": 423.5,
-    "coverage_50": 0.5,
+    "rank": 19,
+    "mean_wis": 271.085,
+    "rel_wis": 1.105,
+    "mean_abs_error": 424.0,
+    "coverage_50": 0.667,
     "coverage_95": 1.0,
     "wis_by_horizon": {
-      "0": 289.143,
-      "1": 245.887
+      "0": 284.622,
+      "1": 228.539,
+      "2": 300.094
     },
     "is_you": false
   },
-  "vs_ensemble": 2.362,
+  "vs_ensemble": 2.547,
   "version": 1,
-  "computed_at": "2026-12-29T20:14:30"
+  "computed_at": "2026-12-30T23:38:23"
 }
