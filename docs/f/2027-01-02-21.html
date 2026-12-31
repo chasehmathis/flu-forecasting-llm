@@ -80,14 +80,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,152.1 674.4,44.9 698.3,59.2 722.1,75.5 746.0,77.9 746.0,242.7 722.1,234.6 698.3,224.0 674.4,211.5 650.6,152.1"/>
 <polygon class="band-50" points="650.6,152.1 674.4,122.4 698.3,137.9 722.1,153.9 746.0,161.9 746.0,213.3 722.1,204.4 698.3,190.7 674.4,176.4 650.6,152.1"/>
 <polyline class="line-history" fill="none" points="54.0,283.0 77.9,282.7 101.7,282.4 125.6,282.7 149.4,285.1 173.3,283.6 197.2,283.6 221.0,283.9 244.9,283.0 268.8,283.3 292.6,279.8 316.5,278.9 340.3,280.1 364.2,268.5 388.1,262.8 411.9,261.1 435.8,254.2 459.7,242.1 483.5,238.2 507.4,222.2 531.2,203.8 555.1,159.8 579.0,120.0 602.8,137.0 626.7,152.1 650.6,152.1"/>
+<polyline class="line-other other-0" fill="none" points="650.6,152.1 674.4,152.1 698.3,152.1 722.1,152.1 746.0,152.1"/>
 <polyline class="line-median" fill="none" points="650.6,152.1 674.4,152.1 698.3,167.2 722.1,182.1 746.0,191.0"/>
 <circle class="dot-median" cx="674.4" cy="152.1" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="167.2" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="182.1" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="191.0" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>451</b></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>400</b></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>350</b></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>320</b></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>451</b></td><td>451 <span class="muted">(1.00x)</span></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>400</b></td><td>451 <span class="muted">(0.89x)</span></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>350</b></td><td>451 <span class="muted">(0.78x)</span></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>320</b></td><td>451 <span class="muted">(0.71x)</span></td></tr></tbody></table></div></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
    release, published through <b>2026-12-26</b>, which the
@@ -122,13 +123,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,152.1 674.4,44.9 698.3,59.2 722.1,75.5 746.0,77.9 746.0,242.7 722.1,234.6 698.3,224.0 674.4,211.5 650.6,152.1"/>
 <polygon class="band-50" points="650.6,152.1 674.4,122.4 698.3,137.9 722.1,153.9 746.0,161.9 746.0,213.3 722.1,204.4 698.3,190.7 674.4,176.4 650.6,152.1"/>
 <polyline class="line-history" fill="none" points="54.0,283.0 77.9,282.7 101.7,282.4 125.6,282.7 149.4,285.1 173.3,283.6 197.2,283.6 221.0,283.9 244.9,283.0 268.8,283.3 292.6,279.8 316.5,278.9 340.3,280.1 364.2,268.5 388.1,262.8 411.9,261.1 435.8,254.2 459.7,242.1 483.5,238.2 507.4,222.2 531.2,203.8 555.1,159.8 579.0,120.0 602.8,137.0 626.7,152.1 650.6,152.1"/>
+<polyline class="line-other other-0" fill="none" points="650.6,152.1 674.4,152.1 698.3,152.1 722.1,152.1 746.0,152.1"/>
 <polyline class="line-median" fill="none" points="650.6,152.1 674.4,152.1 698.3,167.2 722.1,182.1 746.0,191.0"/>
 <circle class="dot-median" cx="674.4" cy="152.1" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="167.2" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="182.1" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="191.0" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
 <div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>451</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>400</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>350</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>320</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Kentucky peaked mid-December (559 on 2026-12-05) and has been declining: 502, 451, 451 over the last three weeks, with %ILI also rolling over (4.07 -&gt; 3.36 -&gt; 3.04 -&gt; 2.95). I anchored on the loglinear model (best backtest MAE at h3, 85) which projects a damped decline, and cross-checked against the prior-week hub ensemble (2026-12-26 submission: h1=374, h2=302, h3=234), which is slightly lower than my medians. I set h0 median at 451 (last observed, treated as a floor given late-reporting revision) and let the decline continue to ~400 (h1), ~350 (h2), ~320 (h3), sitting between the loglinear and the hub ensemble. I widened the intervals well beyond the backtest bands because the methods disagree by up to 4.5x at h3 (seasonal/gbt say ~280-290, linear says ~1257), the season is near an inflection where flu can turn faster than it looks, and the last observed point is a floor rather than a centre. Intervals are right-skewed and grow with horizon.</p></div>
 

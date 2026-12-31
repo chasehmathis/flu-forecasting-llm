@@ -80,14 +80,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,156.6 674.4,97.8 698.3,80.2 722.1,62.6 746.0,44.9 746.0,221.3 722.1,221.3 698.3,215.4 674.4,215.4 650.6,156.6"/>
 <polygon class="band-50" points="650.6,156.6 674.4,127.2 698.3,121.4 722.1,109.6 746.0,97.8 746.0,174.3 722.1,174.3 698.3,174.3 674.4,174.3 650.6,156.6"/>
 <polyline class="line-history" fill="none" points="54.0,286.0 77.9,286.0 101.7,286.0 125.6,280.1 149.4,286.0 173.3,286.0 197.2,268.4 221.0,274.2 244.9,286.0 268.8,286.0 292.6,286.0 316.5,262.5 340.3,256.6 364.2,244.8 388.1,268.4 411.9,268.4 435.8,227.2 459.7,221.3 483.5,227.2 507.4,209.6 531.2,139.0 555.1,144.9 579.0,62.6 602.8,227.2 626.7,103.7 650.6,156.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,156.6 674.4,156.6 698.3,156.6 722.1,156.6 746.0,156.6"/>
 <polyline class="line-median" fill="none" points="650.6,156.6 674.4,156.6 698.3,150.8 722.1,144.9 746.0,139.0"/>
 <circle class="dot-median" cx="674.4" cy="156.6" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="150.8" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="144.9" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="139.0" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>22</b></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>23</b></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>24</b></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>25</b></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>22</b></td><td>22 <span class="muted">(1.00x)</span></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>23</b></td><td>22 <span class="muted">(1.05x)</span></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>24</b></td><td>22 <span class="muted">(1.09x)</span></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>25</b></td><td>22 <span class="muted">(1.14x)</span></td></tr></tbody></table></div></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
    release, published through <b>2026-12-26</b>, which the
@@ -122,13 +123,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,156.6 674.4,97.8 698.3,80.2 722.1,62.6 746.0,44.9 746.0,221.3 722.1,221.3 698.3,215.4 674.4,215.4 650.6,156.6"/>
 <polygon class="band-50" points="650.6,156.6 674.4,127.2 698.3,121.4 722.1,109.6 746.0,97.8 746.0,174.3 722.1,174.3 698.3,174.3 674.4,174.3 650.6,156.6"/>
 <polyline class="line-history" fill="none" points="54.0,286.0 77.9,286.0 101.7,286.0 125.6,280.1 149.4,286.0 173.3,286.0 197.2,268.4 221.0,274.2 244.9,286.0 268.8,286.0 292.6,286.0 316.5,262.5 340.3,256.6 364.2,244.8 388.1,268.4 411.9,268.4 435.8,227.2 459.7,221.3 483.5,227.2 507.4,209.6 531.2,139.0 555.1,144.9 579.0,62.6 602.8,227.2 626.7,103.7 650.6,156.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,156.6 674.4,156.6 698.3,156.6 722.1,156.6 746.0,156.6"/>
 <polyline class="line-median" fill="none" points="650.6,156.6 674.4,156.6 698.3,150.8 722.1,144.9 746.0,139.0"/>
 <circle class="dot-median" cx="674.4" cy="156.6" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="150.8" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="144.9" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="139.0" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
 <div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>22</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>23</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>24</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>25</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of ~30-35 at h0-h3, cross-checked against the CDC FluSight ensemble&#x27;s last submission (2026-12-26), which had medians 28/27/26/22 and 95% intervals roughly 10-61, 8-80, 6-81, 4-87. I kept the centre near the ensemble (slightly above it, ~28-34) because the recent trajectory is upward — admissions jumped 10→38→31→22 over the last four weeks with a provisional 22 in the reference week, and national %ILI is still climbing (4.8→5.5 in the last two weeks), so a flat ensemble is likely a touch low. I did not push much higher because Wyoming&#x27;s series is extremely noisy (the 38 in early Dec was followed by a 74% drop) and the seasonal analogue is weak. The interval is widened well beyond the backtest ranges (which assume the recent past repeats) to cover the method disagreement (h2 methods span 6-50) and the possibility of a continued rise or a sharp turn, with right skew reflecting that admissions can spike upward.</p></div>
 

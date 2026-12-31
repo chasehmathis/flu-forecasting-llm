@@ -78,14 +78,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,168.1 674.4,61.6 698.3,59.3 722.1,56.3 746.0,44.9 746.0,239.9 722.1,230.1 698.3,221.8 674.4,216.5 650.6,168.1"/>
 <polygon class="band-50" points="650.6,168.1 674.4,133.3 698.3,136.4 722.1,141.7 746.0,146.2 746.0,205.9 722.1,196.8 698.3,188.5 674.4,184.0 650.6,168.1"/>
 <polyline class="line-history" fill="none" points="54.0,272.4 77.9,273.2 101.7,267.9 125.6,267.1 149.4,261.1 173.3,270.1 197.2,269.4 221.0,250.5 244.9,252.7 268.8,247.5 292.6,237.6 316.5,206.7 340.3,194.6 364.2,199.8 388.1,137.1 411.9,150.0 435.8,107.7 459.7,63.8 483.5,86.5 507.4,91.0 531.2,109.9 555.1,170.4 579.0,130.3 602.8,192.3 626.7,156.8 650.6,168.1"/>
+<polyline class="line-other other-0" fill="none" points="650.6,168.1 674.4,168.1 698.3,168.1 722.1,168.1 746.0,168.1"/>
 <polyline class="line-median" fill="none" points="650.6,168.1 674.4,161.3 698.3,165.1 722.1,172.6 746.0,180.2"/>
 <circle class="dot-median" cx="674.4" cy="161.3" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="165.1" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="172.6" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="180.2" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>165</b></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>160</b></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>150</b></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>140</b></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>165</b></td><td>156 <span class="muted">(1.06x)</span></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>160</b></td><td>156 <span class="muted">(1.03x)</span></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>150</b></td><td>156 <span class="muted">(0.96x)</span></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>140</b></td><td>156 <span class="muted">(0.90x)</span></td></tr></tbody></table></div></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
    release, published through <b>2026-12-26</b>, which the
@@ -118,13 +119,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,168.1 674.4,61.6 698.3,59.3 722.1,56.3 746.0,44.9 746.0,239.9 722.1,230.1 698.3,221.8 674.4,216.5 650.6,168.1"/>
 <polygon class="band-50" points="650.6,168.1 674.4,133.3 698.3,136.4 722.1,141.7 746.0,146.2 746.0,205.9 722.1,196.8 698.3,188.5 674.4,184.0 650.6,168.1"/>
 <polyline class="line-history" fill="none" points="54.0,272.4 77.9,273.2 101.7,267.9 125.6,267.1 149.4,261.1 173.3,270.1 197.2,269.4 221.0,250.5 244.9,252.7 268.8,247.5 292.6,237.6 316.5,206.7 340.3,194.6 364.2,199.8 388.1,137.1 411.9,150.0 435.8,107.7 459.7,63.8 483.5,86.5 507.4,91.0 531.2,109.9 555.1,170.4 579.0,130.3 602.8,192.3 626.7,156.8 650.6,168.1"/>
+<polyline class="line-other other-0" fill="none" points="650.6,168.1 674.4,168.1 698.3,168.1 722.1,168.1 746.0,168.1"/>
 <polyline class="line-median" fill="none" points="650.6,168.1 674.4,161.3 698.3,165.1 722.1,172.6 746.0,180.2"/>
 <circle class="dot-median" cx="674.4" cy="161.3" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="165.1" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="172.6" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="180.2" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
 <div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>165</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>160</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>150</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>140</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Anchor: the previous-week hub ensemble (reference 2026-12-26) medians of ~178/173/159/151 for h0-h3, which is the strongest prior available (no ensemble submission exists for 2027-01-02 itself). My statistical models (gbt, the best backtester at h3 with MAE 69 vs 135-218 for the others) gave medians 151/141/115/118, and the last observed week (156, provisional) is a floor. I set medians at 165/160/150/140 — slightly below the prior ensemble, reflecting that the season is past its peak: ILI peaked at 6.26% on 2026-11-28 and has been declining for three weeks (4.93/4.97/4.81), and admissions have been choppy-declining since the 294 peak on 2026-10-31. The h0 median is held near the provisional 156 because late reports revise it upward. Intervals are widened well beyond the gbt backtest (which assumes the recent past repeats) because the statistical methods disagree by up to 3.6x at h3, the season is near a turning point, and Puerto Rico&#x27;s series is noisy. Right-skewed lognormal shape, widening with horizon.</p></div>
 

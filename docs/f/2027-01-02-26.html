@@ -76,14 +76,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,233.6 674.4,203.9 698.3,175.0 722.1,122.7 746.0,44.9 746.0,185.0 722.1,209.7 698.3,229.8 674.4,240.9 650.6,233.6"/>
 <polygon class="band-50" points="650.6,233.6 674.4,213.3 698.3,189.3 722.1,146.0 746.0,83.8 746.0,142.9 722.1,182.5 698.3,212.2 674.4,228.6 650.6,233.6"/>
 <polyline class="line-history" fill="none" points="54.0,285.7 77.9,285.9 101.7,285.5 125.6,285.5 149.4,285.7 173.3,285.5 197.2,285.8 221.0,282.2 244.9,285.4 268.8,284.8 292.6,284.8 316.5,284.9 340.3,284.1 364.2,284.0 388.1,283.0 411.9,283.3 435.8,283.2 459.7,281.5 483.5,279.6 507.4,278.4 531.2,273.9 555.1,263.5 579.0,254.4 602.8,256.5 626.7,250.8 650.6,233.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,233.6 674.4,233.6 698.3,233.6 722.1,233.6 746.0,233.6"/>
 <polyline class="line-median" fill="none" points="650.6,233.6 674.4,221.6 698.3,201.7 722.1,166.0 746.0,116.5"/>
 <circle class="dot-median" cx="674.4" cy="221.6" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="201.7" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="166.0" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="116.5" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>1,309</b></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>1,713</b></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>2,438</b></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>3,444</b></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>1,309</b></td><td>1,064 <span class="muted">(1.23x)</span></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>1,713</b></td><td>1,064 <span class="muted">(1.61x)</span></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>2,438</b></td><td>1,064 <span class="muted">(2.29x)</span></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>3,444</b></td><td>1,064 <span class="muted">(3.24x)</span></td></tr></tbody></table></div></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
    release, published through <b>2026-12-26</b>, which the
@@ -114,13 +115,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,233.6 674.4,203.9 698.3,175.0 722.1,122.7 746.0,44.9 746.0,185.0 722.1,209.7 698.3,229.8 674.4,240.9 650.6,233.6"/>
 <polygon class="band-50" points="650.6,233.6 674.4,213.3 698.3,189.3 722.1,146.0 746.0,83.8 746.0,142.9 722.1,182.5 698.3,212.2 674.4,228.6 650.6,233.6"/>
 <polyline class="line-history" fill="none" points="54.0,285.7 77.9,285.9 101.7,285.5 125.6,285.5 149.4,285.7 173.3,285.5 197.2,285.8 221.0,282.2 244.9,285.4 268.8,284.8 292.6,284.8 316.5,284.9 340.3,284.1 364.2,284.0 388.1,283.0 411.9,283.3 435.8,283.2 459.7,281.5 483.5,279.6 507.4,278.4 531.2,273.9 555.1,263.5 579.0,254.4 602.8,256.5 626.7,250.8 650.6,233.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,233.6 674.4,233.6 698.3,233.6 722.1,233.6 746.0,233.6"/>
 <polyline class="line-median" fill="none" points="650.6,233.6 674.4,221.6 698.3,201.7 722.1,166.0 746.0,116.5"/>
 <circle class="dot-median" cx="674.4" cy="221.6" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="201.7" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="166.0" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="116.5" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
 <div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>1,309</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>1,713</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>2,438</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>3,444</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Anchor: the statistical-model consensus (persistence/linear/loglinear) for Michigan, which tracks the strong recent growth (1064 last week, +49% wk/wk; ILI at 5.94% and still rising). I started near the persistence/linear medians (h0 ~1500, h1 ~2000, h2 ~2900, h3 ~4200) and kept them, because the season is clearly still accelerating and the last observed week is provisional (likely to revise up). The prior-week hub ensemble (median ~828 for the week that just ended) is far below the actual 1064, so I treat it as a stale prior and do not pull toward it. I widened the intervals well beyond the backtest bands because (a) the methods disagree by up to 10x at h3, (b) flu is near a possible peak/inflection, and (c) the recent upward revision means the last point is a floor. Right-skewed lognormal shape, widening with horizon.</p></div>
 

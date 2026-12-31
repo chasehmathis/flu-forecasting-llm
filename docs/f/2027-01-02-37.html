@@ -78,14 +78,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,245.6 674.4,195.0 698.3,160.8 722.1,110.7 746.0,44.9 746.0,247.7 722.1,250.6 698.3,253.9 674.4,258.6 650.6,245.6"/>
 <polygon class="band-50" points="650.6,245.6 674.4,224.9 698.3,206.4 722.1,183.0 746.0,155.3 746.0,215.4 722.1,225.7 698.3,235.5 674.4,245.1 650.6,245.6"/>
 <polyline class="line-history" fill="none" points="54.0,285.7 77.9,285.7 101.7,285.6 125.6,285.8 149.4,285.5 173.3,285.7 197.2,285.8 221.0,285.5 244.9,285.5 268.8,285.3 292.6,285.4 316.5,284.8 340.3,284.1 364.2,282.8 388.1,282.8 411.9,281.7 435.8,282.0 459.7,277.9 483.5,276.5 507.4,274.9 531.2,269.0 555.1,258.9 579.0,256.3 602.8,255.4 626.7,255.1 650.6,245.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,245.6 674.4,245.6 698.3,245.6 722.1,245.6 746.0,245.6"/>
 <polyline class="line-median" fill="none" points="650.6,245.6 674.4,236.0 698.3,222.6 722.1,207.2 746.0,189.9"/>
 <circle class="dot-median" cx="674.4" cy="236.0" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="222.6" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="207.2" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="189.9" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
-<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>1,300</b></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>1,650</b></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>2,050</b></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>2,500</b></td></tr></tbody></table></div></div>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
+<div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>baseline</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>1,300</b></td><td>1,052 <span class="muted">(1.24x)</span></td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>1,650</b></td><td>1,052 <span class="muted">(1.57x)</span></td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>2,050</b></td><td>1,052 <span class="muted">(1.95x)</span></td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>2,500</b></td><td>1,052 <span class="muted">(2.38x)</span></td></tr></tbody></table></div></div>
 <div class="pane" id="pane-nhsn" data-pane="nhsn">
 <p class="status pending">Testing numbers. Scored against the latest NHSN
    release, published through <b>2026-12-26</b>, which the
@@ -118,13 +119,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <polygon class="band-95" points="650.6,245.6 674.4,195.0 698.3,160.8 722.1,110.7 746.0,44.9 746.0,247.7 722.1,250.6 698.3,253.9 674.4,258.6 650.6,245.6"/>
 <polygon class="band-50" points="650.6,245.6 674.4,224.9 698.3,206.4 722.1,183.0 746.0,155.3 746.0,215.4 722.1,225.7 698.3,235.5 674.4,245.1 650.6,245.6"/>
 <polyline class="line-history" fill="none" points="54.0,285.7 77.9,285.7 101.7,285.6 125.6,285.8 149.4,285.5 173.3,285.7 197.2,285.8 221.0,285.5 244.9,285.5 268.8,285.3 292.6,285.4 316.5,284.8 340.3,284.1 364.2,282.8 388.1,282.8 411.9,281.7 435.8,282.0 459.7,277.9 483.5,276.5 507.4,274.9 531.2,269.0 555.1,258.9 579.0,256.3 602.8,255.4 626.7,255.1 650.6,245.6"/>
+<polyline class="line-other other-0" fill="none" points="650.6,245.6 674.4,245.6 698.3,245.6 722.1,245.6 746.0,245.6"/>
 <polyline class="line-median" fill="none" points="650.6,245.6 674.4,236.0 698.3,222.6 722.1,207.2 746.0,189.9"/>
 <circle class="dot-median" cx="674.4" cy="236.0" r="3.5"/>
 <circle class="dot-median" cx="698.3" cy="222.6" r="3.5"/>
 <circle class="dot-median" cx="722.1" cy="207.2" r="3.5"/>
 <circle class="dot-median" cx="746.0" cy="189.9" r="3.5"/>
 </svg>
-<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval</p>
+<p class="legend"><span class="key k-history"></span>observed admissions <span class="key k-median"></span>model median <span class="key k-band"></span>50% / 95% interval <span class="key k-other other-0"></span>FluSight-baseline</p>
 <div class="scroll"><table class="grid"><thead><tr><th>horizon</th><th>week ending</th><th>model median</th><th>NHSN</th><th>WIS</th><th>abs error</th><th>in 50%</th><th>in 95%</th></tr></thead><tbody><tr><td>0</td><td>2027-01-02</td><td><b>1,300</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+1</td><td>2027-01-09</td><td><b>1,650</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+2</td><td>2027-01-16</td><td><b>2,050</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>+3</td><td>2027-01-23</td><td><b>2,500</b></td><td><span class="muted">pending</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
 <div class="why"><h3>Why this forecast</h3><p>Anchor: loglinear (best backtest MAE at h3, 157 vs 279-364 for the others), which gave medians 1481/1812/2169/2661. The season is still clearly in ascent — NC admissions 442→706→772→797→804→1052 over the last 6 weeks, last week +31% w/w and provisional (a floor, not a centre). National admissions also still rising (24453→28847, +18%) and NC ILI at 4.46% and climbing, so the season has not peaked; I kept the loglinear growth trajectory rather than damping it. I moved the h0 median down to 1300 (from 1481) because the last observed 1052 is provisional and the 31% jump partly reflects late reporting, but kept h1-h3 near the loglinear path. The hub ensemble&#x27;s only available submission (2026-12-26) was pre-spike and understated the ascent (its h0 of 813 vs actual 1052), so I did not anchor on it. Intervals are right-skewed and widened with horizon (log-sd 0.30→0.46) to cover the method disagreement (h3 spans 428-2994 across models) and the risk that the season turns faster than the recent past implies.</p></div>
 
