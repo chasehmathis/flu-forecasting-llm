@@ -1,0 +1,43 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "41",
+  "location_name": "Oregon",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:36:06",
+  "rationale": "Anchor: the statistical-model consensus (median ~218 at h0, declining to ~176 by h3) and the prior-week FluSight ensemble (median 169 at h0, 121 at h3). I moved off the ensemble toward the higher persistence/linear end because the most recent observed week (201, 2026-12-26) is provisional and revising upward, the national series is still climbing (+18% wk/wk, 28,847 admissions), and Oregon's ILI is near its seasonal peak (4.2% at epiweek 50 after a 5.4% peak). The recent Oregon trajectory is noisy (267\u2192271\u2192186\u2192153\u2192201) with a mid-season dip, so I do not extrapolate the national growth rate; I let the median drift gently upward from ~201 (h0) to ~320 (h3), reflecting continued seasonal growth but with the dip as a caution. Uncertainty is widened well beyond the backtest intervals because the methods disagree by 3-7x at h1-h3 (persistence/linear see continued growth; seasonal/gbt see a sharp decline), and flu is near an inflection where the turn can come faster than the recent past suggests. Right-skewed lognormal shape, non-negative, integers.",
+  "medians": {
+    "0": 178.0,
+    "1": 197.0,
+    "2": 224.0,
+    "3": 257.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "41.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 11,
+    "seconds": 305.9,
+    "prompt_tokens": 10075,
+    "completion_tokens": 7045,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-41-20261230-153606/transcript.json"
+  }
+}

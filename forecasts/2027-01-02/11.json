@@ -1,0 +1,45 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "11",
+  "location_name": "District of Columbia",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T16:02:23",
+  "rationale": "Anchor: the statistical-model consensus (median ~21/30/38/40) and the prior-week hub ensemble (h0-h3 = 43/44/38/34, i.e. ~43/44/38/34 for my h0-h2). The last observed week (2026-12-26 = 19) is a Christmas-week holiday dip: the national series kept rising (+18% to 28,847) and DC's ILI kept climbing (6.07% and rising), so the 19 is a floor, not a centre. I treat the 48 (2026-12-19) as the true level and expect h0 to recover toward ~40 as late reports arrive and the holiday dip reverses. I sit slightly below the prior-week ensemble median (43/44) because the ensemble was built before the holiday dip and the national growth is decelerating (US +18% after +23%), so I use ~40/46/52/58 with a gentle upward slope. Intervals are right-skewed lognormal, widened with horizon (sigma 0.30\u21920.36) to cover the method disagreement (h2 spans 8-69) and the near-inflection risk as the season peaks.",
+  "medians": {
+    "0": 40.0,
+    "1": 46.0,
+    "2": 52.0,
+    "3": 58.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "11.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 13,
+    "seconds": 260.8,
+    "prompt_tokens": 10383,
+    "completion_tokens": 6740,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-11-20261230-160223/transcript.json"
+  }
+}

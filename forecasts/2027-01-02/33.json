@@ -1,0 +1,46 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "33",
+  "location_name": "New Hampshire",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:55:21",
+  "rationale": "Anchor: the statistical-model consensus (persistence/linear/loglinear medians 135/145/182/203) and the prior-week FluSight ensemble (130/124/104/87). The last observed week (93, 2026-12-26) is provisional and likely to revise upward; the US series is still climbing (+18% wk/wk at 28,847) and NH ILI is accelerating (+29% to 6.26% in week 50), so I kept the upward-growth methods (linear/loglinear) over the seasonal analogue and gbt, which assume a turn. I set medians slightly above the prior ensemble (135/150/175/200) to reflect continued growth, but below the linear method's h2/h3 (215/234) because the US growth rate has been decelerating (23%\u219213%\u219218%) and NH's own week-50 dipped -16%. Intervals are wide and right-skewed (lognormal) because the methods disagree by up to 7.7x at h3, the season is near a possible peak/turn, and recent weeks revise upward as late reports arrive.",
+  "medians": {
+    "0": 135.0,
+    "1": 150.0,
+    "2": 175.0,
+    "3": 200.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "33.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 14,
+    "seconds": 403.0,
+    "prompt_tokens": 10641,
+    "completion_tokens": 8513,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "get_flu_hospitalizations",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-33-20261230-155521/transcript.json"
+  }
+}

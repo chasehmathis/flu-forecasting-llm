@@ -1,0 +1,44 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "46",
+  "location_name": "South Dakota",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:59:06",
+  "rationale": "Anchor: loglinear (damped exponential) model, the best backtest performer (MAE 12.1 at h3, 100% 95% hit), giving medians 122/166/207/276. The last observed week (103, 2026-12-26) is provisional and likely to revise upward, so I treat it as a floor. I moved the h0 median up to ~130 (above the 103 floor, near the loglinear 122) and let the damped growth continue to ~175/210/260 at h1-h3, roughly in line with the loglinear trajectory but slightly more conservative at the far horizons since the seasonal analogue (which expects a peak around h0-h1 then decline) and the gbt (flat ~150) both pull the far-horizon medians down. The prior-week hub ensemble (ref 2026-12-26) had medians ~52-64, far below the current 103 \u2014 that forecast was made before the sharp December surge (43\u219255\u219251\u2192103), so it is stale and I do not anchor on it. ILI in SD is rising (1.02\u21921.38, +41% wk/wk) and nationally at 5.5% and climbing, consistent with an ongoing ascent rather than a peak. Uncertainty is wide and right-skewed (lognormal, sigma 0.45-0.60 growing with horizon) to cover: (a) the method disagreement (h2 spans 75-202, 2.7x), (b) the provisional/late-reporting revision risk on recent weeks, and (c) the possibility of either a continued surge or an early peak/turn. I would revise down if next week's ILI flattens or the h0 actual comes in below ~100; I would revise up if ILI keeps growing >20% wk/wk.",
+  "medians": {
+    "0": 130.0,
+    "1": 175.0,
+    "2": 210.0,
+    "3": 260.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "46.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 12,
+    "seconds": 335.8,
+    "prompt_tokens": 10717,
+    "completion_tokens": 7021,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "fit_forecast_model",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-46-20261230-155906/transcript.json"
+  }
+}

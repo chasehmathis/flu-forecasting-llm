@@ -1,0 +1,46 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "56",
+  "location_name": "Wyoming",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T16:03:54",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of ~30-35 at h0-h3, cross-checked against the CDC FluSight ensemble's last submission (2026-12-26), which had medians 28/27/26/22 and 95% intervals roughly 10-61, 8-80, 6-81, 4-87. I kept the centre near the ensemble (slightly above it, ~28-34) because the recent trajectory is upward \u2014 admissions jumped 10\u219238\u219231\u219222 over the last four weeks with a provisional 22 in the reference week, and national %ILI is still climbing (4.8\u21925.5 in the last two weeks), so a flat ensemble is likely a touch low. I did not push much higher because Wyoming's series is extremely noisy (the 38 in early Dec was followed by a 74% drop) and the seasonal analogue is weak. The interval is widened well beyond the backtest ranges (which assume the recent past repeats) to cover the method disagreement (h2 methods span 6-50) and the possibility of a continued rise or a sharp turn, with right skew reflecting that admissions can spike upward.",
+  "medians": {
+    "0": 22.0,
+    "1": 23.0,
+    "2": 24.0,
+    "3": 25.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "56.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 14,
+    "seconds": 288.1,
+    "prompt_tokens": 10151,
+    "completion_tokens": 10304,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-56-20261230-160354/transcript.json"
+  }
+}

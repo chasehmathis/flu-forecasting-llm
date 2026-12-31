@@ -1,0 +1,43 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "08",
+  "location_name": "Colorado",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:30:19",
+  "rationale": "Anchor: loglinear (damped exponential) fit on the last 8 weeks, the best backtest performer (MAE h3 73.9, ~58% better than flat; 95% hit 92-100%). Medians 793/856/1114/1452 for h0-h3. The season is clearly rising: 330 (12/12) -> 420 (12/19) -> 510 (12/26, provisional, likely to revise up), with sustained +20-45% weekly growth through December. The prior-week hub ensemble (420 for the 12/26 week) was badly under the eventual 510, confirming the ensemble lags a fast-rising season; I therefore lean on the growth-based loglinear rather than the hub. I kept the loglinear medians essentially as-is (slight trust in continued but damped growth into January, consistent with the model's damping and the fact that the last observed point is a floor). Uncertainty widened with horizon and made right-skewed (lognormal, sigma 0.45->0.75) because: (1) the last point is provisional and revises upward; (2) flu turns faster than it looks near a peak, so the upper tail is fat; (3) the statistical methods disagree widely at h2-h3 (span 6-9x), which is measured uncertainty I carry into the interval.",
+  "medians": {
+    "0": 793.0,
+    "1": 856.0,
+    "2": 1114.0,
+    "3": 1452.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "08.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 11,
+    "seconds": 507.9,
+    "prompt_tokens": 9775,
+    "completion_tokens": 8437,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "fit_forecast_model",
+      "get_hub_forecasts",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-08-20261230-153019/transcript.json"
+  }
+}

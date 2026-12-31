@@ -1,0 +1,48 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "49",
+  "location_name": "Utah",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:41:34",
+  "rationale": "Anchor: loglinear (best backtest MAE at h3, 59.4) medians 373/386/455/486, with the last observed week (293, provisional) as a floor. I moved above the loglinear median at every horizon because the trajectory is still accelerating into the peak \u2014 admissions 180\u2192246\u2192205\u2192244\u2192293, and national %ILI jumped to 5.5% in the latest week (still rising), while the prior-week hub ensemble (h1 median 249 for my h0) was clearly underestimating the rise. Medians set at 390/470/560/660, i.e. roughly +3\u201315% over loglinear, consistent with a season still climbing toward a mid-January peak. Intervals are right-skewed (lognormal) and widened with horizon: the methods disagree by 4\u20137x at h1\u2013h3 (persistence/linear/loglinear rising vs seasonal/gbt falling), and flu turns faster than it looks near a peak, so I widened well beyond the backtest intervals, which assume the recent past repeats. h3 97.5% reaches ~1900 to cover a sharp peak; lower bounds stay above ~200 since the season is clearly active.",
+  "medians": {
+    "0": 390.0,
+    "1": 470.0,
+    "2": 560.0,
+    "3": 660.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "49.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 16,
+    "seconds": 337.8,
+    "prompt_tokens": 11232,
+    "completion_tokens": 7508,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "fit_forecast_model",
+      "get_hub_forecasts",
+      "search_web",
+      "search_web",
+      "search_web",
+      "get_ili",
+      "get_ili",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-49-20261230-154134/transcript.json"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "32",
+  "location_name": "Nevada",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:44:32",
+  "rationale": "Anchor: the loglinear model (best backtest at h2/h3, MAE 32-33, beats flat by 22-40%) gave medians 284/300/292/295; linear (MAE 16.6 at h0) gave 287/326/371/436. I started from a blend of these two, ~285/310/340/380. I moved off it downward to 250/290/320/360 because (a) the last observed week (232) is provisional and revises upward, but the prior week dipped to 213 before the jump, so the recent 8-week growth is noisy rather than a clean exponential; (b) the prior-year hub ensemble (2026-12-26) sat at 197/197/170/137, well below the linear extrapolation, suggesting the season tends to plateau rather than keep climbing; (c) US-level admissions are still rising (+18% last week) and NV ILI jumped +21% in week 50, so I do not cut as hard as the seasonal/gbt methods (which forecast a decline to 54-79 by h3). Net: modest continued growth with a flattening, centred slightly below the loglinear/linear blend. Intervals are widened well beyond the backtest 95% bands (which assume the recent past repeats) because the season is near a possible peak/inflection and the last point is a floor, not a centre; right-skew is preserved (upper tail ~2.5x the median, lower tail ~0.4x).",
+  "medians": {
+    "0": 250.0,
+    "1": 290.0,
+    "2": 320.0,
+    "3": 360.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "32.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 17,
+    "seconds": 505.2,
+    "prompt_tokens": 12285,
+    "completion_tokens": 11238,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "get_hub_forecasts",
+      "get_ili",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "search_web",
+      "get_hub_forecasts",
+      "get_hub_forecasts",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-32-20261230-154432/transcript.json"
+  }
+}

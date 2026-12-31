@@ -1,0 +1,41 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "34",
+  "location_name": "New Jersey",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:13:53",
+  "rationale": "Anchor: the CDC FluSight ensemble's 2026-12-26 submission, whose h1/h2/h3 (medians 564/462/387) map to my h0/h1/h2. I started there but moved up. The ensemble was issued a week earlier, before the 2026-12-26 week's 607 admissions (a +11% week-over-week rise) were known; the last observed point is a floor, not a centre, so I lifted h0 to ~715 (above the ensemble's 564 and above persistence's 801-consensus ~664). The season started early (mid-Oct), ramped fast to a 638 peak in early Dec, then plateaued (589, 547, 607) \u2014 NJ %ILI is flat at ~6.3% and national %ILI is still climbing (+16% last week), so I expect a gentle continued rise through h1-h3 rather than the ensemble's decline. I therefore hold h1 ~740, h2 ~730, h3 ~740, modestly above the ensemble's downward path but well below the linear model's 979-1274, which over-extrapolates the early ramp. The statistical methods disagree wildly at h2-h3 (132-1274, a 14x spread), and flu turns faster than it looks near a plateau, so I widened the 95% intervals substantially with horizon (h0 ~330-1200, h3 ~170-1650) and kept them right-skewed, with the upper tail well above the median to cover a possible renewed surge.",
+  "medians": {
+    "0": 715.0,
+    "1": 740.0,
+    "2": 730.0,
+    "3": 740.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "34.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 9,
+    "seconds": 383.2,
+    "prompt_tokens": 8778,
+    "completion_tokens": 8876,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "search_web",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-34-20261230-151353/transcript.json"
+  }
+}

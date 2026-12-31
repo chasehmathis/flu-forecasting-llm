@@ -1,0 +1,47 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "24",
+  "location_name": "Maryland",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T16:28:39",
+  "rationale": "Anchor: the statistical-model consensus (median of persistence/linear/loglinear/seasonal/gbt) plus the prior-week FluSight ensemble. The last observed week (2026-12-26) is 181, but it is provisional and the season is still climbing: US admissions rose +18% wk/wk to 28,847 and national %ILI hit 5.50%, both still rising. The 2025-26 analogue peaked at 828 in early January, so a peak is plausible within these horizons. I started from the loglinear/linear medians (h0~294-308, h1~342-366) and pulled them down toward the prior-week ensemble (h0 258, h1 267) because the -22% dip in the last week and the seasonal/gbt methods (which score best in backtest at h3) suggest growth is decelerating. Final medians: h0 240, h1 280, h2 330, h3 390 \u2014 modest continued growth, below the 2025-26 peak. Intervals are wide and right-skewed (lognormal, sigma 0.30-0.40) to cover the large method disagreement (h3 spans 64-525), the provisional last week, and the possibility of a sharp peak or an early turn.",
+  "medians": {
+    "0": 240.0,
+    "1": 280.0,
+    "2": 330.0,
+    "3": 390.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "24.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 15,
+    "seconds": 476.9,
+    "prompt_tokens": 13532,
+    "completion_tokens": 12396,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-24-20261230-162838/transcript.json"
+  }
+}

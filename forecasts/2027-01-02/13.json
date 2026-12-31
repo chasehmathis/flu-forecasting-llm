@@ -1,0 +1,46 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "13",
+  "location_name": "Georgia",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:14:07",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) and the most recent hub ensemble. The season peaked in early December (541 admissions, 2026-12-05) and has declined three straight weeks to 324 (2026-12-26, provisional), with %ILI also turning down from 5.91 to 5.32. The hub ensemble's last submission (ref 2026-12-26) had h0 median 413, h1 407, h2 342, h3 304 \u2014 i.e. a near-flat-to-declining path. The statistical models disagree widely at h1-h3 (span 3.9x to 7.5x), with persistence/linear implying continued decline from the peak while seasonal and gbt imply a low plateau; the ensemble's gentle decline sits in the middle. I set medians slightly below the ensemble's h0 (400 vs 413) because the last three weeks show a steady ~15%/week decline and the last observed point is provisional (a floor), but kept h1-h3 near the ensemble's declining path (380/360/340) rather than the higher persistence/linear values, since ILI is also turning down. Intervals are right-skewed and widen with horizon to cover the large method disagreement and the possibility of a renewed uptick or a faster collapse; the 97.5% upper bounds track the persistence/linear upper tails.",
+  "medians": {
+    "0": 400.0,
+    "1": 380.0,
+    "2": 360.0,
+    "3": 340.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "13.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 14,
+    "seconds": 494.4,
+    "prompt_tokens": 10717,
+    "completion_tokens": 11130,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "get_hub_forecasts",
+      "get_hub_forecasts",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-13-20261230-151407/transcript.json"
+  }
+}

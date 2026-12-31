@@ -1,0 +1,45 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "37",
+  "location_name": "North Carolina",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:14:27",
+  "rationale": "Anchor: loglinear (best backtest MAE at h3, 157 vs 279-364 for the others), which gave medians 1481/1812/2169/2661. The season is still clearly in ascent \u2014 NC admissions 442\u2192706\u2192772\u2192797\u2192804\u21921052 over the last 6 weeks, last week +31% w/w and provisional (a floor, not a centre). National admissions also still rising (24453\u219228847, +18%) and NC ILI at 4.46% and climbing, so the season has not peaked; I kept the loglinear growth trajectory rather than damping it. I moved the h0 median down to 1300 (from 1481) because the last observed 1052 is provisional and the 31% jump partly reflects late reporting, but kept h1-h3 near the loglinear path. The hub ensemble's only available submission (2026-12-26) was pre-spike and understated the ascent (its h0 of 813 vs actual 1052), so I did not anchor on it. Intervals are right-skewed and widened with horizon (log-sd 0.30\u21920.46) to cover the method disagreement (h3 spans 428-2994 across models) and the risk that the season turns faster than the recent past implies.",
+  "medians": {
+    "0": 1300.0,
+    "1": 1650.0,
+    "2": 2050.0,
+    "3": 2500.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "37.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 13,
+    "seconds": 449.3,
+    "prompt_tokens": 11863,
+    "completion_tokens": 10605,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "fit_forecast_model",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "get_ili",
+      "get_ili",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-37-20261230-151427/transcript.json"
+  }
+}

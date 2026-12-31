@@ -1,0 +1,44 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "45",
+  "location_name": "South Carolina",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:31:00",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) was 570/788/596/633 for h0-h3, with persistence (best backtest MAE at h3, 164) at 655/829/972/1143. The prior-week hub ensemble (ref 2026-12-26) had medians 381/352/286/229, but it was made before the 2026-12-26 week's +30% jump to 482, so it is stale. I started from the persistence/linear cluster (~650-830) and pulled it down modestly because %ILI in SC has declined two straight weeks (9.72 -> 8.82 -> 8.15) while admissions still rose, suggesting the hospitalization signal is lagging a flattening ILI curve; I also note the 2026-12-26 point is provisional and likely to revise upward, so the last observed value is a floor. Final medians 600/700/800/900: a gentle rise consistent with a season that has already peaked in ILI but not yet in admissions. Intervals are wide and right-skewed (lognormal, sigma ~0.45-0.6) to cover the large method disagreement (up to 6x at h3), the seasonal analogue's low readings, and the possibility of a continued climb if the ILI dip is a holiday artifact.",
+  "medians": {
+    "0": 600.0,
+    "1": 700.0,
+    "2": 800.0,
+    "3": 900.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "45.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 12,
+    "seconds": 480.5,
+    "prompt_tokens": 9856,
+    "completion_tokens": 7349,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "search_web",
+      "get_hub_forecasts",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-45-20261230-153100/transcript.json"
+  }
+}

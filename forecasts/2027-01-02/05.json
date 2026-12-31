@@ -1,0 +1,45 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "05",
+  "location_name": "Arkansas",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:45:49",
+  "rationale": "Anchor: the statistical-model consensus (median across persistence/linear/loglinear/seasonal/gbt) of 445/573/651/862 for h0-h3, with loglinear the best backtest performer (MAE 26.8 at h3). I started near the consensus but pushed the median up modestly to 460/540/640/800 because: (1) the last observed week (314, 2026-12-26) is provisional and revises upward as late NHSN reports arrive, so the true h0 floor is higher than the raw count; (2) the season is still accelerating \u2014 admissions have grown ~5x over the last 6 weeks (64\u2192314) and ILI in Arkansas jumped to 5.14% last week (+34% wk/wk), so a flat/seasonal anchor (379/258/234/321) is too low; (3) the prior-week hub ensemble (median 298 for h0 as of 12/26) was made before the latest two weeks of acceleration and is now stale. I kept the medians below the persistence/linear extrapolation (469/573/676/865) because the 2025-26 season peaked mid-February and the seasonal analogue suggests growth should decelerate toward January, so I do not expect a full +18%/wk to persist. Uncertainty is widened well beyond the model backtest intervals (e.g. h3 95% ~431-1736) to a much wider right-skewed range because the methods disagree by 3x at h2/h3, the season is near a possible peak/inflection, and the right tail must cover a severe-season scenario like 2025-26 (which hit 745 in a single Arkansas week). Intervals are right-skewed (lognormal) and widen with horizon.",
+  "medians": {
+    "0": 460.0,
+    "1": 540.0,
+    "2": 640.0,
+    "3": 800.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "05.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 13,
+    "seconds": 340.6,
+    "prompt_tokens": 13394,
+    "completion_tokens": 8489,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "get_flu_hospitalizations",
+      "search_web",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-05-20261230-154548/transcript.json"
+  }
+}

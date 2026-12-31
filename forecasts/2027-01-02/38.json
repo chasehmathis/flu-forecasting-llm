@@ -1,0 +1,50 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "38",
+  "location_name": "North Dakota",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T16:01:14",
+  "rationale": "Anchor: the statistical-model consensus (median across methods) of 78/100/116/139 for h0-h3, with loglinear (best h3 backtest MAE 9.9) at 79/109/143/200 and persistence at 78/100/121/153. The hub ensemble's last submission (ref 2026-12-26) had medians 59/64/60/57 for h0-h3 \u2014 made before the last two weeks of strong growth (46\u219264, +39% wk/wk) \u2014 so it is stale and below the current trajectory. I moved off the consensus toward the loglinear/persistence upper range because: (1) ND admissions have grown ~+30-50% per week for 5 straight weeks (18\u219264), (2) US national admissions are still rising (+18% last week, 28,847) with no sign of a peak, (3) ND %ILI is still climbing (1.66% last week, +32% wk/wk), and (4) the 2025-26 season was dominated by antigenically drifted H3N2 subclade K, which literature associates with higher hospitalization risk and reduced vaccine effectiveness. The last observed week (64) is provisional and likely to revise upward, so I treat it as a floor. Medians: 80/105/130/160 \u2014 roughly 3-10% above the consensus, reflecting continued growth but with deceleration expected as the season matures. Intervals are wide and right-skewed: the method spread at h3 is 4.9x (41-200), the seasonal model (MAE 7.5) suggests a possible early peak, and flu turns faster than it looks. The 97.5% bounds (324/520/786/1182) cover the loglinear upper tail plus the possibility of a sharper-than-expected surge.",
+  "medians": {
+    "0": 86.0,
+    "1": 114.0,
+    "2": 142.0,
+    "3": 177.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "38.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 18,
+    "seconds": 372.9,
+    "prompt_tokens": 11359,
+    "completion_tokens": 8048,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "search_web",
+      "get_flu_hospitalizations",
+      "search_literature",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-38-20261230-160114/transcript.json"
+  }
+}

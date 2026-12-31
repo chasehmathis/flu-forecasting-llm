@@ -1,0 +1,49 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "22",
+  "location_name": "Louisiana",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:40:15",
+  "rationale": "Anchor: gbt (best backtest MAE 118.6 at h3, beats flat by ~29%) plus persistence, blended. The last observed week (12/26) is 521 and still provisional (likely to revise up). The hub ensemble badly under-read this surge: it forecast the 12/26 week at 390 (actual 521, +34%) and a declining path to 242 by h3 \u2014 clearly miscalibrated for the current acceleration, so I departed well above it. LA ILI peaked ~8.7% in mid-November and has been easing (7.0% by 12/19), while national ILI is still climbing (5.5% and rising), suggesting LA is near/at peak and should plateau then decline. So I hold h0/h1 near the recent level (~620-640, slightly above the 521 floor given upward revision and momentum) and let h2/h3 decline toward ~560/520, consistent with gbt's peak-then-decline shape. Intervals are right-skewed and widened with horizon (log-sd 0.30\u21920.45) to cover the method disagreement (persistence h3=1263 vs gbt h3=414) and the inflection risk near the peak.",
+  "medians": {
+    "0": 620.0,
+    "1": 640.0,
+    "2": 560.0,
+    "3": 520.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "22.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 17,
+    "seconds": 657.3,
+    "prompt_tokens": 13086,
+    "completion_tokens": 13932,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "get_hub_forecasts",
+      "search_web",
+      "get_flu_hospitalizations",
+      "get_hub_forecasts",
+      "search_web",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-22-20261230-154015/transcript.json"
+  }
+}

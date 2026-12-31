@@ -1,0 +1,49 @@
+{
+  "reference_date": "2027-01-02",
+  "location": "16",
+  "location_name": "Idaho",
+  "target": "wk inc flu hosp",
+  "model_id": "qwen-agent/qwen3.8-27b",
+  "created_at": "2026-12-30T15:50:29",
+  "rationale": "Anchor: loglinear (best backtest, MAE 20.1 at h3) medians 216/257/294/330, with persistence (210/233/282/358) as a cross-check; the hub ensemble's last submission (2026-12-26) had medians 188/162/139 for my h0/h1/h2, i.e. it expected a plateau before the 12/19-12/26 surge (+72% then -4%). I moved off the anchor modestly downward at h0 (195 vs 216) because the last observed week dipped -4% and the provisional 170 is a floor that may revise up, and slightly upward at h1-h3 (235/275/320 vs 257/294/330) because Idaho's ILI jumped +38% in the 12/19 week (6.55%) \u2014 faster than the national +16% \u2014 and the US is still accelerating (+18% last week), suggesting the surge is not yet peaking. Intervals are widened well beyond the backtest bands (log sd 0.30-0.42 vs 0.38-0.43 in backtest) because the methods disagree by up to 8.7x at h3 (seasonal and gbt are clearly misreading this early, fast season), the season is near a possible inflection, and the last point is provisional. Right-skew is preserved: upper tail extends further than the lower at every horizon.",
+  "medians": {
+    "0": 195.0,
+    "1": 235.0,
+    "2": 275.0,
+    "3": 320.0
+  },
+  "target_end_dates": {
+    "0": "2027-01-02",
+    "1": "2027-01-09",
+    "2": "2027-01-16",
+    "3": "2027-01-23"
+  },
+  "csv": "16.csv",
+  "run": {
+    "stopped": "terminal",
+    "tool_calls": 17,
+    "seconds": 357.1,
+    "prompt_tokens": 12376,
+    "completion_tokens": 8489,
+    "tools": [
+      "get_flu_hospitalizations",
+      "compare_forecast_models",
+      "get_hub_forecasts",
+      "get_ili",
+      "get_ili",
+      "get_hub_forecasts",
+      "get_flu_hospitalizations",
+      "search_web",
+      "search_web",
+      "search_web",
+      "fit_forecast_model",
+      "fit_forecast_model",
+      "calculate",
+      "calculate",
+      "calculate",
+      "calculate",
+      "submit_forecast"
+    ],
+    "transcript": "/accounts/grad/cmathis/flu-forecasting-llm/outputs/runs/forecast-16-20261230-155029/transcript.json"
+  }
+}
